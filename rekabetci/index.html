@@ -364,35 +364,35 @@ function wire(x0,x1,h,sag){const n=8,r=[];for(let i=0;i<n;i++){const f=t=>h-sag*
 // kalıba uzaklık (sahnenin gerçek ölçüsü), tavan: kurulum yerindeki açılma boşluğu (m), koyu beton: en az 85 bar.
 // sure: normal modda bir deneme için süre (sn)
 const LEVELS=[
- {name:'Müstakil ev temeli',ks:'Ev temeli',site:'ev',kim:'Ev sahibi Hatice Teyze',yuz:'teyze',soz:'Bütün birikimim bu temelde evladım. Bahçe duvarıma dokunma, çayın hazır.',bedel:40,gun:1,
+ {name:'Müstakil ev temeli',ks:'Ev temeli',site:'ev',ustA:'balkon',kim:'Ev sahibi Hatice Teyze',yuz:'teyze',soz:'Bütün birikimim bu temelde evladım. Bahçe duvarıma dokunma, çayın hazır.',bedel:40,gun:1,
   tag:'Açık saha: duvarın üstünden aş, kalıba in',badge:'Beş kol, tek kumanda',boom:'37',view:{x0:-14,x1:1140,h:520},theme:'day',tip0:[540,-158],
   obs:[box('wall',680,0,34,150)],tavan:8.5,sure:75,form:{x:870,w:160,base:0,h:80},rate:.25,band:[.72,.87]},
- {name:'Torbalı’da belediye hizmet binası',kisa:'Belediye hizmet binası',ks:'Belediye binası',site:'belediye',kim:'Şantiye şefi Kemal',yuz:'#f5b400',soz:'Hizmet binasının ilk kolonu bugün dökülüyor. Önümüzden elektrik hattı geçiyor, tellere sakın değme. Kurulum yerinin üstünden de hat geçiyor, boşluk az.',bedel:52,gun:1,
+ {name:'Torbalı’da belediye hizmet binası',kisa:'Belediye hizmet binası',ks:'Belediye binası',site:'belediye',ustA:'sacak',kim:'Şantiye şefi Kemal',yuz:'#f5b400',soz:'Hizmet binasının ilk kolonu bugün dökülüyor. Önümüzden elektrik hattı geçiyor, tellere sakın değme. Kurulum yerinin üstünden de hat geçiyor, boşluk az.',bedel:52,gun:1,
   tag:'Tellere dokunma: bomu yatır, altından süzül',badge:'Enerji hattında güvenli mesafe',boom:'40',view:{x0:-14,x1:1190,h:540},theme:'dusk',tip0:[540,-158],free:1,
   obs:[],tavan:7.5,sure:75,wires:[wire(620,860,300,9),wire(620,860,330,9)],poles:[620,860],form:{x:972,w:125,base:0,h:74},rate:.27,band:[.74,.87]},
- {name:'AVM inşaatı',site:'avm',kim:'Proje müdürü Selin',yuz:'#fff',soz:'Önce kolonu dök, sonra döşemeyi ser. Döşeme her yerde aynı kalınlıkta olacak, dalga istemem.',bedel:90,gun:2,
+ {name:'AVM inşaatı',site:'avm',ustA:'platform',kim:'Proje müdürü Selin',yuz:'#fff',soz:'Önce kolonu dök, sonra döşemeyi ser. Döşeme her yerde aynı kalınlıkta olacak, dalga istemem.',bedel:90,gun:2,
   tag:'Önce kolon, sonra döşeme: tellerin altında kal',badge:'Döşemede eşit kalınlık',boom:'47',view:{x0:-14,x1:1260,h:620},tavan:10,sure:115,theme:'day',par:26,
   obs:[box('iskele',855,0,280,96)],wires:[wire(600,1200,510,8),wire(600,1200,540,8)],poles:[600,1200],
   forms:[{x:695,w:80,base:0,h:110,band:[.76,.88]},{tur:'doseme',x:855,w:280,base:96,h:36,band:[.55,.97],rate:.125}],rate:.31,band:[.76,.88]},
- {name:'Kapalı otopark',kivam:'koyu',site:'otopark',kim:'Kalfa Rıza',yuz:'#e5322d',soz:'Tavan alçak, beton da koyu usta. Yüksekte açılan makine burada kurulamaz, basıncı düşük olan da bu betonu basamaz.',bedel:66,gun:1,tavan:8.5,sure:75,
+ {name:'Kapalı otopark',kivam:'koyu',site:'otopark',ustA:'cikma',kim:'Kalfa Rıza',yuz:'#e5322d',soz:'Tavan alçak, beton da koyu usta. Yüksekte açılan makine burada kurulamaz, basıncı düşük olan da bu betonu basamaz.',bedel:66,gun:1,tavan:8.5,sure:75,
   tag:'Alçak tavan: bomu dışarıda katla, içeriye düz gir',badge:'Dar alanlarda hassas manevra',boom:'40',view:{x0:-14,x1:1160,h:520},theme:'day',tip0:[520,-165],free:1,
   obs:[box('slab',600,248,620,290),box('beam',742,214,30,248),box('curb',600,0,22,62),box('back',1136,0,40,248)],garage:{x:600,w:536,h:248},
   form:{x:912,w:120,base:0,h:62},rate:.27,band:[.74,.86]},
- {name:'Köprü ayağı',kivam:'akiskan',site:'kopru',kim:'Mühendis Baran',yuz:'#fff',soz:'Ayak nehrin ortasında, tabliyelerin arasından ineceksin. Beton akışkan, sen bıraktıktan sonra da biraz akar.',bedel:110,gun:2,
+ {name:'Köprü ayağı',kivam:'akiskan',site:'kopru',ustA:'kopru',kim:'Mühendis Baran',yuz:'#fff',soz:'Ayak nehrin ortasında, tabliyelerin arasından ineceksin. Beton akışkan, sen bıraktıktan sonra da biraz akar.',bedel:110,gun:2,
   tag:'Tabliyenin üstünden aş, boşluktan aşağı in',badge:'Su üstünde uzun erişim',boom:'47',view:{x0:-14,x1:1340,h:600},tavan:10,sure:80,theme:'day',river:430,par:14,
   obs:[box('pier',800,0,44,200),box('deck',690,200,290,238),box('deck',1200,200,300,238),box('plinth',1025,0,140,26)],form:{x:1042,w:106,base:26,h:70},rate:.27,band:[.76,.88]},
- {name:'Hastane ek binası',ks:'Hastane binası',site:'hastane',kim:'Mimar Elif',yuz:'#fff',soz:'Ek binanın perde duvarı ana binanın arkasında kalıyor. Betonu bir seferde basma, kalıp dayanmaz.',bedel:125,gun:2,
+ {name:'Hastane ek binası',ks:'Hastane binası',site:'hastane',ustA:'giris',kim:'Mimar Elif',yuz:'#fff',soz:'Ek binanın perde duvarı ana binanın arkasında kalıyor. Betonu bir seferde basma, kalıp dayanmaz.',bedel:125,gun:2,
   tag:'Binanın arkasını göremezsin: uç kamerası yaklaştıkça açılır',badge:'Perde duvarda kademeli döküm',boom:'51',view:{x0:-14,x1:1430,h:660},tavan:11,sure:100,theme:'dusk',tip0:[470,-250],par:18,
   obs:[box('building',600,0,130,300),box('terrace',730,0,640,80),box('parapet',1350,80,20,124)],
   fog:{x:730,w:640,h:300},form:{tur:'perde',x:1200,w:66,base:80,h:120},rate:.2,band:[.8,.92]},
- {name:'Metro tüneli',site:'metro',kim:'Gece şefi Murat',yuz:'#f5b400',soz:'Tünel dar, havalandırma kanalı alçakta, beton koyu. Işıklar sönmeden engelleri ezberle.',bedel:180,gun:3,tavan:10,sure:90,kivam:'koyu',
+ {name:'Metro tüneli',site:'metro',ustA:'istasyon',kim:'Gece şefi Murat',yuz:'#f5b400',soz:'Tünel dar, havalandırma kanalı alçakta, beton koyu. Işıklar sönmeden engelleri ezberle.',bedel:180,gun:3,tavan:10,sure:90,kivam:'koyu',
   tag:'Işıklar sönmeden ezberle: vagonun üstünden, kanalın altından geç',badge:'Tünelde projektörle döküm',boom:'47',view:{x0:-14,x1:1290,h:600},theme:'night',night:1,free:1,par:14,tip0:[520,-175],
   obs:[box('tunel',600,284,640,364),box('kanal',745,236,180,284),box('vagon',700,0,110,66),box('back',1240,0,46,364)],tunel:{x:600,w:640,h:284},form:{x:1045,w:108,base:0,h:64},rate:.33,band:[.77,.87]},
- {name:'Stadyum tribünü',ks:'Stadyum',site:'stadyum',kim:'Şantiye şefi Cem',yuz:'#e5322d',soz:'Üç basamak, üç kalıp. Tribünün arkasını göremezsin, vinçler de durmuyor. Geçme zamanını sen ayarla.',bedel:200,gun:3,
+ {name:'Stadyum tribünü',ks:'Stadyum',site:'stadyum',ustA:'tribun',kim:'Şantiye şefi Cem',yuz:'#e5322d',soz:'Üç basamak, üç kalıp. Tribünün arkasını göremezsin, vinçler de durmuyor. Geçme zamanını sen ayarla.',bedel:200,gun:3,
   tag:'Yük kalkınca geç, basamakları sırayla dök',badge:'Hareketli yük altında zamanlama',boom:'58',view:{x0:-14,x1:1570,h:800},tavan:12,sure:140,theme:'day',par:34,
   obs:[box('container',680,0,92,235),box('jib',760,750,770,782),box('mast',1500,0,30,800),...hang(1080,74,546,594,750,move(0,50,5.6)),...hang(900,74,669,717,750,move(110,0,7.4,1)),box('basamak',950,0,150,60),box('basamak',1100,0,150,115),box('basamak',1250,0,180,170)],
   fog:{x:950,w:480,h:330},forms:[{x:984,w:86,base:60,h:62},{x:1134,w:86,base:115,h:62},{x:1292,w:90,base:170,h:62}],rate:.34,band:[.77,.87]},
- {name:'Rüzgâr türbini temeli',ks:'Rüzgâr türbini',site:'turbin',kivam:'akiskan',kim:'Saha mühendisi Deniz',yuz:'#fff',soz:'Tepede rüzgâr sert, beton akışkan. Büyük makine uzağa yetişir ama hortumu daha çok savurur.',bedel:215,gun:3,
+ {name:'Rüzgâr türbini temeli',ks:'Rüzgâr türbini',site:'turbin',ustA:'vinc',kivam:'akiskan',kim:'Saha mühendisi Deniz',yuz:'#fff',soz:'Tepede rüzgâr sert, beton akışkan. Büyük makine uzağa yetişir ama hortumu daha çok savurur.',bedel:215,gun:3,
   tag:'Rüzgâr hortumu savuruyor: tellerle asılı kanat arasından geç',badge:'Zorlu havada tam kontrol',boom:'51',view:{x0:-14,x1:1480,h:720},tavan:11,sure:90,theme:'storm',tip0:[520,-200],wind:1,par:10,
   obs:[box('container',650,0,120,100),box('jib',820,620,650,652),box('mast',1442,0,28,710),box('kule',1376,0,58,540),box('cable',1083,452,4,620,{sway:1}),box('load',1010,420,150,456,{sway:1}),box('tepe',1150,0,200,50)],
   wires:[wire(610,810,190,8),wire(610,810,216,8)],poles:[610,810],form:{x:1180,w:140,base:50,h:58},rate:.26,band:[.75,.88]},
@@ -1050,11 +1050,45 @@ function drawHandle(g,s,t){
   g.fillStyle='#f5b400';g.beginPath();g.arc(0,0,r*.2,0,TAU);g.fill();g.restore();
 }
 
+/* ---------- Kurulum yerinin üstündeki engel ----------
+   Üst boşluk (tavan) gerçek bir engelin alt yüzüdür: kariyerde ve ligde çarpışması da vardır.
+   Sağ ucu, o yüksekliğin altında açılabilen bütün makinelerin değmeden geçtiği yerde biter. */
+// ad, "nereye" hâli, çizim
+const UST={balkon:['komşu evin balkonu','komşu evin balkonuna',1],sacak:['eski binanın saçağı','eski binanın saçağına'],platform:['çelik platform','çelik platforma',2],cikma:['üst katın çıkması','üst katın çıkmasına'],kopru:['eski köprü','eski köprüye',1],giris:['giriş saçağı','giriş saçağına'],istasyon:['istasyon saçağı','istasyon saçağına'],tribun:['tribün çatısı','tribün çatısına',2],vinc:['yatık vinç kolu','yatık vinç koluna',2]};
+const UST_K=Object.keys(UST),UST_H=44;
+const ustVar=()=>G.play==='kariyer'||G.play==='lig';
+function ustEngel(l){
+  if(!l.tavan||!ustVar())return null;if(l.ustE)return l.ustE;
+  const y=l.tavan*UNIT,dy=y+BASE.y;let en=0;
+  for(const m of MODELS)if(SPEC[m].open<=l.tavan){const b=BOOMS[m],R=b.L[0]+b.half[0]+16;en=Math.max(en,Math.sqrt(Math.max(0,R*R-dy*dy)));}
+  const x1=Math.round(BASE.x-en),k=l.ustA||UST_K[Math.round(l.forms[0].x)%UST_K.length];
+  return l.ustE={...box('ust',-900,y,900+x1,y+UST_H),k,ad:UST[k][0],e:UST[k][1],cz:UST[k][2]||0};
+}
+function drawUst(g,o,t){
+  const {x,y,w,h}=o,INK='#101215',F='#343a42',x1=x+w,x0=-120;g.save();g.lineWidth=2.4;g.strokeStyle=INK;
+  if(o.cz===2){g.fillStyle='rgba(245,180,0,.16)';g.fillRect(x,y,w,h);for(const [c,lw] of [[INK,6.5],['#f5b400',3.6]]){g.strokeStyle=c;g.lineWidth=lw;g.lineJoin='round';g.beginPath();g.moveTo(x,y+2);g.lineTo(x1-2,y+2);g.lineTo(x1-2,y+h-2);g.lineTo(x,y+h-2);for(let q=x1-2,i=0;q>x0;q-=22,i++){g.moveTo(q,i&1?y+2:y+h-2);g.lineTo(q-22,i&1?y+h-2:y+2);}g.stroke();}}
+  else{g.fillStyle=F;g.fillRect(x,y,w,h);hazard(g,x0,y+h-8,x1-x0,8,8);g.strokeRect(x,y,w,h);
+    if(o.cz===1){g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(x,y-26);g.lineTo(x1-4,y-26);for(let q=x1-4;q>x0;q-=14){g.moveTo(q,y-26);g.lineTo(q,y);}g.stroke();}}
+  g.fillStyle='#fff';g.strokeStyle='#17191c';g.lineWidth=2;rr(g,x1-88,y+3,80,30,4);g.fill();g.stroke();g.fillStyle='#17191c';g.textAlign='center';g.textBaseline='middle';g.font='700 9.500px '+FONT;g.fillText('ÜST BOŞLUK',x1-48,y+11);g.font='700 15px '+FONT;g.fillText(m1(t)+' m',x1-48,y+24);
+  g.restore();
+}
+const katliMi=()=>boom.rel.every((v,i)=>Math.abs(v-boom.m.fold[i])<.02);
+// Açılış: önce 1. kol paketi kaldırır, üstteki engelin yanından geçince diğer kollar açılır. k: 0-1
+function acilis(k,out){const a=ease(clamp(k/.62,0,1)),b=ease(clamp((k-.34)/.66,0,1));for(let i=0;i<boom.n;i++)out[i]=lerp(G.from[i],G.to[i],i?b:a);}
+function ustDeger(u){let d=1e9,q=null;for(let i=0;i<boom.n;i++){const a=boom.P[i],b=boom.P[i+1],o=segRectDist(a.x,a.y,b.x,b.y,u),e=o.d-boom.m.half[i];if(e<d){d=e;q={d:e,x:o.rx,y:o.ry};}}return q;}
+// Yanlış makinenin üstteki engele ilk değdiği duruş
+function ustPoz(l){
+  const u=ustEngel(l),kat=boom.rel.slice(),son=startRel(l),ikinci=kat.slice();ikinci[0]+=.12;ikinci[1]-=2.75;let iyi=null;
+  for(const h of [son,ikinci]){for(let k=0;k<=1&&!iyi;k+=.004){const v=kat.map((a,i)=>lerp(a,h[i],k));fk(v);const q=ustDeger(u);if(q.d<=.5)iyi={rel:v,x:q.x,y:q.y};}if(iyi)break;}
+  boom.rel=kat;fk(kat);return iyi||{rel:kat.map((a,i)=>lerp(a,son[i],.16)),x:u.x+u.w,y:u.y+u.h};
+}
+
 /* ---------- Yanlış makine: sahada neden olmadığı ---------- */
 function drawUy(g,l,s){
   const z=1/s,q=SPEC[G.boomKey],yaz=(t,x,y)=>{g.font=`700 ${15*z}px ${FONT}`;const w=g.measureText(t).width+14*z;g.fillStyle='#17191c';rr(g,x-w/2,y-13*z,w,26*z,4*z);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x,y+z);};
   g.save();g.strokeStyle='#e5322d';g.lineWidth=3*z;
-  if(G.uy.k==='acilma'){const y=-l.tavan*UNIT;g.beginPath();g.moveTo(-10,y);g.lineTo(380,y);g.stroke();g.lineWidth=2*z;g.beginPath();for(let x=-10;x<376;x+=16){g.moveTo(x,y);g.lineTo(x+10,y-10);}g.stroke();yaz(`Boşluk ${m1(l.tavan)} m`,190,y-24*z);}
+  if(G.uy.k==='acilma'){const u=ustEngel(l),c=G.uyC2,y=u.y+u.h,ox=u.x+u.w-14;g.lineWidth=2*z;g.beginPath();g.moveTo(ox,-2);g.lineTo(ox,y+2);for(const [v,q] of [[-2,-1],[y+2,1]]){g.moveTo(ox-5*z,v+8*z*q);g.lineTo(ox,v);g.lineTo(ox+5*z,v+8*z*q);}g.stroke();
+    const p=1+.12*Math.sin(G.mt*9);g.lineWidth=3*z;g.beginPath();g.arc(c.x,c.y,15*z*p,0,TAU);g.stroke();yaz(`${m1(q.open)} m gerekli`,c.x+78*z,c.y-26*z);}
   if(G.uy.k==='erisim'){const f=l.forms.reduce((a,b)=>b.x+b.w>a.x+a.w?b:a),x=f.tur==='doseme'?f.x+f.w-18:f.x+f.w/2,y=boom.tip.y;g.setLineDash([9*z,7*z]);g.beginPath();g.moveTo(boom.tip.x,y);g.lineTo(x,y);g.lineTo(x,-(f.base+f.h));g.stroke();g.setLineDash([]);yaz('Yetişmiyor',Math.min((boom.tip.x+x)/2,x-40*z),y-22*z);}
   if(G.uy.k==='basinc'){const t=`En az ${barMin(l)} bar gerekli`;g.font=`700 ${15*z}px ${FONT}`;yaz(t,Math.max(190,g.measureText(t).width/2+12*z),-215);}
   g.restore();
@@ -1106,16 +1140,15 @@ function drawNight(g){
   const m=g.getTransform(),w=Math.ceil(cv.width/2),h=Math.ceil(cv.height/2);if(nc.width!==w||nc.height!==h){nc.width=w;nc.height=h;}
   ng.setTransform(1,0,0,1,0,0);ng.globalCompositeOperation='source-over';ng.clearRect(0,0,w,h);ng.fillStyle='rgb(7,11,17)';ng.fillRect(0,0,w,h);ng.globalCompositeOperation='destination-out';
   const e=hose[HOSE_N-1],p=boom.tip,f=cf(),hole=(x,y,r0,a)=>{const r=r0*(1+.4*up('isik')), X=(m.a*x+m.e)/2,Y=(m.d*y+m.f)/2,R=m.a*r/2,q=ng.createRadialGradient(X,Y,R*.35,X,Y,R);q.addColorStop(0,`rgba(0,0,0,${a})`);q.addColorStop(1,'rgba(0,0,0,0)');ng.fillStyle=q;ng.fillRect(X-R,Y-R,R*2,R*2);};
-  hole((p.x+e.x)/2,(p.y+e.y)/2,118,1);hole(f.x+f.w/2,formTop()-10,Math.max(f.tur==='perde'?132:96,f.w*.66),.92);hole(230,-60,230,.85);
+  hole((p.x+e.x)/2,(p.y+e.y)/2,118,1);hole(f.x+f.w/2,formTop()-10,Math.max(f.tur==='perde'?132:96,f.w*.66),.92);hole(230,-60,230,.85);if(G.mode==='uymadi'&&G.uy.k==='acilma')hole(G.uyC2.x,G.uyC2.y,190,.95);
   g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=G.dark;g.drawImage(nc,0,0,w*2,h*2);g.restore();
 }
 
 /* ---------- Sahne ---------- */
 function drawStatic(g,l,noFar){
   drawBackdrop(g,l);drawGarage(g,l);if(G.mode!=='menu'&&!noFar){drawPoles(g,l);for(const o of l.obs)if(!o.sway&&!o.mv)drawObstacle(g,o);}
-  if(l.tavan&&(G.play==='kariyer'||G.play==='lig')&&G.mode!=='menu'&&G.mode!=='final')drawLevha(g,l);const b=BOOMS[G.boomKey];drawTruck(g,b.no,b.model);
+  if(G.mode!=='menu'){const u=ustEngel(l);if(u)drawUst(g,u,l.tavan);}const b=BOOMS[G.boomKey];drawTruck(g,b.no,b.model);
 }
-function drawLevha(g,l){g.save();g.fillStyle='#7d848c';g.fillRect(3,-132,4,132);g.fillStyle='#fff';g.strokeStyle='#17191c';g.lineWidth=2;rr(g,-10,-170,78,40,4);g.fill();g.stroke();g.fillStyle='#17191c';g.font='700 10.500px '+FONT;g.textAlign='center';g.textBaseline='middle';g.fillText('ÜST BOŞLUK',29,-160);g.font='700 16px '+FONT;g.fillText(m1(l.tavan)+' m',29,-143);g.restore();}
 let cache=document.createElement('canvas'),cacheKey='';
 function blitStatic(l){
   const steady=(G.camK>=1||G.mode==='menu')&&(G.zoom<.001||G.arka>=1)&&(G.arka<.001||G.arka>=1),key=[l.id,W,H,dpr,cam.s.toFixed(4),cam.ox.toFixed(1),cam.oy.toFixed(1),G.boomKey,G.mode==='menu'].join('|');
@@ -1152,12 +1185,12 @@ function drawPanel(g,l,t){ // dikey ekranda kumanda paneli + uç kamerası
   const k=ease(G.panelK),oy=(1-k)*PANEL_H,y=H-PANEL_H+oy;g.save();g.translate(0,oy);
   g.fillStyle='#17191c';g.fillRect(0,H-PANEL_H,W,PANEL_H+oy);g.save();g.beginPath();g.rect(0,H-PANEL_H,W,5);g.clip();g.strokeStyle='#fff';g.lineWidth=5;for(let i=-10;i<W+20;i+=13){g.beginPath();g.moveTo(i,H-PANEL_H+8);g.lineTo(i+12,H-PANEL_H-4);g.stroke();}g.restore();
   const s=LP.h/195,f=cf(),z=ease(G.zoom),e=hose[HOSE_N-1],tip=boom.tip;
-  let mx=lerp(tip.x,f.x+f.w/2,z),my=lerp(tip.y+24,-(f.base+f.h*.5)-28,z);if(G.ev&&G.ev.k==='tikanma')my-=26;if(isaret())mx-=62/s;my=Math.min(my,-LP.h/s/2+26);
+  let mx=lerp(tip.x,f.x+f.w/2,z),my=lerp(tip.y+24,-(f.base+f.h*.5)-28,z);if(G.ev&&G.ev.k==='tikanma')my-=26;if(isaret())mx-=62/s;if(G.mode==='uymadi'&&G.uy.k==='acilma'){mx=G.uyC2.x+30;my=G.uyC2.y;}my=Math.min(my,-LP.h/s/2+26);
   g.save();rr(g,LP.x,LP.y,LP.w,LP.h,8);g.clip();
   LP.s=s;const ox=LP.x+LP.w/2-mx*s,oyy=LP.y+LP.h/2-my*s+oy;
   g.setTransform(dpr*s,0,0,dpr*s,dpr*ox,dpr*oyy);
   drawBackdrop(g,l);drawGarage(g,l);drawPoles(g,l);const vx0=mx-LP.w/s/2,vx1=mx+LP.w/s/2;for(const o of l.obs)if(!o.sway&&!o.mv&&o.x<vx1&&o.x+o.w>vx0)drawObstacle(g,o);
-  if(vx0<390){const b=BOOMS[G.boomKey];drawTruck(g,b.no,b.model);}
+  if(vx0<390){const b=BOOMS[G.boomKey],u=ustEngel(l);if(u)drawUst(g,u,l.tavan);drawTruck(g,b.no,b.model);}
   drawWorld(g,l,s,t);
   g.setTransform(dpr,0,0,dpr,0,dpr*oy);g.restore();
   g.strokeStyle='#4a5058';g.lineWidth=2;rr(g,LP.x,LP.y,LP.w,LP.h,8);g.stroke();
@@ -1199,7 +1232,7 @@ function on(id,fn){const e=$(id);if(e)e.addEventListener('click',()=>{Snd.init()
 const setMode=m=>{G.mode=m;G.mt=0;hud();pourBtn();};
 function loadLevel(i,m){closeSheet();closeCard();$('menu').hidden=true;G.play='kariyer';G.lvl=i;K.son=m;const e=engel(LEVELS[i],m);G.dogru=!e&&!K.y[i]?1:0;if(e){const n=Math.min(K.para,SPEC[m].gider*500),it=Math.min(K.itibar,15);K.para-=n;K.itibar-=it;K.y[i]=(K.y[i]||0)+1;G.uyC=[n,it];}useLevel(LEVELS[i],m,'menu',e);kSave();} // kariyer işi, seçilen makineyle
 function useLevel(l,model,how,uy){ // how: menu (kamera uzaklaşır), wipe (bölüm geçişi), hizli (yarış)
-  G.L=prep(l);solids=l.obs.slice();if(l.wires)for(const w of l.wires)solids.push(...w.rects);
+  G.L=prep(l);solids=l.obs.slice();{const u=ustEngel(l);if(u)solids.push(u);}if(l.wires)for(const w of l.wires)solids.push(...w.rects);
   formRects=l.forms.map(f=>({x:f.x-9,y:-(f.base+f.h),w:f.w+18,h:f.h,kind:'form',type:'form'}));
   G.fi=0;G.ipF=-1;G.done=[];G.prec=[];G.time=0;G.tries=0;G.aligned=false;G.zoneT=0;G.zoom=0;G.near=null;G.fog=l.fog?.9:0;G.dark=0;parts.length=0;formReset();G.spillAll=0;G.oiyi=0;G.carp=0;G.yr=[];G.goz=!AYAR.kesik&&!AYAR.sari;G.kor=up('koruma');G.iz=[];G.izT=0;G.reh={kesik:!AYAR.kesik,sari:!AYAR.sari};drag=null;cacheKey='';olayKur();env();
   if(how==='hizli'){G.camK=1;resetPose(.55);return;}
@@ -1212,11 +1245,11 @@ function useLevel(l,model,how,uy){ // how: menu (kamera uzaklaşır), wipe (böl
 }
 const teach=()=>G.play==='kariyer'&&G.lvl===0;
 function startIntro(){
-  setMode('intro');G.from=boom.rel.slice();G.to=startRel(lv());G.dur=isRace()?2.4:1.5;G.lit=lv().night?5.2:0;gunBas();
+  setMode('intro');G.from=boom.rel.slice();G.to=startRel(lv());G.dur=isRace()?2.4:1.5;G.lit=lv().night?5.2:0;G.sirali=!!ustEngel(lv())&&katliMi();if(G.sirali){G.dur+=.5;if(G.lit)G.lit+=.5;}gunBas();
   toast(teach()?`Uçtaki sarı halkayı sürükle, hortumu ${YER()} getir.`:isRace()?'Halkayı yeşile sürükle, butona basılı tut, yeşilde bırak.':lv().tag,'info',teach()?6:4.5);
 }
 const gunBas=()=>{if(G.play==='gunluk'){G.t=-G.dur;G.time=0;G.prec=[];G.fi=0;G.done=[];}}; // günlük görev: her deneme aynı sahneyle ve sıfır süreyle başlar
-function resetPose(d=.6){G.ft=0;G.iz=[];G.kalan=limit();setMode('intro');G.from=boom.rel.slice();G.to=startRel(lv());G.dur=d;G.near=null;G.lit=lv().night?d+1.4:0;gunBas();}
+function resetPose(d=.6){G.sirali=false;G.ft=0;G.iz=[];G.kalan=limit();setMode('intro');G.from=boom.rel.slice();G.to=startRel(lv());G.dur=d;G.near=null;G.lit=lv().night?d+1.4:0;gunBas();}
 // Çelik koruma: çarpma anında bom az önceki güvenli duruşuna döner
 function korun(c){
   if(!(G.kor>0)||c.kind==='elec')return false;const simdi=boom.rel.slice();
@@ -1227,7 +1260,7 @@ function korun(c){
 function crash(c){
   drag=null;con.flow=0;G.crash=c;G.tries++;G.carp++;if(G.ev)olayBitir(false);if(isRace()){G.combo=0;G.clock-=3;}G.shake=1;G.aligned=false;setMode('crash');
   const el=c.kind==='elec';sparks(c.rx,c.ry,el?46:34,el);$('flash').style.opacity=el?.75:.25;el?Snd.zap():Snd.crash();if(navigator.vibrate)try{navigator.vibrate(el?[40,30,90]:70);}catch(e){}
-  const tail=isRace()?' −3 saniye.':G.play==='lig'?'':G.play==='gunluk'?' Süre sıfırlandı.':' Bölüm sıfırlandı.';toast((({elec:'Elektrik hattına temas!',truck:'Bom kamyona çarptı!',ground:lv().river&&c.sx>lv().river?'Bom suya değdi!':'Bom zemine çarptı!',form:'Bom kalıba çarptı!'}[c.kind]||(c.part===HP?'Hortum engele çarptı!':'Bom engele çarptı!'))+tail),'bad',2.6);
+  const tail=isRace()?' −3 saniye.':G.play==='lig'?'':G.play==='gunluk'?' Süre sıfırlandı.':' Bölüm sıfırlandı.';toast((({elec:'Elektrik hattına temas!',truck:'Bom kamyona çarptı!',ground:lv().river&&c.sx>lv().river?'Bom suya değdi!':'Bom zemine çarptı!',form:'Bom kalıba çarptı!'}[c.kind]||(c.part===HP?'Hortum':'Bom')+(c.r&&c.r.e?' '+c.r.e:' engele')+' çarptı!')+tail),'bad',2.6);
 }
 function restart(){if(isRace()||G.play==='lig'||!['play','pour','olay','crash','over','settle','card'].includes(G.mode))return;closeCard();if(['play','pour','olay'].includes(G.mode))G.tries++;olayKur();drag=null;formReset();G.fi=0;G.done=[];G.prec=[];G.aligned=false;parts.length=0;G.crash=null;resetPose(.5);}
 function patla(){const f=cf();con.flow=0;G.bit='patla';G.shake=1;Snd.crash();if(navigator.vibrate)try{navigator.vibrate([60,40,120]);}catch(e){}for(let i=0;i<26;i++){const q=i&1?-1:1;blob(q<0?f.x-6:f.x+f.w+6,-f.base-rnd(4,f.h*con.level+8),q*rnd(60,240),rnd(-170,-10),rnd(3,8));}setMode('over');toast('Kalıp patladı! Basınç çok yükseldi.','bad',2.4);}
@@ -1349,6 +1382,7 @@ function rozetIs(){ // iş bitince
 }
 // Yeni sürüm çıkarken en üste bir satır ekle: [numara, tarih, değişenler]. Menüdeki numara ilk satırdan gelir.
 const SURUM=[
+  ['5.1','25 Aralık 2026',['Üst boşluk artık gerçek bir engel: yanlış makine seçersen bom balkona, saçağa ya da vinç koluna çarpıyor.','Ana menüye sürüm numarası ve Yenilikler listesi eklendi.']],
   ['5.0','25 Aralık 2026',['Günlük Görev zorlaştı, süre salise ile ölçülüyor, günün canlı ilk 50\'si geldi.','Kariyere canlı sıralama geldi. Rehber çizgiler kapalıyken bitirilen iş daha çok puan verir.','Sürpriz olaylar her denemede değişiyor. Sağanak yağmur eklendi.','Atölye artık Mağaza: projektör, hassas vana ve çelik koruma dahil 8 geliştirme.','Biten işi tekrar yapınca kârın bir kısmı yine ödenir.','Yarışma Ekranı Rekabetçi\'den kalktı, Fuar Modu\'nda duruyor.','Sarı "BIRAK" çizgisi düzeltildi, artık erken bıraktırmıyor.']],
   ['4.1','25 Aralık 2026',['Usta Ligi\'ne haftanın canlı ilk 50\'si geldi.','Fuar Modu ve Rekabetçi için seçim ekranı eklendi.']],
   ['4.0','',['Saha keşfi: doğru makineyi ölçülere bakıp sen seçiyorsun.','Usta Ligi, bölüm süreleri ve telefonda tam ekran.']],
@@ -1499,7 +1533,7 @@ function drawKesif(c,l){
   const ok=(x0,y0,x1,y1,col=MV)=>{const a=Math.atan2(y1-y0,x1-x0);g.strokeStyle=g.fillStyle=col;g.lineWidth=1.600;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();for(const [x,y,b] of [[x0,y0,a+PI],[x1,y1,a]]){g.beginPath();g.moveTo(x,y);g.lineTo(x-7*Math.cos(b-.42),y-7*Math.sin(b-.42));g.lineTo(x-7*Math.cos(b+.42),y-7*Math.sin(b+.42));g.fill();}};
   const u=l.forms.reduce((a,f)=>f.x+f.w>a.x+a.w?f:a),xk=X(u.tur==='doseme'?u.x+u.w-18:u.x+u.w/2),yk=h-alt*.5;
   g.strokeStyle='#8a9098';g.lineWidth=1;g.beginPath();for(const x of [X(BASE.x),xk]){g.moveTo(x,h-alt-6);g.lineTo(x,h-6);}g.stroke();ok(X(BASE.x),yk,xk,yk);yaz(m1(O.uzak)+' m',(X(BASE.x)+xk)/2,yk);
-  if(l.tavan){const y=Y(l.tavan*UNIT),x0=X(0),x1=X(300);g.fillStyle=KR;g.fillRect(x0,y-3,x1-x0,3);g.strokeStyle=KR;g.lineWidth=1.200;g.beginPath();for(let x=x0;x<x1;x+=7){g.moveTo(x,y-3);g.lineTo(x+5,y-9);}g.stroke();ok(X(200),y+1,X(200),Y(0)-1,KR);yaz(m1(l.tavan)+' m',X(200),(y+Y(100))/2+1,KR);}
+  if(l.tavan){const u=ustEngel(l),y=Y(l.tavan*UNIT),x1=X(u.x+u.w),xo=X(u.x+u.w-20);g.fillStyle='#5b636c';g.fillRect(0,Y(-u.y),x1,u.h*k);g.fillStyle=KR;g.fillRect(0,y-2.500,x1,2.500);ok(xo,y+1,xo,Y(0)-1,KR);yaz(m1(l.tavan)+' m',Math.max(xo,fs*2.200),(y+Y(100))/2+1,KR);}
   if(O.yer){const o=O.yer.o,x=X(o.x+o.w/2);ok(x,Y(-o.y)+1,x,Y(0)-1,o.w*k>12?'#fff':MV);yaz(m1(O.yer.h)+' m',x,Y(-o.y)-fs*.95);}
   if(O.ust&&O.ust.h>0){let x=X(O.ust.x);if(O.yer){const o=O.yer.o,a=X(o.x),b=X(o.x+o.w);if(x>a-30&&x<b+30){const y=Y(O.ust.b)+1,x2=b+fs*3.300;g.strokeStyle='#8a5a00';g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(x,y);g.lineTo(x2+6,y);g.stroke();g.setLineDash([]);x=x2;}}ok(x,Y(O.ust.b)+1,x,Y(0)-1,'#8a5a00');yaz(m1(O.ust.h)+' m',x,Y(O.ust.b*.62),'#8a5a00');}
 }
@@ -1522,14 +1556,14 @@ function kesif(i,m){ // kariyer işi için keşif ve makine seçimi
   kesifEkran({l,bas:'Saha keşfi',alt:l.name,para:1,not:'Yanlış makine sahada kurulamaz ya da yetişmez: nakliye ve itibar kaybedersin. * Oyun değeri, diğerleri gerçek makine verisi.',kilit:x=>!K.filo.includes(x),geri:()=>offer(i),git:x=>loadLevel(i,x)},m);
 }
 function uyKart(){ // yanlış makine: kariyerde nakliye ve itibar kaybı, sonra yeniden seçim
-  const l=lv(),u=G.uy,q=SPEC[G.boomKey],ad='H'+G.boomKey,t={acilma:['Bom açılamadı',`${ad} açılırken ${m1(q.open)} m yüksekliğe çıkıyor, kurulum yerinde ${m1(l.tavan||0)} m boşluk var.`],erisim:['Bom yetişmedi',`${ad} yatayda ${m1(q.reach)} m uzanıyor, kalıp ${m1(uzak(l))} m uzakta.`],basinc:['Beton basılamadı',`Koyu beton en az 85 bar istiyor, ${ad} en çok ${q.bar} bar basıyor.`]}[u.k];
+  const l=lv(),u=G.uy,q=SPEC[G.boomKey],ad='H'+G.boomKey,e=ustEngel(l),t={acilma:[e?`Bom ${e.e} çarptı`:'',e?`${ad} açılırken ${m1(q.open)} m yüksekliğe çıkıyor, ${e.ad} ise yerden ${m1(l.tavan)} m yukarıda.`:''],erisim:['Bom yetişmedi',`${ad} yatayda ${m1(q.reach)} m uzanıyor, kalıp ${m1(uzak(l))} m uzakta.`],basinc:['Beton basılamadı',`Koyu beton en az 85 bar istiyor, ${ad} en çok ${q.bar} bar basıyor.`]}[u.k];
   if(G.play==='lig')return ligBitti(t[0],t[1]);
   const [n,it]=G.uyC,i=G.lvl;setMode('card');
   card(`<h2>${t[0]}</h2><p class="sub">${t[1]}</p>${n||it?`<div class="rows" style="margin-top:12px">${n?`<div><span>Boşa giden nakliye</span><span>−${tl(n)}</span></div>`:''}${it?`<div><span>İtibar</span><span>−${it}</span></div>`:''}</div>`:''}<div class="acts" style="margin-top:14px"><button class="btn" id="yeni">Yeniden Seç</button><button class="btn alt" id="ypano">İş Panosu</button></div>`);
   on('yeni',()=>{yard(i);kesif(i,K.son);});on('ypano',()=>yard());$('yeni').focus({preventScroll:true});
 }
 function uyPoz(l,u){ // yanlış makinenin sahadaki son duruşu
-  const son=startRel(l),keep=boom.rel.slice();if(u.k==='basinc')return son;if(u.k==='acilma')return keep.map((v,i)=>lerp(v,son[i],.16));
+  const son=startRel(l),keep=boom.rel.slice();if(u.k==='basinc')return son;if(u.k==='acilma'){const q=ustPoz(l);G.uyC2=q;return q.rel;}
   // yetişmeyen bom kalıba doğru uzanır, engele değmeden durabildiği en yakın yerde kalır
   let iyi=son;const f=l.forms.reduce((a,b)=>b.x+b.w>a.x+a.w?b:a),gx=f.x+f.w/2,gy=-(f.base+f.h)-88;
   ara:for(let d=30;d<700;d+=20)for(const up of [0,40,90,150,220]){const rel=pose(gx-d,gy-up);fk(rel);if(Math.hypot(boom.tip.x-gx+d,boom.tip.y-gy+up)>12)continue;boom.rel=rel;hoseReset();const c=checkHits(24);if(!c||c.d>20){iyi=rel.slice();break ara;}}
@@ -1716,7 +1750,7 @@ function step(dt){
   if(G.mode!=='olay')G.t+=dt;G.mt+=dt;const l=lv();
   env();if((G.mode==='play'||G.mode==='pour')&&(G.play==='kariyer'||G.play==='lig')){G.ft+=dt;olayBak(dt);if(isaret())isaretci(dt);}if(G.yag)yagmur(dt);
   const m=G.mode;
-  if(m==='intro'){const k=ease(clamp(G.mt/G.dur,0,1)),o=boom.rel[0];for(let i=0;i<boom.n;i++)boom.rel[i]=lerp(G.from[i],G.to[i],k);boom.spin=Math.abs(boom.rel[0]-o)/dt*.8;fk(boom.rel);moveHose(dt);
+  if(m==='intro'){const k=ease(clamp(G.mt/G.dur,0,1)),o=boom.rel[0];if(G.sirali)acilis(clamp(G.mt/G.dur,0,1),boom.rel);else for(let i=0;i<boom.n;i++)boom.rel[i]=lerp(G.from[i],G.to[i],k);boom.spin=Math.abs(boom.rel[0]-o)/dt*.8;fk(boom.rel);moveHose(dt);
     if(G.mt>=G.dur){boom.rel=G.to.slice();fk(boom.rel);syncCtrl();boom.spin=0;setMode('play');}}
   else if(m==='unlock'){ // yeni model: kasa numarası değişir, bom eski boyundan yeni boyuna uzar
     if(G.mt>.5&&G.boomKey!==G.upB){setBoom(G.upB);cacheKey='';toast(`Daha Uzun Bom Açıldı: H${G.upB}, ${boom.n} kollu`,'good big',2);Snd.ok();}
@@ -1739,8 +1773,8 @@ function step(dt){
     if(m==='pour'&&G.spill>.5)stopPour();
   }
   else if(m==='olay')olayStep(dt);
-  else if(m==='uymadi'){const k=ease(clamp((G.mt-.9)/1.5,0,1));for(let i=0;i<boom.n;i++)boom.rel[i]=lerp(G.from[i],G.to[i],k);boom.spin=k>0&&k<1?.5:0;fk(boom.rel);moveHose(dt);
-    if(G.mt>2.5&&!G.uyS){G.uyS=1;G.shake=.7;Snd.fail();const q=SPEC[G.boomKey];toast(G.uy.k==='acilma'?`Bom açılamıyor: ${m1(q.open)} m ister, boşluk ${m1(l.tavan)} m.`:G.uy.k==='erisim'?`Yetişmiyor: ${m1(q.reach)} m uzanır, kalıp ${m1(uzak(l))} m.`:`${q.bar} bar bu betonu basamıyor.`,'bad',3);}if(G.mt>4.6)uyKart();}
+  else if(m==='uymadi'){const ac=G.uy.k==='acilma',v=clamp((G.mt-.9)/1.5,0,1),k=ac?(v<1?Math.pow(v,1.7):1-.07*Math.sin(clamp((G.mt-2.4)/.45,0,1)*PI)):ease(v);for(let i=0;i<boom.n;i++)boom.rel[i]=lerp(G.from[i],G.to[i],k);boom.spin=k>0&&k<1?.5:0;fk(boom.rel);moveHose(dt);
+    if(G.mt>(ac?2.4:2.5)&&!G.uyS){G.uyS=1;G.shake=ac?1:.7;if(ac){const c=G.uyC2;sparks(c.x,c.y,40);Snd.crash();if(navigator.vibrate)try{navigator.vibrate(70);}catch(e){}}else Snd.fail();const q=SPEC[G.boomKey];toast(ac?`Bom ${ustEngel(l).e} çarptı! ${m1(q.open)} m ister, boşluk ${m1(l.tavan)} m.`:G.uy.k==='erisim'?`Yetişmiyor: ${m1(q.reach)} m uzanır, kalıp ${m1(uzak(l))} m.`:`${q.bar} bar bu betonu basamıyor.`,'bad',3);}if(G.mt>4.6)uyKart();}
   else if(m==='over'){moveHose(dt);if(G.mt>(isRace()?.8:1.35)){G.bit==='patla'?badPour('Kalıp patladı','Perde duvarda beton basıncı birikti. Kısa kısa dök, gösterge inince devam et.'):G.bit?badPour('Beton yığıldı','Hortum aynı yerde çok kaldı. Butona bastıktan sonra hortumu durdurmadan gezdir.'):badPour('Fazla döküm','Beton yeşil çizgiyi aştı ve kalıptan taştı. Biraz daha erken bırak.');}}
   else if(m==='settle'){moveHose(dt);if(!con.stream.length&&con.flow<.03&&G.mt>.35||G.mt>3)verdict();}
   else if(m==='tamam'){moveHose(dt);if(G.play==='lig'){if(G.mt>1.500)ligSonraki();}else if(G.mt>.65)raceNext();}
