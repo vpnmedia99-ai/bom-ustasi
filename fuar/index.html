@@ -185,7 +185,7 @@ body:not(.portrait).demo #toast{top:calc(74px + var(--st));bottom:auto;max-width
     <p>Bomu engellerin arasından geçir, betonu tam kıvamında dök.</p>
     <div class="mbtn"><button class="btn" id="start">Oyuna Başla</button>
       <button class="btn alt" id="bDaily"></button><button class="btn alt" id="bRace"></button>
-      <button class="btn alt" id="bFree">Serbest Oyun<small>Bölüm ve bom seç</small></button><button class="btn alt" id="bFair">Fuar Modu<small>Yarışma ekranı</small></button></div>
+      <button class="btn alt" id="bFree">Serbest Oyun<small>Bölüm ve bom seç</small></button><button class="btn alt" id="bFair">Yarışma Ekranı<small>Günün ilk 10’u</small></button></div>
     <button class="lnk" id="fresh" hidden>Kariyere baştan başla</button>
   </div>
 </div>
@@ -1094,7 +1094,7 @@ let tIn=0,name_=null,later=0;const touched=()=>{tIn=0;};
 const table=(hi=-1)=>{const L=fairList();return L.length?`<ol class="top">${L.map((r,i)=>`<li class="${i===hi?'me':''}"><i>${i+1}</i><span>${r.ad}</span><b>${fmt(r.p)}</b></li>`).join('')}</ol>`:'<p class="sub">Bugün henüz skor yok. İlk sen ol.</p>';};
 function fair(){
   G.kiosk=true;$('menu').hidden=true;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch(()=>{});}catch(e){}
-  G.di=-1;attract();toast('Fuar modundan çıkış: sol üstteki logoya 2 saniye bas (veya Esc)','info',6);
+  G.di=-1;attract();toast('Yarışma ekranından çıkış: sol üstteki logoya 2 saniye bas (veya Esc)','info',6);
 }
 function attract(){closeSheet();closeCard();G.play='demo';$('attract').hidden=false;$('atb').hidden=true;name_=null;demoNext();}
 function demoNext(){G.di=(G.di+1)%DEMO.length;const d=DEMO[G.di];G.pilot={p:d.p,i:0};G.panelK=1;useLevel(LEVELS[d.i],LEVELS[d.i].boom,'wipe');$('atb').hidden=G.di%2===0;if(G.di%2)$('atb').innerHTML='<h2>Günün ilk 10\'u</h2>'+table();}
@@ -1114,7 +1114,7 @@ function saveName(){
   G.table=true;on('nxt',()=>{G.table=false;attract();});
 }
 function staff(){
-  G.play='demo';sheet(`<div class="full"><h2>Görevli menüsü</h2><p class="sub">Skorlar yalnızca bu cihazda, gün gün saklanır.</p></div><div class="acts"><button class="btn" id="sback">Fuara Dön</button><button class="btn alt" id="sclr">Bugünün Skorlarını Sil</button><button class="btn alt" id="sout">Fuar Modundan Çık</button></div>`,'one');
+  G.play='demo';$('attract').hidden=true;$('toast').className='';sheet(`<div class="full"><h2>Görevli menüsü</h2><p class="sub">Skorlar yalnızca bu cihazda, gün gün saklanır.</p></div><div class="acts"><button class="btn" id="sback">Yarışmaya Dön</button><button class="btn alt" id="sclr">Bugünün Skorlarını Sil</button><button class="btn alt" id="sout">Yarışma Ekranından Çık</button></div>`,'one');
   on('sback',attract);on('sout',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});goMenu();});let sure=false;on('sclr',()=>{if(!sure){sure=true;$('sclr').textContent='Emin misin? Tekrar bas';return;}DB.del(fairKey());attract();});
 }
 function kioskTick(dt){ // boşta kalan ekran tanıtıma döner
@@ -1218,7 +1218,7 @@ document.addEventListener('visibilitychange',()=>{if(Snd.ac)document.hidden?Snd.
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
 on('start',()=>career(false));on('fresh',()=>career(true));on('bDaily',daily);on('bRace',()=>startRace('yaris'));on('bFree',freeScreen);on('bFair',fair);on('home',()=>{$('home').blur();goMenu();});
-{let t=0,held=false;const a=$('attract'),lg=$('atl');lg.addEventListener('pointerdown',()=>{held=false;t=setTimeout(()=>{held=true;staff();},2000);});addEventListener('pointerup',()=>clearTimeout(t));addEventListener('pointercancel',()=>clearTimeout(t));
+{let t=0,held=false;const a=$('attract'),lg=$('atl');a.addEventListener('pointerdown',()=>{held=false;});lg.addEventListener('pointerdown',()=>{held=false;t=setTimeout(()=>{held=true;staff();},2000);});addEventListener('pointerup',()=>clearTimeout(t));addEventListener('pointercancel',()=>clearTimeout(t));
  a.addEventListener('click',()=>{if(held){held=false;return;}Snd.init();startRace('fuar');});}
 on('restart',()=>{restart();$('restart').blur();});on('skip',()=>{$('skip').blur();skipLevel();});
 $('mute').addEventListener('click',()=>{Snd.init();Snd.setMute(!Snd.muted);$('mute').blur();});
