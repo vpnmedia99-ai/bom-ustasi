@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// BOM USTASI, Usta Ligi canlı sıralaması
+// Yol: lig/{hafta}/skor/{oyuncu}   oyuncu = Firebase'in verdiği anonim kimlik
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Oyundaki hafta numarası. Saat dilimleri için baştan ve sondan pay bırakılır.
+    function haftaNo(kayma) {
+      return math.floor((request.time.toMillis() / 86400000.0 + kayma + 3) / 7);
+    }
+    function buHafta(h) {
+      return h.matches('^[0-9]{4}$') && int(h) >= haftaNo(-0.5) && int(h) <= haftaNo(0.6);
+    }
+
+    // Oyunda ulaşılabilecek puanın sınırları. Bunun dışındaki kayıt kabul edilmez.
+    function gecerli(d) {
+      return d.keys().hasOnly(['ad', 'puan', 'saha', 'sira', 't'])
+        && d.keys().hasAll(['ad', 'puan', 'saha', 'sira', 't'])
+        && d.ad is string && d.ad.matches('^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{1,10}$')
+        && d.saha is int && d.saha >= 1 && d.saha <= 10
+        && d.puan is int && d.puan % 10 == 0
+        && d.puan >= 300 * d.saha
+        && d.puan <= 2300 * d.saha + 75 * d.saha * (d.saha - 1)
+        && d.sira == d.saha * 100000 + d.puan
+        && d.t == request.time;
+    }
+
+    match /lig/{hafta}/skor/{oyuncu} {
+      // Listeyi herkes görür, ama en çok 50 kişi
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+
+      // Herkes yalnızca kendi satırını yazar, bu hafta için, daha iyi skorla, 10 saniyede bir
+      allow create: if request.auth != null && request.auth.uid == oyuncu
+        && buHafta(hafta) && gecerli(request.resource.data);
+      allow update: if request.auth != null && request.auth.uid == oyuncu
+        && buHafta(hafta) && gecerli(request.resource.data)
+        && request.resource.data.sira > resource.data.sira
+        && request.time > resource.data.t + duration.value(10, 's');
+
+      // Oyuncu kendi satırını silebilir
+      allow delete: if request.auth != null && request.auth.uid == oyuncu;
+    }
+  }
+}

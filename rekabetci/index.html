@@ -216,6 +216,16 @@ body.portrait .rz{grid-template-columns:repeat(2,minmax(0,1fr))} @media (max-wid
 @media (max-height:480px){#ayarp{padding-top:8px;padding-right:calc(62px + var(--sr))} #ayarp .panel{max-height:calc(100vh - 16px)} .sw{min-height:46px;padding:5px 12px;margin-top:5px} .sw span{font-size:12.5px;line-height:1.25} .sw b{font-size:15px} #ayarp .btn{margin-top:8px} body:not(.portrait) .rz{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px} body:not(.portrait) .rz>div{padding:4px 7px;gap:7px} body:not(.portrait) .rz svg{width:26px;height:26px;padding:5px} body:not(.portrait) .rz p{font-size:11.5px;line-height:1.2} body:not(.portrait) .rz b{font-size:13px}}
 #pour.olc span{display:block;transform:translateY(7px)}
 
+/* Canlı sıralama */
+.top .me em{color:#4a3800}
+.sek{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px} .sek button{background:var(--ink2);border:2px solid var(--line);border-radius:6px;min-height:44px;font-size:16px}
+.sek [aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b1400;font-weight:700}
+.cnl{overflow:hidden!important} body.portrait #final:has(.cnl){padding-top:calc(62px + var(--st))} #final .panel.cnl{display:flex;flex-direction:column;gap:12px} .cnl>*{flex:none} .cnl #lis{flex:0 1 auto;min-height:0;display:flex;flex-direction:column} .cnl #lis>*{flex:none}
+#final .cnl .big{display:inline-block;font-size:36px;margin:6px 14px 0 0!important} #final .cnl .tot{display:inline-block;font-size:17px;margin:0} #final .cnl .acts{margin-top:0}
+body.portrait .cnl .acts{display:grid;grid-template-columns:1fr 1fr} body.portrait .cnl .acts .btn{padding:0 10px;font-size:17px;min-height:50px} body.portrait .cnl .acts .btn:first-child:nth-last-child(3){grid-column:1/-1}
+.cnl #lis>.lic{flex:0 1 auto} .lic{max-height:430px;min-height:88px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain} .lic .top{margin:0} .lic .sub{padding:8px 2px} .lic .btn{margin-top:10px}
+.lal{min-height:22px;font-size:15px!important;margin-top:8px!important} .hat{color:#ff8a84!important} #final .lnk{color:#c3c8ce;min-height:36px;padding:0}
+@media (max-height:480px){.sek{margin-bottom:5px} .sek button{min-height:36px;font-size:14px} .lic{min-height:52px} #final .panel.cnl{gap:6px} #final .cnl .big{font-size:24px;margin-top:2px!important} #final .cnl .tot{font-size:15px} .cnl .acts .btn{min-height:42px;font-size:16px;padding:0 10px} .cnl h2+.sub{font-size:14px;margin:0} .lal{font-size:13px!important;margin-top:3px!important;min-height:16px} #final .lnk{min-height:28px;font-size:13px}}
 /* Mod seçim ekranına dönüş */
 .modsec{position:fixed;left:calc(12px + var(--sl));top:calc(10px + var(--st));height:44px;display:flex;align-items:center;gap:8px;padding:0 14px 0 8px;
   border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;text-align:left;pointer-events:auto;touch-action:manipulation}
@@ -1525,7 +1535,7 @@ function endRace(){
 let ligCik=-1e9;
 const ligKey=()=>'lig.'+haftaNo(),ligList=()=>DB.get(ligKey(),[]);
 const ligL=k=>{const q=mulberry(haftaNo()*37+11);let v=0;for(let i=0;i<=k;i++)v=q();const l=ligGen(LIGP[k][Math.floor(v*LIGP[k].length)],k),y=LIG_YER[(k*3+haftaNo())%10];l.site=y[0];l.name=y[1];return l;}; // haftada her şantiye bir kez
-function startLig(){closeSheet();$('menu').hidden=true;$('toast').className='';G.play='lig';G.lvl=-1;G.lk=0;G.saha=0;G.score=0;G.ilk=true;ligKesif();}
+function startLig(){G.lh=haftaNo();closeSheet();$('menu').hidden=true;$('toast').className='';G.play='lig';G.lvl=-1;G.lk=0;G.saha=0;G.score=0;G.ilk=true;ligKesif();}
 function ligKesif(){
   const l=ligL(G.lk);setMode('final');G.kes=20;G.lmk=G.lmk||'37';
   kesifEkran({l,bas:`Saha ${G.lk+1}/10`,alt:`${l.name}, döküm süresi ${l.sure} sn`,sayac:20,not:`${l.tag}. Süre bitince seçili makine gider. Çarparsan, dökümü tutturamazsan ya da yanlış makine seçersen lig biter.`,kilit:()=>false,git:ligGit},G.lmk);
@@ -1540,18 +1550,82 @@ function ligOk(){ // saha tamam
 function ligSonraki(){G.lk++;if(G.lk>=10)return ligBitti('On saha tamam!','Bu haftanın bütün sahalarını tek hakla bitirdin.');ligKesif();}
 function ligBitti(h,s){
   drag=null;con.flow=0;$('toast').className='';closeCard();setMode('final');G.uy=null;G.ligS=[h,s];const L=ligList();
-  if(G.saha&&(L.length<10||L.some(e=>e.n<G.saha||e.n===G.saha&&e.p<G.score)))return nameScreen();ligSonuc(-1);
+  if(G.saha&&(L.length<10||L.some(e=>e.n<G.saha||e.n===G.saha&&e.p<G.score)||canliRekor()))return nameScreen();ligSonuc(-1);
 }
 function ligSonuc(i){
-  const [h,s]=G.ligS;sheet(`<div class="full"><h2>${h}</h2><p class="sub">${s}</p><div class="big" style="margin-top:12px">${G.saha} saha</div><p class="tot">${fmt(G.score)} puan${i>=0?`, haftanın ${i+1}. sırası`:''}</p></div><div class="full">${table(i)}</div><div class="acts"><button class="btn" id="lgo">Tekrar Dene</button><button class="btn alt" id="copy">Skoru Kopyala</button><button class="btn alt" id="tomenu">Menü</button></div>`,'one');
-  on('lgo',startLig);on('tomenu',goMenu);on('copy',()=>copyScore(`BOM USTASI | Usta Ligi, ${haftaAd()}\nDayandığım saha: ${G.saha}/10\nPuan: ${fmt(G.score)}`));$('lgo').focus({preventScroll:true});
+  const [h,s]=G.ligS;sheet(`<div class="full"><h2>${h}</h2><p class="sub">${s}</p><div class="big" style="margin-top:12px">${G.saha} saha</div><p class="tot">${fmt(G.score)} puan${i>=0?canliVar()?`, bu cihazda ${i+1}. sırada`:`, haftanın ${i+1}. sırası`:''}</p></div><div class="full" id="lis">${canliVar()?'':table(i)}</div><div class="acts"><button class="btn" id="lgo">Tekrar Dene</button><button class="btn alt" id="copy">Skoru Kopyala</button><button class="btn alt" id="tomenu">Menü</button></div>`,canliVar()?'one cnl':'one');
+  on('lgo',startLig);on('tomenu',goMenu);on('copy',()=>copyScore(`BOM USTASI | Usta Ligi, ${haftaAd()}\nDayandığım saha: ${G.saha}/10\nPuan: ${fmt(G.score)}`));$('lgo').focus({preventScroll:true});if(canliVar())ligListe('canli',i);
+}
+
+/* ---------- Canlı sıralama: Usta Ligi, haftalık ilk 50 (Firebase) ----------
+   apiKey ve projectId gizli değildir, güvenliği firebase/firestore.rules sağlar.
+   İkisi boşken canlı sıralama kapalıdır ve oyun yalnızca bu cihazdaki listeyi kullanır. */
+const CANLI={apiKey:'',projectId:''},canliVar=()=>!!(CANLI.apiKey&&CANLI.projectId);
+const FBD=()=>`projects/${CANLI.projectId}/databases/(default)/documents`,FBU=()=>'https://firestore.googleapis.com/v1/'+FBD();
+const siraDeg=e=>e.n*1e5+e.p;
+async function istek(url,body,tok,yol='POST'){
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),9000),h={};if(body)h['Content-Type']='application/json';if(tok)h.Authorization='Bearer '+tok;
+  try{const c=await fetch(url,{method:yol,headers:h,body:body?JSON.stringify(body):undefined,signal:a.signal});return{kod:c.status,ok:c.ok,j:await c.json().catch(()=>null)};}catch(e){return{kod:0,ok:false,j:null};}finally{clearTimeout(t);}
+}
+// Uygunsuz takma adlar: yazarken kabul edilmez, listede MİSAFİR görünür
+const KOTU=/OROSPU|SIKTIR|SIKER|SIKIK|AMCIK|YAR+AK|GOTVER|PEZEVEN|IBNE|KAHPE|PORNO|HITLER|FETO/,KOTU1=/^(AMK|AQ|PIC|SIK|GOT|OC|PKK|ISID|SIKIM|SEKS)$/;
+function kotuAd(ad){if(/AMINA|AMINI/.test(ad))return true;const d=ad.replace(/[ÇĞİÖŞÜ]/g,c=>({Ç:'C',Ğ:'G',İ:'I',Ö:'O',Ş:'S',Ü:'U'})[c]),t=d.replace(/(.)\1+/g,'$1');return KOTU.test(d)||KOTU.test(t)||KOTU1.test(d)||KOTU1.test(t);}
+const temizAd=ad=>{const t=[...String(ad)].filter(c=>ABC.includes(c)).slice(0,10).join('');return !t||kotuAd(t)?'MİSAFİR':t;};
+// Anonim kimlik: bu cihaz için bir kez alınır, e-posta ya da şifre istemez
+let jeton=null;
+async function oyuncu(){
+  if(jeton&&jeton.son>Date.now())return jeton;const o=DB.get('oyuncu',null);
+  if(o&&o.r){const c=await istek('https://securetoken.googleapis.com/v1/token?key='+CANLI.apiKey,{grant_type:'refresh_token',refresh_token:o.r});
+    if(c.ok&&c.j){DB.set('oyuncu',{u:c.j.user_id,r:c.j.refresh_token});return jeton={u:c.j.user_id,t:c.j.id_token,son:Date.now()+(c.j.expires_in-120)*1e3};}
+    if(c.kod!==400)return null;}
+  const c=await istek('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+CANLI.apiKey,{returnSecureToken:true});if(!c.ok||!c.j)return null;
+  DB.set('oyuncu',{u:c.j.localId,r:c.j.refreshToken});return jeton={u:c.j.localId,t:c.j.idToken,son:Date.now()+(c.j.expiresIn-120)*1e3};
+}
+const canliRekor=()=>{if(!canliVar())return false;const b=DB.get('ligcan',null);return !b||b.h!==G.lh||siraDeg({n:G.saha,p:G.score})>b.s;};
+// Skor önce cihazda bekler, sonra gönderilir. Bağlantı yoksa sonraki açılışta yeniden denenir.
+function canliEkle(e){const b=DB.get('ligbek',null);if(!b||b.h!==e.h||siraDeg(e)>siraDeg(b))DB.set('ligbek',e);}
+async function canliGonder(){
+  const e=DB.get('ligbek',null);if(!e)return'';const bitti=()=>{const b=DB.get('ligbek',null);if(b&&b.h===e.h&&siraDeg(b)===siraDeg(e))DB.del('ligbek');};
+  if(e.h<haftaNo()-1){bitti();return'';}const o=await oyuncu();if(!o)return'ag';
+  const c=await istek(FBU()+':commit',{writes:[{update:{name:`${FBD()}/lig/${e.h}/skor/${o.u}`,fields:{ad:{stringValue:e.ad},puan:{integerValue:String(e.p)},saha:{integerValue:String(e.n)},sira:{integerValue:String(siraDeg(e))}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]},o.t);
+  if(c.ok){bitti();DB.set('ligcan',{h:e.h,s:siraDeg(e)});return'tamam';}
+  if(c.kod===401)jeton=null;if(c.kod!==403)return'ag';
+  const g=await istek(`${FBU()}/lig/${e.h}/skor/${o.u}`,null,null,'GET');if(!g.ok&&g.kod!==404)return'ag'; // reddedildi: daha iyi skoru mu var, çok mu sık yazdı?
+  const v=g.ok&&g.j.fields?+g.j.fields.sira.integerValue:0;if(v>=siraDeg(e)){bitti();DB.set('ligcan',{h:e.h,s:v});return'tamam';}
+  if(v)return'bekle';bitti();return'red';
+}
+let canliSon=null;
+async function canliOku(){ // {h,z,l}: en çok dakikada bir okunur
+  const h=haftaNo();if(canliSon&&canliSon.h===h&&Date.now()-canliSon.z<6e4)return canliSon;
+  const c=await istek(`${FBU()}/lig/${h}:runQuery`,{structuredQuery:{from:[{collectionId:'skor'}],orderBy:[{field:{fieldPath:'sira'},direction:'DESCENDING'}],limit:50}});
+  if(!c.ok||!Array.isArray(c.j))return null;
+  return canliSon={h,z:Date.now(),l:c.j.filter(x=>x.document&&x.document.fields).map(({document:d})=>({u:d.name.split('/').pop(),ad:temizAd(d.fields.ad&&d.fields.ad.stringValue||''),n:Math.trunc(+(d.fields.saha||{}).integerValue)||0,p:Math.trunc(+(d.fields.puan||{}).integerValue)||0}))};
+}
+let lisNo=0;
+async function ligListe(sek,hi=-1,taze){
+  const no=++lisNo,kap=$('lis');if(!kap)return;const eski=()=>no!==lisNo||$('lis')!==kap;
+  kap.innerHTML=`<div class="sek" role="group" aria-label="Liste seçimi"><button id="scan" aria-pressed="${sek==='canli'}">Canlı ilk 50</button><button id="syer" aria-pressed="${sek!=='canli'}">Bu cihaz</button></div><div class="lic" id="lic" tabindex="0" aria-live="polite">${sek==='canli'?'<p class="sub">Canlı sıralama yükleniyor…</p>':table(hi,true)}</div><p class="sub lal" id="lal"></p>`;
+  on('scan',()=>ligListe('canli',hi));on('syer',()=>ligListe('yerel',hi));if(sek!=='canli'){$('lal').textContent='Yalnızca bu cihazda oynanan turlar.';return;}
+  const bek=!!DB.get('ligbek',null),d=await canliGonder();if(d==='tamam'||taze)canliSon=null;const c=await canliOku();if(eski())return;
+  const kim=(DB.get('oyuncu',null)||{}).u,ben=DB.get('ligcan',null),benim=ben&&ben.h===haftaNo()?ben.s:0;
+  if(!c){$('lic').innerHTML='<p class="sub">Canlı sıralamaya ulaşılamadı. İnternet bağlantını kontrol et.</p><button class="btn alt" id="lyen">Yeniden Dene</button>';$('lal').textContent=bek&&d!=='tamam'?'Skorun bu cihazda bekliyor, bağlantı gelince gönderilecek.':'';on('lyen',()=>ligListe('canli',hi,true));return;}
+  const i=c.l.findIndex(x=>x.u===kim),son=c.l[49];
+  $('lic').innerHTML=c.l.length?`<ol class="top">${c.l.map((x,q)=>`<li class="${q===i?'me':''}"><i>${q+1}</i><span>${x.ad}<em>${x.n} saha</em></span><b>${fmt(x.p)}</b></li>`).join('')}</ol>`:'<p class="sub">Bu hafta canlı listede henüz kimse yok. İlk sen ol.</p>';
+  const me=$('lic').querySelector('.me');if(me)$('lic').scrollTop=me.offsetTop-$('lic').offsetTop-$('lic').clientHeight/2;
+  const y=d==='red'?'Skorun canlı listeye kabul edilmedi.':d==='ag'||d==='bekle'?'Skorun bu cihazda bekliyor, birazdan yeniden gönderilecek.':i>=0?`Canlı listede ${i+1}. sıradasın.`:benim&&son?`İlk 50’nin dışındasın. 50. sıra: ${son.n} saha, ${fmt(son.p)} puan.`:'';
+  $('lal').innerHTML=y+(benim?` <button class="lnk" id="lsil">Kaydımı sil</button>`:'');if(benim)sure('lsil','Listeden silinsin mi? Tekrar bas',async()=>{$('lsil').disabled=true;const s=await canliSil();if(eski())return;if(s)ligListe('canli',hi,true);else $('lal').textContent='Kaydın silinemedi. Biraz sonra yeniden dene.';});
+}
+async function canliSil(){const o=await oyuncu();if(!o)return false;const c=await istek(`${FBU()}/lig/${haftaNo()}/skor/${o.u}`,null,o.t,'DELETE');if(!c.ok)return false;DB.del('ligcan');DB.del('ligbek');return true;}
+function ligGiris(){ // ligden önce: kural özeti ve sıralama
+  sheet(`<div class="full"><h2>Usta Ligi, ${haftaAd()}</h2><p class="sub">Tek hak, on saha. Makineni 20 saniyede seçersin.</p></div><div class="full" id="lis"></div><div class="acts"><button class="btn" id="lgo">Başla</button><button class="btn alt" id="fno">Kapat</button></div>`,'one cnl');
+  on('lgo',startLig);on('fno',closeSheet);$('lgo').focus({preventScroll:true});ligListe('canli');
 }
 
 /* ---------- Fuar modu: tanıtım, yarış, takma ad, günün ilk 10'u ---------- */
 const fairKey=()=>'fuar.'+dayKey(),fairList=()=>DB.get(fairKey(),[]);
 const DEMO=[{i:0,p:[[622,226],[789,206],[950,130]]},{i:8,p:[[618,277],[770,331],[928,252],[1076,196],[1250,185]]},{i:1,p:[[670,148],[828,186],[1034,130]]}];
 let tIn=0,name_=null,later=0;const touched=()=>{tIn=0;};
-const table=(hi=-1)=>{const lg=G.play==='lig',L=lg?ligList():fairList();return L.length?`<ol class="top">${L.map((r,i)=>`<li class="${i===hi?'me':''}"><i>${i+1}</i><span>${r.ad}${lg?`<em>${r.n} saha</em>`:''}</span><b>${fmt(r.p)}</b></li>`).join('')}</ol>`:`<p class="sub">${lg?'Bu hafta':'Bugün'} henüz skor yok. İlk sen ol.</p>`;};
+const table=(hi=-1,lg=G.play==='lig')=>{const L=lg?ligList():fairList();return L.length?`<ol class="top">${L.map((r,i)=>`<li class="${i===hi?'me':''}"><i>${i+1}</i><span>${r.ad}${lg?`<em>${r.n} saha</em>`:''}</span><b>${fmt(r.p)}</b></li>`).join('')}</ol>`:`<p class="sub">${lg?'Bu hafta':'Bugün'} henüz skor yok. İlk sen ol.</p>`;};
 function fair(){
   G.kiosk=true;$('menu').hidden=true;try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();p&&p.catch(()=>{});}catch(e){}
   G.di=-1;attract();toast('Yarışma ekranından çıkış: sol üstteki logoya 2 saniye bas (veya Esc)','info',6);
@@ -1564,12 +1638,12 @@ function pilot(dt){ // tanıtımda oyunu kendi oynar
 }
 const ABC='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 function nameScreen(){
-  name_='';tIn=0;sheet(`<div class="full"><h2>${G.play==='lig'?`${G.ligS[0]}: ${G.saha} saha, ${fmt(G.score)} puan`:`${fmt(G.score)} puan, ${G.pours} döküm`}</h2><p class="sub">Tabloya yazmak için takma adını gir.</p><div class="nm" id="nm"></div></div><div class="full abc">${[...ABC].map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button data-c="<" class="w">Sil</button></div><div class="acts"><button class="btn" id="nok">Kaydet</button></div>`,'one');
-  $('final').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>typeName(e.dataset.c));on('nok',saveName);typeName('');
+  const cn=G.play==='lig'&&canliVar();name_=cn?DB.get('takma',''):'';tIn=0;sheet(`<div class="full"><h2>${G.play==='lig'?`${G.ligS[0]}: ${G.saha} saha, ${fmt(G.score)} puan`:`${fmt(G.score)} puan, ${G.pours} döküm`}</h2><p class="sub" id="nsub">${cn?'Takma adın ve skorun herkese açık listede görünür. Gerçek adını yazma.':'Tabloya yazmak için takma adını gir.'}</p><div class="nm" id="nm"></div></div><div class="full abc">${[...ABC].map(c=>`<button data-c="${c}">${c}</button>`).join('')}<button data-c="<" class="w">Sil</button></div><div class="acts"><button class="btn" id="nok">${cn?'Canlı Listeye Gir':'Kaydet'}</button>${cn?'<button class="btn alt" id="nyer">Yalnızca Bu Cihaz</button>':''}</div>`,'one');
+  $('final').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>typeName(e.dataset.c));on('nok',()=>saveName());if(cn)on('nyer',()=>saveName(true));typeName('');
 }
 function typeName(c){touched();if(c==='<')name_=name_.slice(0,-1);else if(name_.length<10)name_+=c;if(c)Snd.click();$('nm').innerHTML=name_?name_:'<span>MİSAFİR</span>';}
-function saveName(){
-  if(G.play==='lig'){const e={ad:name_||'MİSAFİR',p:G.score,n:G.saha},L=ligList();name_=null;L.push(e);L.sort((a,b)=>b.n-a.n||b.p-a.p);const i=L.indexOf(e);DB.set(ligKey(),L.slice(0,10));const b=DB.get('ligen',{n:0,p:0});if(e.n>b.n||e.n===b.n&&e.p>b.p)DB.set('ligen',{n:e.n,p:e.p});if(i<3)Snd.win();return ligSonuc(i<10?i:-1);}
+function saveName(yerel){
+  if(G.play==='lig'){if(canliVar()&&!yerel){if(kotuAd(name_)){const q=$('nsub');q.textContent='Bu takma ad listeye uygun değil. Başka bir ad yaz.';q.classList.add('hat');Snd.fail();return;}if(name_)DB.set('takma',name_);canliEkle({h:G.lh,ad:name_||'MİSAFİR',n:G.saha,p:G.score});}const e={ad:name_||'MİSAFİR',p:G.score,n:G.saha},L=ligList();name_=null;L.push(e);L.sort((a,b)=>b.n-a.n||b.p-a.p);const i=L.indexOf(e);DB.set(ligKey(),L.slice(0,10));const b=DB.get('ligen',{n:0,p:0});if(e.n>b.n||e.n===b.n&&e.p>b.p)DB.set('ligen',{n:e.n,p:e.p});if(i<3)Snd.win();return ligSonuc(i<10?i:-1);}
   const e={ad:name_||'MİSAFİR',p:G.score,n:G.pours},L=fairList();name_=null;L.push(e);L.sort((a,b)=>b.p-a.p);const pos=L.indexOf(e);DB.set(fairKey(),L.slice(0,10));tIn=0;
   if(pos<3)Snd.win();sheet(`<div class="full"><h2>${pos<10?`Günün ${pos+1}. sırasındasın!`:'Tebrikler, güzel döküm!'}</h2><p class="sub">${pos<10?e.ad+', '+fmt(e.p)+' puan':'İlk 10 için bir tur daha dene.'}</p></div><div class="full">${table(pos)}</div><div class="acts"><button class="btn" id="nxt">Sıradaki Oyuncu</button></div>`,'one');
   G.table=true;on('nxt',()=>{G.table=false;attract();});
@@ -1674,7 +1748,7 @@ const endPour=e=>{if(e.pointerId===pourId){pourId=null;olayBas(false);stopPour()
 addEventListener('pointerup',endPour);addEventListener('pointercancel',endPour);
 const ARROW={ArrowLeft:['x',-1],ArrowRight:['x',1],ArrowUp:['y',-1],ArrowDown:['y',1]};
 addEventListener('keydown',e=>{
-  touched();if(name_!==null){const c=e.key.toLocaleUpperCase('tr');if(e.key==='Enter'){e.preventDefault();saveName();}else if(e.key==='Backspace')typeName('<');else if(c.length===1&&ABC.includes(c))typeName(c);return;}
+  touched();if(name_!==null){const c=e.key.toLocaleUpperCase('tr');if(e.key==='Enter'){if(document.activeElement&&document.activeElement.id==='nyer')return;e.preventDefault();saveName();}else if(e.key==='Backspace')typeName('<');else if(c.length===1&&ABC.includes(c))typeName(c);return;}
   if(G.kiosk&&e.key==='Escape'){staff();return;}
   if(G.pz){if(e.key==='Escape')ayarKapa();return;}
   if(G.play==='demo'){if($('final').hidden&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();startRace('fuar');}return;}
@@ -1689,7 +1763,7 @@ addEventListener('blur',()=>{keys={};drag=null;pourId=null;olayBas(false);stopPo
 document.addEventListener('visibilitychange',()=>{if(Snd.ac)document.hidden?Snd.ac.suspend():Snd.ac.resume();});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
-on('start',()=>career(false));sure('fresh','Tüm ilerleme silinsin mi? Tekrar bas',()=>career(true));on('bLig',startLig);on('bDaily',daily);on('bRace',()=>startRace('yaris'));on('bFree',freeScreen);on('bFair',fair);on('home',()=>{$('home').blur();if(G.play==='lig'&&G.mode!=='final'){if(performance.now()-ligCik<3000)return goMenu();ligCik=performance.now();toast('Çıkarsan lig turun biter. Çıkmak için tekrar bas.','bad',3);return;}G.play==='kariyer'?yard():goMenu();});
+on('start',()=>career(false));sure('fresh','Tüm ilerleme silinsin mi? Tekrar bas',()=>career(true));on('bLig',()=>canliVar()?ligGiris():startLig());on('bDaily',daily);on('bRace',()=>startRace('yaris'));on('bFree',freeScreen);on('bFair',fair);on('home',()=>{$('home').blur();if(G.play==='lig'&&G.mode!=='final'){if(performance.now()-ligCik<3000)return goMenu();ligCik=performance.now();toast('Çıkarsan lig turun biter. Çıkmak için tekrar bas.','bad',3);return;}G.play==='kariyer'?yard():goMenu();});
 {let t=0,held=false;const a=$('attract'),lg=$('atl');a.addEventListener('pointerdown',()=>{held=false;});lg.addEventListener('pointerdown',()=>{held=false;t=setTimeout(()=>{held=true;staff();},2000);});addEventListener('pointerup',()=>clearTimeout(t));addEventListener('pointercancel',()=>clearTimeout(t));
  a.addEventListener('click',()=>{if(held){held=false;return;}Snd.init();startRace('fuar');});}
 on('ayar',()=>{$('ayar').blur();G.pz?ayarKapa():ayarAc();});on('restart',()=>{restart();$('restart').blur();});on('skip',()=>{$('skip').blur();skipLevel();});
