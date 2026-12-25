@@ -1560,7 +1560,7 @@ function ligSonuc(i){
 /* ---------- Canlı sıralama: Usta Ligi, haftalık ilk 50 (Firebase) ----------
    apiKey ve projectId gizli değildir, güvenliği firebase/firestore.rules sağlar.
    İkisi boşken canlı sıralama kapalıdır ve oyun yalnızca bu cihazdaki listeyi kullanır. */
-const CANLI={apiKey:'',projectId:''},canliVar=()=>!!(CANLI.apiKey&&CANLI.projectId);
+const CANLI={apiKey:'AIzaSyCwo_UzXkK-ymqVHNtiF6ShT6n2TjkBSA8',projectId:'bom-ustasi'},canliVar=()=>!!(CANLI.apiKey&&CANLI.projectId);
 const FBD=()=>`projects/${CANLI.projectId}/databases/(default)/documents`,FBU=()=>'https://firestore.googleapis.com/v1/'+FBD();
 const siraDeg=e=>e.n*1e5+e.p;
 async function istek(url,body,tok,yol='POST'){
