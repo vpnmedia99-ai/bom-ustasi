@@ -209,6 +209,10 @@ body.portrait.oyun #ayar{position:fixed;right:calc(20px + var(--sr));top:var(--l
 #ayarp{align-items:flex-start;justify-content:flex-end;padding:calc(64px + var(--st)) calc(12px + var(--sr)) 12px 12px;pointer-events:auto;background:rgba(23,25,28,.28)} #ayarp .panel{width:min(400px,100%)}
 .sw{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--ink2);border-radius:6px;padding:10px 12px;margin-top:8px;min-height:56px} .sw span{flex:1;font-size:14px;color:#c3c8ce;line-height:1.35} .sw b{display:block;color:#fff;font-size:17px} .sw i{flex:none;width:50px;height:28px;border-radius:14px;background:#4a5058;position:relative;transition:background .15s} .sw i:after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s} .sw[aria-checked=true] i{background:var(--green)} .sw[aria-checked=true] i:after{transform:translateX(22px)}
 #ayarp .btn{width:100%;margin-top:14px}
+.alt2{display:flex;gap:20px;align-self:stretch} body.portrait .alt2{justify-content:center;gap:0} #menu .alt2 .lnk{font-size:14px;line-height:1.25} #ver{flex:none} body.portrait #menu .alt2 .lnk{padding:0 8px}
+@media (max-height:480px){body:not(.portrait) .alt2{gap:14px} body:not(.portrait) #menu .alt2 .lnk{font-size:13px;padding:0}}
+.ynk{position:sticky;bottom:0;background:var(--ink);box-shadow:0 28px 0 var(--ink);padding:10px 0 2px;margin:0!important}
+.yn h3{font-size:18px;color:#fff;margin:0} .yn h3 small{font-size:14px;font-weight:400;color:#b9bec5;margin-left:10px} .yn ul{margin:4px 0 14px;padding-left:18px;color:#d5d9de;font-size:15px;line-height:1.45} .yn section:last-child ul{margin-bottom:0}
 .rz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} .rz>div{display:flex;gap:10px;align-items:center;background:var(--ink2);border-radius:6px;padding:9px 10px;min-width:0} .rz svg{flex:none;width:40px;height:40px;padding:8px;border-radius:50%;background:#3a3f46;fill:none;stroke:#8d949c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .rz .ok svg{background:var(--amber);stroke:#1b1400}
 .rz p{font-size:13px;line-height:1.3;color:#c3c8ce;min-width:0} .rz b{display:block;font-size:15px;color:#c3c8ce} .rz .ok b{color:#fff} .rz em{font-style:normal;color:var(--amber);font-variant-numeric:tabular-nums}
 body.portrait .rz{grid-template-columns:repeat(2,minmax(0,1fr))} @media (max-width:430px){.rz>div{padding:7px 8px;gap:8px} .rz svg{width:32px;height:32px;padding:6px} .rz p{font-size:12px} .rz b{font-size:14px}}
@@ -248,7 +252,7 @@ body.portrait .cnl .acts{display:grid;grid-template-columns:1fr 1fr} body.portra
     <div class="mbtn"><button class="btn" id="start">Oyuna Başla</button>
       <button class="btn alt" id="bLig"></button><button class="btn alt" id="bDaily"></button><button class="btn alt" id="bRace"></button>
       <button class="btn alt" id="bFree">Serbest Oyun<small>Bölüm ve bom seç</small></button><button class="btn alt" id="bAt"></button></div>
-    <button class="lnk" id="fresh" hidden>Kariyere baştan başla</button>
+    <div class="alt2"><button class="lnk" id="fresh" hidden>Kariyere baştan başla</button><button class="lnk" id="ver"></button></div>
   </div>
 </div>
 
@@ -1343,6 +1347,19 @@ function rozetIs(){ // iş bitince
   const i=G.lvl,ek=(k,n)=>{if(!RZ.n[k].includes(i))RZ.n[k].push(i);if(RZ.n[k].length>=n)rozet(k);};
   if(!G.carp){ek('temiz',5);if(LEVELS[i].site==='turbin')rozet('firtina');}if(G.dogru)ek('kucuk',5);if(G.goz&&!AYAR.kesik&&!AYAR.sari)rozet('goz');rozetDurum();rSave();
 }
+// Yeni sürüm çıkarken en üste bir satır ekle: [numara, tarih, değişenler]. Menüdeki numara ilk satırdan gelir.
+const SURUM=[
+  ['5.0','25 Aralık 2026',['Günlük Görev zorlaştı, süre salise ile ölçülüyor, günün canlı ilk 50\'si geldi.','Kariyere canlı sıralama geldi. Rehber çizgiler kapalıyken bitirilen iş daha çok puan verir.','Sürpriz olaylar her denemede değişiyor. Sağanak yağmur eklendi.','Atölye artık Mağaza: projektör, hassas vana ve çelik koruma dahil 8 geliştirme.','Biten işi tekrar yapınca kârın bir kısmı yine ödenir.','Yarışma Ekranı Rekabetçi\'den kalktı, Fuar Modu\'nda duruyor.','Sarı "BIRAK" çizgisi düzeltildi, artık erken bıraktırmıyor.']],
+  ['4.1','25 Aralık 2026',['Usta Ligi\'ne haftanın canlı ilk 50\'si geldi.','Fuar Modu ve Rekabetçi için seçim ekranı eklendi.']],
+  ['4.0','',['Saha keşfi: doğru makineyi ölçülere bakıp sen seçiyorsun.','Usta Ligi, bölüm süreleri ve telefonda tam ekran.']],
+  ['3.0','',['Kariyer: 10 iş, altı makinenin gerçek değerleri, para ve itibar.','Döşeme serme, perde duvar, beton kıvamı, sürpriz olaylar ve rozetler.']],
+  ['2.0','',['10 bölüm, H37\'den H68\'e altı bom, Günlük Görev ve Zamana Karşı.']],
+  ['1.0','',['İlk sürüm: 5 bölüm.']]];
+function yenilik(){
+  $('menu').hidden=true;
+  sheet(`<div class="full kbar"><div><h2>Yenilikler</h2><p class="sub">Şu anki sürüm: ${SURUM[0][0]}</p></div></div><div class="full"><div class="yn">${SURUM.map(v=>`<section><h3>Sürüm ${v[0]}${v[1]?`<small>${v[1]}</small>`:''}</h3><ul>${v[2].map(m=>`<li>${m}</li>`).join('')}</ul></section>`).join('')}</div><div class="acts ynk"><button class="btn alt" id="vback">Ana Menü</button></div></div>`,'pano');
+  on('vback',()=>{goMenu();$('ver').focus({preventScroll:true});});$('vback').focus({preventScroll:true});
+}
 function rozetler(){
   sheet(`<div class="full kbar"><div><h2>Rozetler</h2><p class="sub">Kariyerde kazanılır, kariyeri sıfırlasan da kalır.</p></div><div class="cash">${RZN()}/${Object.keys(ROZET).length}</div></div><div class="full rz">${Object.entries(ROZET).map(([k,a])=>{const o=RZ.a[k],n=!o&&a[3]?a[3]():0;return `<div class="${o?'ok':''}"><svg viewBox="0 0 24 24" aria-hidden="true">${a[2]}</svg><p><b>${a[0]}${o?'':n?` <em>${Math.min(n[0],n[1])}/${n[1]}</em>`:''}</b>${a[1]}</p></div>`;}).join('')}</div><div class="acts"><button class="btn alt" id="rback">İş Panosu</button></div>`,'pano');
   on('rback',()=>board());$('rback').focus({preventScroll:true});
@@ -1405,7 +1422,7 @@ function goMenu(){
 }
 function menuText(){
   const g=DB.get('gunluk',{}),y=DB.get('yaris',0),ok=K.r.some(Boolean),f=firstJob();
-  $('start').innerHTML=ok?`Kariyere Devam Et<small>${f<0?'Bütün işler tamam':(f+1)+'. iş'}, ${fmt(K.itibar)} itibar</small>`:'Oyuna Başla';$('fresh').hidden=!ok;
+  $('start').innerHTML=ok?`Kariyere Devam Et<small>${f<0?'Bütün işler tamam':(f+1)+'. iş'}, ${fmt(K.itibar)} itibar</small>`:'Oyuna Başla';$('fresh').hidden=!ok;$('ver').textContent='Sürüm '+SURUM[0][0]+': yenilikler';
   $('bDaily').innerHTML='Günlük Görev<small>'+(g.gun===dayKey()&&g.s?'Bugün '+salise(g.s):dayText())+'</small>';{const L=ligList();$('bLig').innerHTML='Usta Ligi: tek hak, on saha<small>'+haftaAd()+(L.length?`, en iyi ${L[0].n} saha`:', ilk sırayı sen al')+'</small>';}$('bAt').innerHTML='Mağaza<small>'+(K.para?tl(K.para)+' kasada':'Projektör, hız, koruma')+'</small>';$('bRace').innerHTML='Zamana Karşı<small>'+(y?'Rekor '+fmt(y):'60 saniye')+'</small>';
 }
 // Silen düğmeler iki basış ister
@@ -1788,7 +1805,7 @@ addEventListener('blur',()=>{keys={};drag=null;pourId=null;olayBas(false);stopPo
 document.addEventListener('visibilitychange',()=>{if(Snd.ac)document.hidden?Snd.ac.suspend():Snd.ac.resume();});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault());
-on('start',()=>career(false));sure('fresh','Tüm ilerleme silinsin mi? Tekrar bas',()=>career(true));on('bLig',()=>canliVar()?ligGiris():startLig());on('bDaily',()=>canliVar()?gunGiris():daily());on('bRace',()=>startRace('yaris'));on('bFree',freeScreen);on('bAt',()=>{yard();shop();});on('home',()=>{$('home').blur();if(G.play==='lig'&&G.mode!=='final'){if(performance.now()-ligCik<3000)return goMenu();ligCik=performance.now();toast('Çıkarsan lig turun biter. Çıkmak için tekrar bas.','bad',3);return;}G.play==='kariyer'?yard():goMenu();});
+on('start',()=>career(false));sure('fresh','Tüm ilerleme silinsin mi? Tekrar bas',()=>career(true));on('bLig',()=>canliVar()?ligGiris():startLig());on('bDaily',()=>canliVar()?gunGiris():daily());on('bRace',()=>startRace('yaris'));on('bFree',freeScreen);on('ver',yenilik);on('bAt',()=>{yard();shop();});on('home',()=>{$('home').blur();if(G.play==='lig'&&G.mode!=='final'){if(performance.now()-ligCik<3000)return goMenu();ligCik=performance.now();toast('Çıkarsan lig turun biter. Çıkmak için tekrar bas.','bad',3);return;}G.play==='kariyer'?yard():goMenu();});
 on('ayar',()=>{$('ayar').blur();G.pz?ayarKapa():ayarAc();});on('restart',()=>{restart();$('restart').blur();});on('skip',()=>{$('skip').blur();skipLevel();});
 $('mute').addEventListener('click',()=>{Snd.init();Snd.setMute(!Snd.muted);$('mute').blur();});
 addEventListener('resize',layout);addEventListener('orientationchange',()=>{setTimeout(layout,120);setTimeout(layout,450);});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(innerWidth!==W||innerHeight!==H)layout();});
