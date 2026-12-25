@@ -1,46 +1,93 @@
 rules_version = '2';
 
-// BOM USTASI, Usta Ligi canlı sıralaması
-// Yol: lig/{hafta}/skor/{oyuncu}   oyuncu = Firebase'in verdiği anonim kimlik
+// BOM USTASI canlı sıralamaları
+// Usta Ligi:     lig/{hafta}/skor/{oyuncu}
+// Günlük Görev:  gun/{gun}/skor/{oyuncu}
+// Kariyer:       kariyer/1/skor/{oyuncu}     oyuncu = Firebase'in verdiği anonim kimlik
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Oyundaki hafta numarası. Saat dilimleri için baştan ve sondan pay bırakılır.
-    function haftaNo(kayma) {
-      return math.floor((request.time.toMillis() / 86400000.0 + kayma + 3) / 7);
+    // Bugünün numarası. Saat dilimleri için baştan ve sondan pay bırakılır.
+    function gunNo(kayma) {
+      return request.time.toMillis() / 86400000.0 + kayma;
     }
     function buHafta(h) {
-      return h.matches('^[0-9]{4}$') && int(h) >= haftaNo(-0.5) && int(h) <= haftaNo(0.6);
+      return h.matches('^[0-9]{4}$')
+        && int(h) >= math.floor((gunNo(-0.5) + 3) / 7) && int(h) <= math.floor((gunNo(0.6) + 3) / 7);
+    }
+    function bugun(g) {
+      return g.matches('^[0-9]{5}$')
+        && int(g) >= math.floor(gunNo(-0.5)) && int(g) <= math.floor(gunNo(0.6));
     }
 
-    // Oyunda ulaşılabilecek puanın sınırları. Bunun dışındaki kayıt kabul edilmez.
-    function gecerli(d) {
+    function ortak(d) {
+      return d.ad is string && d.ad.matches('^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{1,10}$')
+        && d.t == request.time;
+    }
+
+    // Oyunda ulaşılabilecek sınırlar. Bunun dışındaki kayıt kabul edilmez.
+    function ligGecerli(d) {
       return d.keys().hasOnly(['ad', 'puan', 'saha', 'sira', 't'])
         && d.keys().hasAll(['ad', 'puan', 'saha', 'sira', 't'])
-        && d.ad is string && d.ad.matches('^[ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ]{1,10}$')
+        && ortak(d)
         && d.saha is int && d.saha >= 1 && d.saha <= 10
         && d.puan is int && d.puan % 10 == 0
         && d.puan >= 300 * d.saha
         && d.puan <= 2300 * d.saha + 75 * d.saha * (d.saha - 1)
-        && d.sira == d.saha * 100000 + d.puan
-        && d.t == request.time;
+        && d.sira == d.saha * 100000 + d.puan;
+    }
+    // sure: salise (saniyenin yüzde biri)
+    function gunGecerli(d) {
+      return d.keys().hasOnly(['ad', 'sure', 't'])
+        && d.keys().hasAll(['ad', 'sure', 't'])
+        && ortak(d)
+        && d.sure is int && d.sure >= 300 && d.sure <= 360000;
     }
 
+    // puan: biten işlerin en iyi puanlarının toplamı
+    function kariyerGecerli(d) {
+      return d.keys().hasOnly(['ad', 'puan', 'biten', 't'])
+        && d.keys().hasAll(['ad', 'puan', 'biten', 't'])
+        && ortak(d)
+        && d.biten is int && d.biten >= 1 && d.biten <= 10
+        && d.puan is int && d.puan % 10 == 0
+        && d.puan >= 400 * d.biten
+        && d.puan <= 2200 * d.biten + 200;
+    }
+
+    function kendisi(oyuncu) {
+      return request.auth != null && request.auth.uid == oyuncu;
+    }
+    // Aynı oyuncu en çok 10 saniyede bir yazar
+    function beklemis() {
+      return request.time > resource.data.t + duration.value(10, 's');
+    }
+
+    // Listeleri herkes görür, ama en çok 50 kişi. Herkes yalnızca kendi satırını,
+    // yalnızca içinde bulunulan hafta ya da gün için ve daha iyi sonuçla yazar, isterse siler.
     match /lig/{hafta}/skor/{oyuncu} {
-      // Listeyi herkes görür, ama en çok 50 kişi
       allow get: if true;
       allow list: if request.query.limit != null && request.query.limit <= 50;
-
-      // Herkes yalnızca kendi satırını yazar, bu hafta için, daha iyi skorla, 10 saniyede bir
-      allow create: if request.auth != null && request.auth.uid == oyuncu
-        && buHafta(hafta) && gecerli(request.resource.data);
-      allow update: if request.auth != null && request.auth.uid == oyuncu
-        && buHafta(hafta) && gecerli(request.resource.data)
-        && request.resource.data.sira > resource.data.sira
-        && request.time > resource.data.t + duration.value(10, 's');
-
-      // Oyuncu kendi satırını silebilir
-      allow delete: if request.auth != null && request.auth.uid == oyuncu;
+      allow create: if kendisi(oyuncu) && buHafta(hafta) && ligGecerli(request.resource.data);
+      allow update: if kendisi(oyuncu) && buHafta(hafta) && ligGecerli(request.resource.data)
+        && request.resource.data.sira > resource.data.sira && beklemis();
+      allow delete: if kendisi(oyuncu);
+    }
+    match /gun/{gun}/skor/{oyuncu} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if kendisi(oyuncu) && bugun(gun) && gunGecerli(request.resource.data);
+      allow update: if kendisi(oyuncu) && bugun(gun) && gunGecerli(request.resource.data)
+        && request.resource.data.sure < resource.data.sure && beklemis();
+      allow delete: if kendisi(oyuncu);
+    }
+    match /kariyer/1/skor/{oyuncu} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if kendisi(oyuncu) && kariyerGecerli(request.resource.data);
+      allow update: if kendisi(oyuncu) && kariyerGecerli(request.resource.data)
+        && request.resource.data.puan > resource.data.puan && beklemis();
+      allow delete: if kendisi(oyuncu);
     }
   }
 }
