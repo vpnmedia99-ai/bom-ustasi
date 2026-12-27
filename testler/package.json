@@ -1,0 +1,7 @@
+{
+  "name": "bom-ustasi-testler",
+  "private": true,
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

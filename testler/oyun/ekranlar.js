@@ -1,0 +1,8 @@
+const L=require('./lib');const E={p:{width:390,height:780},s:{width:360,height:640},l:{width:844,height:390},d:{width:1280,height:720}};
+(async()=>{const e=process.argv[2];const {b,p,errs,dir}=await L({viewport:E[e],hasTouch:e!=='d',isMobile:e!=='d'});const tas=()=>p.evaluate(()=>{const q=document.querySelector('#final .panel')||document.querySelector('#menu');const d=[...q.querySelectorAll('button')].filter(x=>x.offsetParent&&(x.scrollWidth>x.clientWidth+1)).map(x=>x.innerText);return 'yatay taşma '+(q.scrollWidth>q.clientWidth+1)+' kaydırma '+(q.scrollHeight-q.clientHeight)+(d.length?' taşan düğme '+d:'');});
+const cek=async(n,f)=>{if(f)await p.evaluate(f);await p.waitForTimeout(500);await p.screenshot({path:`gor_${n}_${e}.png`});console.log(e,n,await tas());};
+await p.evaluate(()=>{T.K.para=186400;T.K.itibar=420;T.K.filo=['37','40','47','51'];for(let i=0;i<6;i++)T.K.r[i]={stars:3,points:1800+i*10,kar:50000,itibar:100,time:30,tries:0,makine:'40'};T.K.up={isik:1,hiz:2};T.kSave();T.goMenu();});
+await cek('menu');await cek('pano',()=>T.board());await cek('magaza',()=>T.shop());await cek('teklif',()=>T.offer(6));
+await p.evaluate(()=>{T.K.up={};T.G.play='kariyer';T.G.lvl=6;document.querySelector('#final').hidden=true;document.querySelector('#menu').hidden=true;T.useLevel(T.LEVELS[6],T.FIT?.[6]?.[0]||'47','wipe');});
+for(const k of [0,1,2,3]){await p.evaluate(k=>{T.K.up={isik:k};if(!k)for(let i=0;i<1500;i++)T.step(1/120);T.G.lit=0;for(let i=0;i<400;i++)T.step(1/120);T.G.pz=0;},k);await p.waitForTimeout(250);await p.screenshot({path:`gor_gece${k}_${e}.png`});}
+console.log(errs.join()||'hata yok');await b.close();})().catch(e=>{console.log(String(e).slice(0,400));process.exit(1);});

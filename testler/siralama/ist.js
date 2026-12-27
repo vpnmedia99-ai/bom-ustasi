@@ -1,0 +1,12 @@
+process.env.SRC=process.env.SRC||__dirname+'/canli.html';const L=require('../oyun/lib');const H=Math.floor((Math.floor(Date.now()/864e5)+3)/7);
+const EM='http://127.0.0.1:8085/v1/projects/demo-bom/databases/(default)/documents';
+exports.H=H;exports.EM=EM;
+exports.bosalt=()=>fetch('http://127.0.0.1:8085/emulator/v1/projects/demo-bom/databases/(default)/documents',{method:'DELETE'});
+exports.ekle=(id,ad,n,p,t)=>fetch(`${EM}/lig/${H}/skor/${id}`,{method:'PATCH',headers:{'content-type':'application/json',authorization:'Bearer owner'},body:JSON.stringify({fields:{ad:{stringValue:ad},puan:{integerValue:p},saha:{integerValue:n},sira:{integerValue:n*1e5+p},t:{timestampValue:t||new Date(Date.now()-6e4).toISOString()}}})});
+exports.bagla=async(c,net)=>c.route(/googleapis\.com/,async r=>{net.n++;if(net.kop)return r.abort();const q=r.request(),u=q.url(),C={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};if(q.method()==='OPTIONS')return r.fulfill({status:200,headers:C});
+ const v=u.includes('//firestore.')?u.replace('https://firestore.googleapis.com','http://127.0.0.1:8085'):u.replace('https://','http://127.0.0.1:9099/');const h={};for(const k of ['content-type','authorization'])if(q.headers()[k])h[k]=q.headers()[k];const c=await fetch(v,{method:q.method(),headers:h,body:q.postData()||undefined});return r.fulfill({status:c.status,headers:{...C,'content-type':'application/json'},body:await c.text()});});
+exports.ac=async(opt={},st)=>{const x=await L({viewport:{width:390,height:780},hasTouch:true,isMobile:true,...opt});x.net={kop:false,n:0};await exports.bagla(x.c,x.net);
+ x.bas=s=>opt.isMobile===false?x.p.click(s):x.p.tap(s);
+ x.tur=async(n,p)=>{await x.p.evaluate(([n,p])=>{T.startLig();T.G.kes=0;T.G.saha=n;T.G.score=p;T.ligBitti('Süre doldu','Deneme turu.');},[n,p]);await x.p.waitForTimeout(250);};
+ x.yaz=async w=>{for(const c of w)await x.bas(`[data-c="${c}"]`);};
+ x.lis=()=>x.p.evaluate(()=>{const q=document.querySelector('#lic');return q?{n:q.querySelectorAll('li').length,me:(q.querySelector('.me')||{}).innerText,ilk:(q.querySelector('li')||{}).innerText,m:q.querySelector('li')?'':q.innerText,alt:document.querySelector('#lal').innerText}:null;});return x;};

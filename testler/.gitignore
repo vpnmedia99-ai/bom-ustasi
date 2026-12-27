@@ -1,0 +1,6 @@
+node_modules/
+*.png
+*.log
+oyun/test*.html
+siralama/canli.html
+siralama/firestore.rules

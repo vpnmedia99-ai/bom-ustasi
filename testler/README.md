@@ -1,0 +1,68 @@
+# BOM USTASI test araçları
+
+`rekabetci/index.html` dosyasını sanal tarayıcıda açıp oynatan betikler. Oyunun kendisi bunlara ihtiyaç duymaz.
+
+**Canlı listelere dokunmazlar:** `oyun/lib.js` oyunun geçici bir kopyasını açar ve o kopyada Firebase ayarını boşaltır. Yalnızca `siralama/canli-kontrol.js` canlı veritabanına bağlanır, o da sadece okur.
+
+## Kurulum
+
+Node.js 22 gerekir. Komutlar `testler` klasöründe çalışır.
+
+```
+npm install
+npx playwright install chromium
+```
+
+## Oyun testleri (`oyun/`)
+
+| Komut | Ne yapar |
+|---|---|
+| `node oyun/kariyer.js d 1 2` | 1. ve 2. işi gerçek fareyle baştan sona oynar. `d` masaüstü, `l` yatay telefon, `p` dikey telefon |
+| `node oyun/lig.js p 1 3` | Usta Ligi'nin 1–3. sahalarını oynar. `BAS=3` ile 4. sahadan başlar |
+| `node oyun/lig-yol.js 0 3` | Bu haftanın lig sahalarını çözer. Haftada bir `0 3`, `1 3` ve `2 3` ile üç kez çalıştırılır |
+| `node oyun/ust-engel.js` | Hangi makine üst engele değmeden açılıyor, hangisi çarpıyor |
+| `node oyun/ust-carpma.js` | Oyun sırasında üst engele çarpma, diğer modlarda engelin olmaması |
+| `node oyun/yanlis-makine.js p` | Yanlış makine seçimi, sonuç kartı, yeniden seçim |
+| `node oyun/kayit.js` | Kayıt, ödeme, mağaza, sıfırlama |
+| `node oyun/magaza.js` ve `gelistirmeler.js` | Mağaza geliştirmeleri, rehbersiz ek puan |
+| `node oyun/olaylar.js` | Sürpriz olayların iyi ve kötü sonuçları, prim satırları |
+| `node oyun/olay-cekilis.js` | Olayların rastgele dağılımı |
+| `node oyun/olay-gelis.js k "[2,7]" 6` | 3. ve 8. işi olaylarla altışar kez benzetir (`k` kariyer, `l` lig; işler 0'dan sayılır) |
+| `node oyun/dokum-hatalari.js` | Patlama, yığılma, eksik ve fazla döküm, klavye |
+| `node oyun/ekranlar.js p` | Ekranlarda taşma (`p`, `s`, `l`, `d`) |
+| `node oyun/yenilikler.js` | Sürüm yazısı ve Yenilikler ekranı |
+| `node oyun/fps.js` | En ağır sahnelerin hızı |
+
+Betikler yaklaşık bir dakikada bitecek biçimdedir. 10 işi tek seferde oynatmak için süreyi uzat (her ekran boyutu birkaç dakika sürer):
+
+```
+SURE=460000 node oyun/kariyer.js d 1 10
+```
+
+Windows PowerShell'de aynı komut:
+
+```
+$env:SURE=460000; node oyun/kariyer.js d 1 10
+```
+
+## Sıralama testleri (`siralama/`)
+
+Google'ın yerel Firebase sunucusunda çalışır, Java ve `firebase-tools` gerekir.
+
+```
+npm install --no-save firebase-tools@14
+node siralama/hazirla.js
+cd siralama
+npx firebase emulators:start --project demo-bom
+```
+
+Sunucu açıkken ikinci bir pencerede, `testler` klasöründe **sırayla** çalıştır (aynı veritabanını paylaşırlar):
+
+- Kurallar: `kural-lig.js`, `kural-gunluk.js`, `kural-kariyer.js`
+- Ekranlar: `lig-1.js`, `lig-2.js`, `gunluk.js`, `gunluk-ekran.js`, `kariyer.js`
+
+`gunluk.js` ve `kariyer.js` sonunda görünen 403 beklenir: 10 saniye dolmadan ikinci kayıt reddedilir.
+
+`node siralama/canli-kontrol.js` yayındaki üç listenin okunabildiğine bakar, üçü de 200 vermeli.
+
+`rekabetci/index.html` ya da `firebase/firestore.rules` değişince `hazirla.js` yeniden çalıştırılır.

@@ -1,0 +1,16 @@
+// Kariyer sıralaması uçtan uca (yerel Firebase)
+const {ac,bosalt,EM}=require('./ist');const ekle=(id,ad,s,n)=>fetch(`${EM}/kariyer/1/skor/${id}`,{method:'PATCH',headers:{'content-type':'application/json',authorization:'Bearer owner'},body:JSON.stringify({fields:{ad:{stringValue:ad},puan:{integerValue:s},biten:{integerValue:n},t:{timestampValue:new Date(Date.now()-6e4).toISOString()}}})});
+(async()=>{await bosalt();const x=await ac(),{p,bas}=x;const say=async a=>console.log(a.padEnd(28),JSON.stringify(await x.lis()));const bek=t=>p.waitForTimeout(t||900);const db=k=>p.evaluate(k=>JSON.stringify(T.DB.get(k,null)),k);const met=async s=>(await p.innerText(s)).replace(/\s+/g,' ');
+await p.evaluate(()=>{T.board();});await bek(300);await bas('#pkar');await bek();console.log('iş yokken:',await met('#final'));
+await p.evaluate(()=>{T.K.r[0]={stars:3,points:1790,kar:40000,itibar:110,time:20,tries:0,makine:'37'};T.K.itibar=110;T.K.para=40000;T.kSave();T.karGiris();});await bek();await p.screenshot({path:'r_giris.png'});console.log('1 işle:',await met('#final'));
+await bas('#kgir');await bek(200);console.log('ad ekranı:',await met('#final h2'),'|',await met('#nsub'),'|',await met('#nyer'));await bas('#nyer');await bek(300);console.log('vazgeç:',await db('karad'),await p.evaluate(()=>!!document.querySelector('#kgir')));await bas('#kgir');await x.yaz('CAN');await bas('#nok');await bek();await say('kayıt');console.log(' düğme kalktı',await p.evaluate(()=>!document.querySelector('#kgir')));
+await bas('#syer');console.log('bu cihaz:',(await met('#lic')).slice(0,120),'|',await met('#lal'));
+// iş bitince kendiliğinden
+await bek(10200);await p.evaluate(()=>{T.closeCard&&0;T.G.play='kariyer';T.G.lvl=1;T.useLevel(T.LEVELS[1],'40','wipe');for(let k=0;k<900&&T.G.mode!=='play';k++)T.step(1/120);T.G.prec=[.9];T.G.time=20;T.success();});await bek();console.log('iş 2 bitti, canlı kayıt',await db('karcan'),'bekleyen',await db('karbek'),'| toplam',await p.evaluate(()=>T.LISTE.kariyer.su().p));await p.screenshot({path:'r_kart.png'});
+for(let i=0;i<52;i++)await ekle('b'+i,'BOT',5000+i*100,5);await p.evaluate(()=>{T.goMenu();T.board();});await bas('#pkar');await bek(1200);await say('52 kişi üstte');
+// sıfırlayınca düşük toplam gitmez
+await p.evaluate(()=>{T.career(true);T.K.r[0]={stars:3,points:1500,kar:1,itibar:1,time:20,tries:0,makine:'37'};T.kSave();T.karOto();});await bek();console.log('sıfırlama sonrası canlı',await db('karcan'),'bekleyen',await db('karbek'));
+// internet yok
+await p.evaluate(()=>{for(let i=0;i<4;i++)T.K.r[i]={stars:3,points:2000,kar:1,itibar:1,time:20,tries:0,makine:'37'};T.kSave();});x.net.kop=true;await p.evaluate(()=>T.karOto());await bek();console.log('internetsiz bekleyen',await db('karbek'));x.net.kop=false;await p.reload();await bek(400);await p.evaluate(()=>T.board());await bas('#pkar');await bek(1300);await say('bağlantı gelince');await p.screenshot({path:'r_liste.png'});
+await bas('#lsil');await bas('#lsil');await bek(1400);await say('silindi');console.log('ad',await db('karad'));await p.evaluate(()=>T.karGiris());await bek();console.log('yeniden girebilir',await p.evaluate(()=>!!document.querySelector('#kgir')));
+console.log(x.errs.join('|')||'hata yok');await x.b.close();})().catch(e=>{console.log(String(e).slice(0,600));process.exit(1);});

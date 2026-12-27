@@ -1,0 +1,22 @@
+const F='http://127.0.0.1:8085/v1/projects/demo-bom/databases/(default)/documents',A='http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=x';
+const H=Math.floor((Math.floor(Date.now()/864e5)+3)/7);let ok=0,no=0;
+const giris=async()=>{const r=await(await fetch(A,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'})).json();return{u:r.localId,t:r.idToken};};
+const V=x=>typeof x==='number'?{integerValue:String(x)}:{stringValue:x};
+const yaz=async(k,o,{h=H,id=k&&k.u,zaman=true,ek={},owner,t}={})=>{const d={ad:'CAN',puan:5000,saha:3,...o};if(!('sira' in d))d.sira=d.saha*1e5+d.puan;Object.assign(d,ek);const f=Object.fromEntries(Object.entries(d).filter(([,v])=>v!==undefined).map(([a,v])=>[a,typeof v==='object'?v:V(v)]));if(t)f.t={timestampValue:t};
+ const w={update:{name:`projects/demo-bom/databases/(default)/documents/lig/${h}/skor/${id}`,fields:f}};if(zaman&&!t)w.updateTransforms=[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}];
+ const r=await fetch(F+':commit',{method:'POST',headers:{'content-type':'application/json',...(owner?{authorization:'Bearer owner'}:k?{authorization:'Bearer '+k.t}:{})},body:JSON.stringify({writes:[w]})});return r.status;};
+const bak=(ad,s,ist)=>{const g=ist.includes(s);g?ok++:no++;console.log(g?'geçti':'KALDI',ad,s);};const E=[200],R=[403];
+(async()=>{for(let i=0;i<40;i++){try{await fetch(F);await fetch('http://127.0.0.1:9099/');break;}catch(e){await new Promise(r=>setTimeout(r,500));}}
+const a=await giris(),b=await giris(),c=await giris();
+bak('normal kayıt',await yaz(a,{}),E);bak('kimliksiz kayıt',await yaz(null,{},{id:'x'}),R);bak('başkasının satırı',await yaz(b,{puan:6000},{id:a.u}),R);
+bak('10 sn dolmadan güncelleme',await yaz(a,{puan:6000}),R);
+await yaz(a,{},{owner:true,t:new Date(Date.now()-6e4).toISOString()});bak('daha düşük skor',await yaz(a,{puan:4000}),R);bak('daha iyi skor',await yaz(a,{puan:6000}),E);
+bak('sınır üstü puan',await yaz(b,{puan:7360}),R);bak('tam sınırda puan',await yaz(b,{puan:7350}),E);bak('10 sahada aşırı puan',await yaz(c,{saha:10,puan:99990}),R);bak('11 saha',await yaz(c,{saha:11,puan:20000}),R);bak('0 saha',await yaz(c,{saha:0,puan:0}),R);bak('eksi puan',await yaz(c,{puan:-10}),R);bak('10a bölünmeyen puan',await yaz(c,{puan:5001}),R);bak('uydurma sıra değeri',await yaz(c,{sira:999999999}),R);
+bak('uzun ad',await yaz(c,{ad:'ABCDEFGHIJK'}),R);bak('boş ad',await yaz(c,{ad:''}),R);bak('adda html',await yaz(c,{ad:'<img x>'}),R);bak('küçük harf',await yaz(c,{ad:'can'}),R);
+bak('fazladan alan',await yaz(c,{},{ek:{x:1}}),R);bak('eksik alan',await yaz(c,{puan:undefined,sira:305000}),R);bak('elle zaman',await yaz(c,{},{t:'2020-01-01T00:00:00Z'}),R);bak('zamansız',await yaz(c,{},{zaman:false}),R);
+bak('gelecek hafta',await yaz(c,{},{h:H+1}),R);bak('2 hafta sonrası',await yaz(c,{},{h:H+2}),R);bak('hemen önceki hafta',await yaz(c,{},{h:H-1}),R);bak('geçen hafta',await yaz(c,{},{h:H-2}),R);bak('bozuk hafta',await yaz(c,{},{h:'abcd'}),R);bak('Türkçe harfli ad',await yaz(c,{ad:'ĞÜŞİÖÇI',saha:1,puan:300}),E);
+const liste=async(lim,h=H)=>{const r=await fetch(`${F}/lig/${h}:runQuery`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'skor'}],orderBy:[{field:{fieldPath:'sira'},direction:'DESCENDING'}],...(lim?{limit:lim}:{})}})});return[r.status,await r.json()];};
+let q=await liste(50);bak('ilk 50 okuma',q[0],E);console.log('   sıra:',q[1].map(x=>x.document.fields.ad.stringValue+' '+x.document.fields.sira.integerValue).join(' > '));bak('51 kişi okuma',(await liste(51))[0],R);bak('sınırsız okuma',(await liste())[0],R);
+const s=(k,id)=>fetch(`${F}/lig/${H}/skor/${id}`,{method:'DELETE',headers:k?{authorization:'Bearer '+k.t}:{}}).then(r=>r.status);bak('başkasını silme',await s(a,b.u),R);bak('kimliksiz silme',await s(null,b.u),R);bak('kendi satırını silme',await s(b,b.u),E);
+const o=await fetch(`${F}/baska/x`,{method:'PATCH',headers:{'content-type':'application/json',authorization:'Bearer '+a.t},body:'{"fields":{}}'});bak('başka yere yazma',o.status,R);bak('hafta belgesine yazma',(await fetch(`${F}/lig/${H}`,{method:'PATCH',headers:{'content-type':'application/json',authorization:'Bearer '+a.t},body:'{"fields":{}}'})).status,R);
+console.log(`\n${ok} geçti, ${no} kaldı`);})().catch(e=>{console.log(e);process.exit(1);});

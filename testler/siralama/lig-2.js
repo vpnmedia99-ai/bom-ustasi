@@ -1,0 +1,13 @@
+const {ac,bosalt,ekle,H}=require('./ist');const y=(a,b)=>console.log(a.padEnd(36),typeof b==='string'?b:JSON.stringify(b).replace(/\\n/g,' '));
+(async()=>{await bosalt();for(let i=0;i<60;i++)await ekle('bot'+i,'BOT'+'ABCDEFGHIJ'[i%10],i%9+1,(i%9+1)*1500+i*10);
+const x=await ac(),{p,bas}=x;const kayit=()=>p.evaluate(()=>['ligbek','ligcan'].map(k=>k+'='+localStorage.getItem('bomustasi.'+k)).join(' '));
+x.net.kop=true;await bas('#bLig');await p.waitForTimeout(500);y('bağlantı yok, giriş',await x.lis());await p.screenshot({path:'g_ag.png'});
+await x.tur(5,9500);await x.yaz('ALİ');await bas('#nok');await p.waitForTimeout(700);y('bağlantı yok, kayıt',await x.lis());y('  cihazdaki',await kayit());
+x.net.kop=false;await p.reload();await p.waitForTimeout(500);await bas('#bLig');await p.waitForTimeout(900);y('bağlantı geldi, sonraki açılış',await x.lis());y('  cihazdaki',await kayit());await p.screenshot({path:'g_orta.png'});
+const u1=await p.evaluate(()=>JSON.parse(localStorage.getItem('bomustasi.oyuncu')).u);await p.reload();await p.waitForTimeout(500);await bas('#bLig');await p.waitForTimeout(700);y('kimlik aynı',String(u1===await p.evaluate(()=>JSON.parse(localStorage.getItem('bomustasi.oyuncu')).u)));
+await bas('#lsil');await p.waitForTimeout(150);y('silme sorusu',await p.textContent('#lsil'));await bas('#lsil');await p.waitForTimeout(900);y('silindi',await x.lis());y('  cihazdaki',await kayit());
+await x.tur(2,3000);await bas('#nyer');await p.waitForTimeout(700);y('yalnızca bu cihaz: canlıda yok',await x.lis());y('  cihazdaki',await kayit());
+await x.tur(2,3300);await p.focus('#nyer');await p.keyboard.press('Enter');await p.waitForTimeout(600);y('klavyeyle yalnız cihaz',await kayit());
+const n0=x.net.n;await x.tur(0,0);await p.waitForTimeout(600);y('0 saha: ad sorulmaz',String(!(await p.isVisible('#nok')))+' '+JSON.stringify(await x.lis()).slice(0,60));
+console.log(x.errs.filter(e=>!/ERR_FAILED|403|404/.test(e)).join('|')||'hata yok');await x.b.close();
+})().catch(e=>{console.log(e);process.exit(1);});
