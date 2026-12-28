@@ -604,7 +604,7 @@ const CONF=['#f5b400','#1fbf5c','#ffffff','#17191c','#9fa2a7','#e5322d'];
 function confetti(){const f=cf(),n=REDUCED?24:130;for(let i=0;i<n;i++){const a=rnd(-PI*.9,-PI*.1),v=rnd(180,560);
   addP({k:'conf',x:f.x+f.w/2+rnd(-f.w/2,f.w/2),y:formTop()-10,vx:Math.cos(a)*v*.8,vy:Math.sin(a)*v,r:rnd(4,8),a:rnd(0,TAU),va:rnd(-9,9),t:0,m:rnd(1.6,3),c:CONF[i%6]});}}
 function stepParts(dt){
-  dalgaAdim(dt);havaAdim(dt);
+  dalgaAdim(dt);havaAdim(dt);esneAdim(dt);
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.m){parts.splice(i,1);continue;}
     if(p.k==='conf'){p.vx*=1-1.6*dt;p.vy+=(330-p.vy*1.7)*dt;p.a+=p.va*dt;}
     else if(p.k==='dust'){p.r+=26*dt;p.vx*=1-2*dt;}
@@ -920,8 +920,8 @@ function drawCylinder(g,ax,ay,bx,by,w){const dx=bx-ax,dy=by-ay;g.lineCap='round'
   g.strokeStyle='#17191a';g.lineWidth=w;g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+dx*.58,ay+dy*.58);g.stroke();g.strokeStyle='#4a4e53';g.lineWidth=w*.2;g.stroke();
   g.fillStyle='#b9bcc0';g.strokeStyle='#24262a';g.lineWidth=1;for(const [x,y] of [[ax,ay],[bx,by]]){g.beginPath();g.arc(x,y,w*.36,0,TAU);g.fill();g.stroke();}g.lineCap='butt';}
 function drawBoom(g){
-  const P=boom.P,A=boom.abs,L=boom.L,loc=(i,u,v)=>({x:P[i].x+Math.cos(A[i])*u-Math.sin(A[i])*v,y:P[i].y+Math.sin(A[i])*u+Math.cos(A[i])*v});
-  drawHose(g);
+  const E=esne(g),P=E?E.P:boom.P,A=E?E.A:boom.abs,L=boom.L,loc=(i,u,v)=>({x:P[i].x+Math.cos(A[i])*u-Math.sin(A[i])*v,y:P[i].y+Math.sin(A[i])*u+Math.cos(A[i])*v});
+  drawHose(g,E?E.H:hose);
   // kaldırma silindiri
   const N=boom.n,SEGW=boom.m.W;
   {const a={x:TX+722*TS,y:(428-TG)*TS},s=Math.cos(A[0])<-.3?-1:1,b=loc(0,L[0]*.33,SEGW[0][0]*.42*s);drawCylinder(g,a.x,a.y,b.x,b.y,11);}
@@ -941,10 +941,10 @@ function drawBoom(g){
   }
   for(let i=0;i<N;i++){const p=P[i],r=SEGW[i][0]*.36;g.fillStyle='#c9ccd0';g.strokeStyle='#1d1f22';g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#1d1f22';g.beginPath();g.arc(p.x,p.y,r*.38,0,TAU);g.fill();}
 }
-function drawHose(g){
-  const path=()=>{g.beginPath();g.moveTo(hose[0].x,hose[0].y);for(let i=1;i<HOSE_N-1;i++)g.quadraticCurveTo(hose[i].x,hose[i].y,(hose[i].x+hose[i+1].x)/2,(hose[i].y+hose[i+1].y)/2);g.lineTo(hose[HOSE_N-1].x,hose[HOSE_N-1].y);};
-  g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#121314';g.lineWidth=9.5;g.stroke();path();g.strokeStyle='#4a4e53';g.lineWidth=2;g.stroke();g.lineCap='butt';
-  const e=hose[HOSE_N-1],p=hose[HOSE_N-2],a=Math.atan2(e.y-p.y,e.x-p.x);g.save();g.translate(e.x,e.y);g.rotate(a);g.fillStyle='#d8262c';g.fillRect(-7,-5.6,4,11.2);g.fillStyle='#d9dcdf';g.fillRect(-2,-5.6,5,11.2);g.restore();
+function drawHose(g,H=hose){
+  const path=()=>{g.beginPath();g.moveTo(H[0].x,H[0].y);for(let i=1;i<HOSE_N-1;i++)g.quadraticCurveTo(H[i].x,H[i].y,(H[i].x+H[i+1].x)/2,(H[i].y+H[i+1].y)/2);g.lineTo(H[HOSE_N-1].x,H[HOSE_N-1].y);};
+  g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#121314';g.lineWidth=9.5;g.stroke();if(ES.n>.02&&ES.var){g.fillStyle='#121314';for(let k=0;k<2;k++){const u=((ES.f+k*.5)%1)*(HOSE_N-1.4),i=Math.floor(u),t=u-i,b=1.5*ES.n*Math.sin(Math.min(1,u/(HOSE_N-1.4))*PI);g.beginPath();g.arc(lerp(H[i].x,H[i+1].x,t),lerp(H[i].y,H[i+1].y,t),4.75+b,0,TAU);g.fill();}}path();g.strokeStyle='#4a4e53';g.lineWidth=2;g.stroke();g.lineCap='butt';
+  const e=H[HOSE_N-1],p=H[HOSE_N-2],a=Math.atan2(e.y-p.y,e.x-p.x);g.save();g.translate(e.x,e.y);g.rotate(a);g.fillStyle='#d8262c';g.fillRect(-7,-5.6,4,11.2);g.fillStyle='#d9dcdf';g.fillRect(-2,-5.6,5,11.2);g.restore();
 }
 
 /* ---------- Islak beton: yalnız görüntü, seviye ve dolma hesabı con.h'de kalır ---------- */
@@ -1192,15 +1192,40 @@ function kapaliGolge(g,q,l){
 }
 
 /* ---------- Sahne ---------- */
-function drawStatic(g,l,noFar){
+const ESNE=()=>!REDUCED;
+/* ---------- İkincil hareket: yalnız çizimde. boom.P, hose ve çarpışma hesabı değişmez. ---------- */
+// ES.x, ES.y: bom ucunun ekrandaki kayması (css piksel); ES.k: kamyonun yaylanması; ES.n: pompa vuruşunun gücü
+const ES={x:0,y:0,vx:0,vy:0,k:0,vk:0,n:0,f:0,tx:0,ty:0,hx:0,hy:0,var:false,P:[],A:[],H:[]};
+function esneAdim(dt){
+  const T=boom.tip,m=G.mode;if(!ESNE()||!FX.lv||!/^(play|pour|intro|olay|settle|over|tamam|card|unlock)$/.test(m)){if(ES.var){ES.x=ES.y=ES.vx=ES.vy=ES.k=ES.vk=ES.n=0;ES.var=false;}ES.tx=T.x;ES.ty=T.y;ES.hx=ES.hy=0;return;}
+  ES.var=true;let ux=(T.x-ES.tx)/dt,uy=(T.y-ES.ty)/dt;ES.tx=T.x;ES.ty=T.y;if(Math.hypot(ux,uy)>1500)ux=uy=0;
+  const q=Math.min(1,dt*22),dx=(ux-ES.hx)*q,dy=(uy-ES.hy)*q;ES.hx+=dx;ES.hy+=dy; // uç yavaşlayınca hızın farkı yaya geçer
+  const bas=m==='pour'&&con.flow>.05;ES.n+=((bas?1:0)-ES.n)*Math.min(1,dt*(bas?5:3));let dar=0;if(ES.n>.02){const f0=ES.f;ES.f+=dt*1.8;if(Math.floor(ES.f)!==Math.floor(f0))dar=ES.n;}
+  const w=2*PI*lerp(2.3,1.7,clamp((boom.n-5)/2,0,1)),K=w*w,C=2*.13*w;ES.vx+=dx*.17-(ES.x*K+ES.vx*C)*dt;ES.vy+=dy*.17-(ES.y*K+ES.vy*C)*dt+dar*7;ES.x+=ES.vx*dt;ES.y+=ES.vy*dt;
+  ES.vk+=dy*.05-(ES.k*420+ES.vk*7)*dt+dar*10;ES.k=clamp(ES.k+ES.vk*dt,-1,1);
+}
+function esne(g){ // çizilecek kaymış bom ve hortum; kayma en çok 2 css piksel
+  if(!ES.var)return null;const s=g.getTransform().a/dpr,h=Math.hypot(ES.x,ES.y),k=h>1e-3?1.3*Math.tanh(h/1.3)/h:0,ox=ES.x*k/s,oy=ES.y*k/s,n=boom.n,ky=kamKay()/dpr/s;if(h<.02&&ES.n<.02&&!ky)return null;
+  const P=ES.P,A=ES.A,H=ES.H;P.length=n+1;A.length=n;for(let i=0;i<=n;i++){const u=Math.pow(i/n,1.5),p=boom.P[i];P[i]={x:p.x+ox*u,y:p.y+oy*u+ky*(1-u)};}for(let i=0;i<n;i++)A[i]=Math.atan2(P[i+1].y-P[i].y,P[i+1].x-P[i].x);
+  for(let i=0;i<HOSE_N;i++){const u=i/(HOSE_N-1);H[i]={x:hose[i].x+ox+Math.sin((ES.f-u*.8)*TAU)*.6*ES.n*u/s,y:hose[i].y+oy};}return ES;
+}
+const kamKay=()=>ES.var?Math.round(clamp(ES.k,-1,1)*dpr*.99):0; // kamyonun üst gövdesi, aygıt pikseli
+let kam=document.createElement('canvas'),kamX=0,kamY=0,kamB=0;
+function kamyonResmi(){ // kamyon ayrı resimde durur: gövde yaylanırken teker ve ayaklar yerde kalır
+  const m=dpr*cam.s,x0=TX+70*TS,y0=(355-TG)*TS;kamX=Math.floor(dpr*cam.ox+x0*m);kamY=Math.floor(dpr*cam.oy+y0*m);kam.width=Math.ceil(905*TS*m)+2;kam.height=Math.ceil(312*TS*m)+2;kamB=Math.round((548-355)*TS*m);
+  const q=kam.getContext('2d'),b=BOOMS[G.boomKey];q.setTransform(m,0,0,m,dpr*cam.ox-kamX,dpr*cam.oy-kamY);drawTruck(q,b.no,b.model);
+}
+function kamyonBas(g,x,y){const w=kam.width,h=kam.height,b=kamB,d=kamKay();if(!d){g.drawImage(kam,kamX+x,kamY+y);return;}g.drawImage(kam,0,b-3,w,h-b+3,kamX+x,kamY+y+b-3,w,h-b+3);g.drawImage(kam,0,0,w,b,kamX+x,kamY+y+d,w,b);}
+
+function drawStatic(g,l,noFar,kamsiz){
   drawBackdrop(g,l);drawGarage(g,l);if(G.mode!=='menu'&&!noFar){drawPoles(g,l);for(const o of l.obs)if(!o.sway&&!o.mv)drawObstacle(g,o);}
-  const b=BOOMS[G.boomKey];drawTruck(g,b.no,b.model);
+  if(kamsiz)return;const b=BOOMS[G.boomKey];drawTruck(g,b.no,b.model);
 }
 let cache=document.createElement('canvas'),cacheKey='';
 function blitStatic(l){
   const steady=G.camK>=1&&G.zoom<.001,key=[l.id,W,H,dpr,cam.s.toFixed(4),cam.ox.toFixed(1),G.boomKey,G.mode==='menu'].join('|');
   if(!steady)return false;
-  if(key!==cacheKey){kzKey='';cache.width=cv.width;cache.height=cv.height;const g=cache.getContext('2d',{alpha:false});g.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*cam.ox,dpr*cam.oy);drawStatic(g,l);cacheKey=key;}
+  if(key!==cacheKey){kzKey='';cache.width=cv.width;cache.height=cv.height;const g=cache.getContext('2d',{alpha:false});g.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*cam.ox,dpr*cam.oy);drawStatic(g,l,false,true);kamyonResmi();cacheKey=key;}
   return true;
 }
 function drawWorld(g,l,s,t){ // dinamik katman
@@ -1217,7 +1242,7 @@ function render(){
   const g=cx,l=lv(),t=G.t;computeCam();
   let shx=0,shy=0;if(G.shake>0&&!REDUCED){shx=rnd(-1,1)*G.shake*14;shy=rnd(-1,1)*G.shake*14;}
   g.setTransform(1,0,0,1,0,0);
-  if(blitStatic(l))g.drawImage(cache,Math.round(shx*dpr),Math.round(shy*dpr));
+  if(blitStatic(l)){const x=Math.round(shx*dpr),y=Math.round(shy*dpr);g.drawImage(cache,x,y);kamyonBas(g,x,y);}
   g.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*(cam.ox+shx),dpr*(cam.oy+shy));
   if(!(G.camK>=1&&G.zoom<.001))drawStatic(g,l,G.camK<.35);
   drawWorld(g,l,cam.s,t);
