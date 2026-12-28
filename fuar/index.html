@@ -850,6 +850,8 @@ function parlak(){ // sahnenin yansıma renkleri, bir kez hesaplanır
   r={kap,tepe:kap?hexC('#c2c9cf',T.m,.3):hexC('#f4f5f6',T.hl,.2),acik:kap?hexC('#aab1b7',T.m,.22):hexC('#c3c6c9',T.hl,.05),orta:kap?'#979ca2':'#a5a8ad',koyu:kap?hexC('#6d7379',T.a,.25):hexC('#7b8086',T.a,.1),krom:kap?hexC('#dfe5ea',T.m,.35):hexC('#ffffff',T.hl,.18),kromK:hexC('#59626b',T.g2,.3),kromO:hexC('#b4bcc4',T.m,.4)};
   PRL.set(T,r);return r;
 }
+let GOR=null; // küçük kameranın gördüğü alan: dışında kalan kol, kalıp ve duman çizilmez
+const gorDisi=(x0,y0,x1,y1)=>GOR!==null&&(x1<GOR.x0||x0>GOR.x1||y1<GOR.y0||y0>GOR.y1);
 function boya(g,w,a){ // kolun gri boyası: parlak şerit, kol döndükçe ışığa bakan tarafa kayar (a: kolun açısı)
   const c=parlak(),d=Math.sin(a)*.5-Math.cos(a)*.86,t=.5+d*.34,gr=g.createLinearGradient(0,-w/2,0,w/2),u=d<0;
   gr.addColorStop(0,u?c.acik:c.koyu);gr.addColorStop(Math.max(.02,t-.13),c.orta===c.acik?c.orta:c.acik);gr.addColorStop(t,c.tepe);gr.addColorStop(Math.min(.98,t+.13),c.acik);if(u)gr.addColorStop(Math.min(.985,t+.34),c.orta);else if(t>.36)gr.addColorStop(Math.max(.015,t-.34),c.orta);gr.addColorStop(1,u?c.koyu:c.acik);return gr;
@@ -925,7 +927,9 @@ function drawBoom(g){
   // kaldırma silindiri
   const N=boom.n,SEGW=boom.m.W;
   {const a={x:TX+722*TS,y:(428-TG)*TS},s=Math.cos(A[0])<-.3?-1:1,b=loc(0,L[0]*.33,SEGW[0][0]*.42*s);drawCylinder(g,a.x,a.y,b.x,b.y,11);}
+  const kolDisi=i=>GOR!==null&&gorDisi(Math.min(P[i].x,P[i+1].x)-34,Math.min(P[i].y,P[i+1].y)-34,Math.max(P[i].x,P[i+1].x)+34,Math.max(P[i].y,P[i+1].y)+34);
   for(let i=N-1;i>=0;i--){
+    if(GOR!==null&&kolDisi(i)&&(i===N-1||kolDisi(i+1)))continue;
     const len=L[i],w0=SEGW[i][0],w1=SEGW[i][1];
     if(i<N-1){const s=i%2?1:-1,a=loc(i,len*.66,s*w1*.5),b=loc(i+1,len*.16,s*SEGW[i+1][0]*.6);drawCylinder(g,a.x,a.y,b.x,b.y,lerp(9,4.4,i/(N-1)));}
     g.save();g.translate(P[i].x,P[i].y);g.rotate(A[i]);
@@ -939,11 +943,11 @@ function drawBoom(g){
     else{g.fillStyle='rgba(20,22,24,.55)';for(const u of [.3,.55,.78]){g.beginPath();g.arc(len*u,.8,1.9,0,TAU);g.fill();}}
     g.restore();
   }
-  for(let i=0;i<N;i++){const p=P[i],r=SEGW[i][0]*.36;g.fillStyle='#c9ccd0';g.strokeStyle='#1d1f22';g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#1d1f22';g.beginPath();g.arc(p.x,p.y,r*.38,0,TAU);g.fill();}
+  for(let i=0;i<N;i++){const p=P[i],r=SEGW[i][0]*.36;if(gorDisi(p.x-20,p.y-20,p.x+20,p.y+20))continue;g.fillStyle='#c9ccd0';g.strokeStyle='#1d1f22';g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#1d1f22';g.beginPath();g.arc(p.x,p.y,r*.38,0,TAU);g.fill();}
 }
 function drawHose(g,H=hose){
   const path=()=>{g.beginPath();g.moveTo(H[0].x,H[0].y);for(let i=1;i<HOSE_N-1;i++)g.quadraticCurveTo(H[i].x,H[i].y,(H[i].x+H[i+1].x)/2,(H[i].y+H[i+1].y)/2);g.lineTo(H[HOSE_N-1].x,H[HOSE_N-1].y);};
-  g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#121314';g.lineWidth=9.5;g.stroke();if(ES.n>.02&&ES.var){g.fillStyle='#121314';for(let k=0;k<2;k++){const u=((ES.f+k*.5)%1)*(HOSE_N-1.4),i=Math.floor(u),t=u-i,b=1.5*ES.n*Math.sin(Math.min(1,u/(HOSE_N-1.4))*PI);g.beginPath();g.arc(lerp(H[i].x,H[i+1].x,t),lerp(H[i].y,H[i+1].y,t),4.75+b,0,TAU);g.fill();}}path();g.strokeStyle='#4a4e53';g.lineWidth=2;g.stroke();g.lineCap='butt';
+  g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#121314';g.lineWidth=9.5;g.stroke();if(ES.n>.02&&ES.var){const M=HOSE_N-1.2;g.fillStyle='#121314';g.beginPath();for(let k=0;k<2;k++)for(let q=-6;q<=6;q++){const u=((ES.f+k*.5)%1)*M+q*.17;if(u<0||u>M)continue;const i=Math.min(HOSE_N-2,Math.floor(u)),t=u-i,b=1.15*ES.n*Math.pow(Math.cos(q*PI/13),2)*Math.min(1,u*.8,(M-u)*.8),x=lerp(H[i].x,H[i+1].x,t),y=lerp(H[i].y,H[i+1].y,t);g.moveTo(x+4.75+b,y);g.arc(x,y,4.75+b,0,TAU);}g.fill();}path();g.strokeStyle='#4a4e53';g.lineWidth=2;g.stroke();g.lineCap='butt';
   const e=H[HOSE_N-1],p=H[HOSE_N-2],a=Math.atan2(e.y-p.y,e.x-p.x);g.save();g.translate(e.x,e.y);g.rotate(a);g.fillStyle='#d8262c';g.fillRect(-7,-5.6,4,11.2);g.fillStyle='#d9dcdf';g.fillRect(-2,-5.6,5,11.2);g.restore();
 }
 
@@ -1015,7 +1019,7 @@ function havaAdim(dt){
   if(m==='intro'&&G.mt<.8)for(const x of [184,768])toz(TX+x*TS,1,13);
   const e=G.ev;if(e&&e.k==='mikser'&&e.v>.03){const cx=44+(e.p-.94)*260;for(const x of [-186,-154,-74,-44])if(Math.random()<.2+e.v*1.6)toz(cx+x,1,8);}
 }
-function drawHava(g){if(!hava.length)return;const k=1-(G.dark||0)*.7;for(const p of hava){const u=p.t/p.m;g.globalAlpha=p.a*k*Math.min(1,u*7)*(1-u);g.drawImage(puf(p.c),p.x-p.r,p.y-p.r,p.r*2,p.r*2);}g.globalAlpha=1;}
+function drawHava(g){if(!hava.length)return;const k=1-(G.dark||0)*.7;for(const p of hava){if(gorDisi(p.x-p.r,p.y-p.r,p.x+p.r,p.y+p.r))continue;const u=p.t/p.m;g.globalAlpha=p.a*k*Math.min(1,u*7)*(1-u);g.drawImage(puf(p.c),p.x-p.r,p.y-p.r,p.r*2,p.r*2);}g.globalAlpha=1;}
 
 /* ---------- Kalıp ---------- */
 function drawForms(g,l,t){for(let i=0;i<l.forms.length;i++)if(i!==G.fi)drawForm(g,l.forms[i],t,G.done[i]||EMPTY,false);drawForm(g,cf(),t,con,true);}
@@ -1055,7 +1059,7 @@ function kalipArka(g,f){ // kalıbın içi (kontrplak + donatı) bir kez çizili
   g.drawImage(e[s],f.x,-(f.base+f.h),f.w,f.h);
 }
 
-function drawForm(g,f,t,con,active){
+function drawForm(g,f,t,con,active){if(gorDisi(f.x-130,-1e4,f.x+f.w+130,1e4))return;
   const x=f.x,w=f.w,l=f,top=-(f.base+f.h),bot=-f.base,H_=f.h;
   const yOf=v=>bot-4-(H_-4)*v;
   if(FX.lv)kalipArka(g,f);else{
@@ -1270,7 +1274,7 @@ function drawPanel(g,l,t){ // dikey ekranda kumanda paneli + uç kamerası
   g.save();rr(g,LP.x,LP.y,LP.w,LP.h,8);g.clip();
   LP.s=s;const ox=LP.x+LP.w/2-mx*s,oyy=LP.y+LP.h/2-my*s+oy;
   const dx=Math.round(dpr*ox),dy=Math.round(dpr*oyy);kameraZemin(g,l,s,dx,dy,oy);g.setTransform(dpr*s,0,0,dpr*s,dx,dy);
-  drawWorld(g,l,s,t);
+  {const m=dpr*s;GOR={x0:(LP.x*dpr-dx)/m-4,x1:((LP.x+LP.w)*dpr-dx)/m+4,y0:((LP.y+oy)*dpr-dy)/m-4,y1:((LP.y+LP.h+oy)*dpr-dy)/m+4};}drawWorld(g,l,s,t);GOR=null;
   g.setTransform(dpr,0,0,dpr,0,dpr*oy);g.restore();
   g.strokeStyle='#4a5058';g.lineWidth=2;rr(g,LP.x,LP.y,LP.w,LP.h,8);g.stroke();
   g.fillStyle='rgba(23,25,28,.86)';const dar=LP.w<240;rr(g,LP.x+8,LP.y+8,dar?84:112,22,4);g.fill();g.fillStyle=Math.sin(t*5)>0?'#e5322d':'#5a2020';g.beginPath();g.arc(LP.x+20,LP.y+19,4,0,TAU);g.fill();g.fillStyle='#fff';g.font='700 12px '+FONT;g.textAlign='left';g.textBaseline='middle';g.fillText(dar?'KAMERA':'UÇ KAMERASI',LP.x+30,LP.y+19.5);

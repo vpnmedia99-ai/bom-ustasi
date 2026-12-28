@@ -998,7 +998,7 @@ function drawObstacle(g,o){
    case 'vagon':g.fillStyle=F;poly(g,[x,y,x+w,y,x+w-12,y+h-16,x+12,y+h-16]);g.fill();g.stroke();hazard(g,x,y,w,9,7);g.strokeRect(x,y,w,9);for(const q of [x+26,x+w-26]){g.fillStyle='#15181c';g.beginPath();g.arc(q,y+h-11,11,0,TAU);g.fill();g.fillStyle='#8d949c';g.beginPath();g.arc(q,y+h-11,4,0,TAU);g.fill();}break;
    case 'basamak':govde(g,o,x,y,w,h);g.fillStyle='#59616b';g.fillRect(x,y,w,6);g.fillStyle='#4b525b';for(let k=22;k<h-10;k+=26)g.fillRect(x+10,y+k,w-20,3);g.strokeRect(x,y,w,h);break;
    case 'tepe':g.fillStyle='#46505a';g.beginPath();g.moveTo(x-70,y+h);g.quadraticCurveTo(x-6,y+h-4,x,y);g.lineTo(x+w,y);g.quadraticCurveTo(x+w+6,y+h-4,x+w+70,y+h);g.fill();g.stroke();g.fillStyle='#5d6873';g.fillRect(x,y,w,6);break;
-   case 'kule':{const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#2c3239');gr.addColorStop(.4,'#5a636d');gr.addColorStop(1,'#2c3239');g.fillStyle=gr;g.fillRect(x,y,w,h);g.fillStyle=INK;for(let k=150;k<h-60;k+=170)g.fillRect(x-3,y+k,w+6,5);if(FX.lv){doku(g,x,y,w,h);for(let k=65;k<h-30;k+=85){g.fillStyle='rgba(8,10,12,.5)';g.fillRect(x,y+k,w,1.5);g.fillStyle='rgba(222,230,238,.28)';for(let q=1;q<w-1;q+=2.6)g.fillRect(x+q,y+k-1.1,1.4,1.2);}g.fillStyle='rgba(235,242,248,.2)';g.fillRect(x+w*.36,y+12,w*.07,h-30);g.strokeStyle=INK;}hazard(g,x-2,y+h-16,w+4,16,8);hazard(g,x,y,w,10,8);g.strokeRect(x,y,w,h);break;}
+   case 'kule':{const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#2c3239');gr.addColorStop(.4,'#5a636d');gr.addColorStop(1,'#2c3239');g.fillStyle=gr;g.fillRect(x,y,w,h);g.fillStyle=INK;for(let k=150;k<h-60;k+=170)g.fillRect(x-3,y+k,w+6,5);if(FX.lv){for(let k=65;k<h-30;k+=85){g.fillStyle='rgba(8,10,12,.5)';g.fillRect(x,y+k,w,1.5);g.fillStyle='rgba(222,230,238,.28)';for(let q=1;q<w-1;q+=2.6)g.fillRect(x+q,y+k-1.1,1.4,1.2);}g.fillStyle='rgba(235,242,248,.1)';g.fillRect(x+w*.33,y+12,w*.13,h-30);g.fillRect(x+w*.37,y+12,w*.05,h-30);g.strokeStyle=INK;}hazard(g,x-2,y+h-16,w+4,16,8);hazard(g,x,y,w,10,8);g.strokeRect(x,y,w,h);break;}
    case 'blok':govde(g,o,x,y,w,h);g.strokeStyle='#4b525b';g.lineWidth=2;g.beginPath();for(let k=44;k<h;k+=44){g.moveTo(x,y+k);g.lineTo(x+w,y+k);}g.stroke();g.fillStyle='#4b525b';if(!FX.lv)for(let k=16;k<h-8;k+=44)for(let q=18;q<w-8;q+=34){g.beginPath();g.arc(x+q,y+k+6,2.6,0,TAU);g.fill();}hazard(g,x,y,w,10,8);g.strokeStyle=INK;g.lineWidth=2.4;g.strokeRect(x,y,w,h);break;
    case 'back':case 'plinth':govde(g,o,x,y,w,h);g.strokeRect(x,y,w,h);break;
    case 'building':govde(g,o,x,y,w,h);seed=9;for(let r=0;r<Math.floor((h-40)/44);r++)for(let c=0;c<Math.floor((w-14)/37);c++){const lit=sr()>.78;g.fillStyle=lit?'#f3d98a':'#4d555f';g.fillRect(x+16+c*37,y+34+r*44,24,26);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+16+c*37,y+56+r*44,24,4);if(FX.lv){const X=x+16+c*37,Y=y+34+r*44;if(!lit){g.fillStyle=hexA(isik(lv()).m,.3);poly(g,[X,Y,X+15,Y,X+3,Y+22,X,Y+22]);g.fill();}g.fillStyle='#262b32';g.fillRect(X+11.2,Y,1.6,22);g.fillRect(X,Y+10,24,1.4);g.fillStyle='rgba(222,230,238,.22)';g.fillRect(X-2,Y+26,28,1.6);}}
@@ -1055,6 +1055,8 @@ function parlak(){ // sahnenin yansıma renkleri, bir kez hesaplanır
   r={kap,tepe:kap?hexC('#c2c9cf',T.m,.3):hexC('#f4f5f6',T.hl,.2),acik:kap?hexC('#aab1b7',T.m,.22):hexC('#c3c6c9',T.hl,.05),orta:kap?'#979ca2':'#a5a8ad',koyu:kap?hexC('#6d7379',T.a,.25):hexC('#7b8086',T.a,.1),krom:kap?hexC('#dfe5ea',T.m,.35):hexC('#ffffff',T.hl,.18),kromK:hexC('#59626b',T.g2,.3),kromO:hexC('#b4bcc4',T.m,.4)};
   PRL.set(T,r);return r;
 }
+let GOR=null; // küçük kameranın gördüğü alan: dışında kalan kol, kalıp ve duman çizilmez
+const gorDisi=(x0,y0,x1,y1)=>GOR!==null&&(x1<GOR.x0||x0>GOR.x1||y1<GOR.y0||y0>GOR.y1);
 function boya(g,w,a){ // kolun gri boyası: parlak şerit, kol döndükçe ışığa bakan tarafa kayar (a: kolun açısı)
   const c=parlak(),d=Math.sin(a)*.5-Math.cos(a)*.86,t=.5+d*.34,gr=g.createLinearGradient(0,-w/2,0,w/2),u=d<0;
   gr.addColorStop(0,u?c.acik:c.koyu);gr.addColorStop(Math.max(.02,t-.13),c.orta===c.acik?c.orta:c.acik);gr.addColorStop(t,c.tepe);gr.addColorStop(Math.min(.98,t+.13),c.acik);if(u)gr.addColorStop(Math.min(.985,t+.34),c.orta);else if(t>.36)gr.addColorStop(Math.max(.015,t-.34),c.orta);gr.addColorStop(1,u?c.koyu:c.acik);return gr;
@@ -1130,7 +1132,9 @@ function drawBoom(g){
   // kaldırma silindiri
   const N=boom.n,SEGW=boom.m.W;
   {const a={x:TX+722*TS,y:(428-TG)*TS},s=Math.cos(A[0])<-.3?-1:1,b=loc(0,L[0]*.33,SEGW[0][0]*.42*s);drawCylinder(g,a.x,a.y,b.x,b.y,11);}
+  const kolDisi=i=>GOR!==null&&gorDisi(Math.min(P[i].x,P[i+1].x)-34,Math.min(P[i].y,P[i+1].y)-34,Math.max(P[i].x,P[i+1].x)+34,Math.max(P[i].y,P[i+1].y)+34);
   for(let i=N-1;i>=0;i--){
+    if(GOR!==null&&kolDisi(i)&&(i===N-1||kolDisi(i+1)))continue;
     const len=L[i],w0=SEGW[i][0],w1=SEGW[i][1];
     if(i<N-1){const s=i%2?1:-1,a=loc(i,len*.66,s*w1*.5),b=loc(i+1,len*.16,s*SEGW[i+1][0]*.6);drawCylinder(g,a.x,a.y,b.x,b.y,lerp(9,4.4,i/(N-1)));}
     g.save();g.translate(P[i].x,P[i].y);g.rotate(A[i]);
@@ -1144,11 +1148,11 @@ function drawBoom(g){
     else{g.fillStyle='rgba(20,22,24,.55)';for(const u of [.3,.55,.78]){g.beginPath();g.arc(len*u,.8,1.9,0,TAU);g.fill();}}
     g.restore();
   }
-  for(let i=0;i<N;i++){const p=P[i],r=SEGW[i][0]*.36;g.fillStyle='#c9ccd0';g.strokeStyle='#1d1f22';g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#1d1f22';g.beginPath();g.arc(p.x,p.y,r*.38,0,TAU);g.fill();}
+  for(let i=0;i<N;i++){const p=P[i],r=SEGW[i][0]*.36;if(gorDisi(p.x-20,p.y-20,p.x+20,p.y+20))continue;g.fillStyle='#c9ccd0';g.strokeStyle='#1d1f22';g.lineWidth=1.6;g.beginPath();g.arc(p.x,p.y,r,0,TAU);g.fill();g.stroke();g.fillStyle='#1d1f22';g.beginPath();g.arc(p.x,p.y,r*.38,0,TAU);g.fill();}
 }
 function drawHose(g,H=hose){
   const path=()=>{g.beginPath();g.moveTo(H[0].x,H[0].y);for(let i=1;i<HOSE_N-1;i++)g.quadraticCurveTo(H[i].x,H[i].y,(H[i].x+H[i+1].x)/2,(H[i].y+H[i+1].y)/2);g.lineTo(H[HOSE_N-1].x,H[HOSE_N-1].y);};
-  g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#121314';g.lineWidth=9.5;g.stroke();if(ES.n>.02&&ES.var){g.fillStyle='#121314';for(let k=0;k<2;k++){const u=((ES.f+k*.5)%1)*(HOSE_N-1.4),i=Math.floor(u),t=u-i,b=1.5*ES.n*Math.sin(Math.min(1,u/(HOSE_N-1.4))*PI);g.beginPath();g.arc(lerp(H[i].x,H[i+1].x,t),lerp(H[i].y,H[i+1].y,t),4.75+b,0,TAU);g.fill();}}path();g.strokeStyle='#4a4e53';g.lineWidth=2;g.stroke();g.lineCap='butt';
+  g.lineCap='round';g.lineJoin='round';path();g.strokeStyle='#121314';g.lineWidth=9.5;g.stroke();if(ES.n>.02&&ES.var){const M=HOSE_N-1.2;g.fillStyle='#121314';g.beginPath();for(let k=0;k<2;k++)for(let q=-6;q<=6;q++){const u=((ES.f+k*.5)%1)*M+q*.17;if(u<0||u>M)continue;const i=Math.min(HOSE_N-2,Math.floor(u)),t=u-i,b=1.15*ES.n*Math.pow(Math.cos(q*PI/13),2)*Math.min(1,u*.8,(M-u)*.8),x=lerp(H[i].x,H[i+1].x,t),y=lerp(H[i].y,H[i+1].y,t);g.moveTo(x+4.75+b,y);g.arc(x,y,4.75+b,0,TAU);}g.fill();}path();g.strokeStyle='#4a4e53';g.lineWidth=2;g.stroke();g.lineCap='butt';
   const e=H[HOSE_N-1],p=H[HOSE_N-2],a=Math.atan2(e.y-p.y,e.x-p.x);g.save();g.translate(e.x,e.y);g.rotate(a);g.fillStyle='#d8262c';g.fillRect(-7,-5.6,4,11.2);g.fillStyle='#d9dcdf';g.fillRect(-2,-5.6,5,11.2);g.restore();
 }
 
@@ -1220,7 +1224,7 @@ function havaAdim(dt){
   if(m==='intro'&&G.mt<.8)for(const x of [184,768])toz(TX+x*TS,1,13);
   const e=G.ev;if(e&&e.k==='mikser'&&e.v>.03){const cx=44+(e.p-.94)*260;for(const x of [-186,-154,-74,-44])if(Math.random()<.2+e.v*1.6)toz(cx+x,1,8);}
 }
-function drawHava(g){if(!hava.length)return;const k=1-(G.dark||0)*.7;for(const p of hava){const u=p.t/p.m;g.globalAlpha=p.a*k*Math.min(1,u*7)*(1-u);g.drawImage(puf(p.c),p.x-p.r,p.y-p.r,p.r*2,p.r*2);}g.globalAlpha=1;}
+function drawHava(g){if(!hava.length)return;const k=1-(G.dark||0)*.7;for(const p of hava){if(gorDisi(p.x-p.r,p.y-p.r,p.x+p.r,p.y+p.r))continue;const u=p.t/p.m;g.globalAlpha=p.a*k*Math.min(1,u*7)*(1-u);g.drawImage(puf(p.c),p.x-p.r,p.y-p.r,p.r*2,p.r*2);}g.globalAlpha=1;}
 
 /* ---------- Kalıp ---------- */
 function drawForms(g,l,t){for(let i=0;i<l.forms.length;i++)if(i!==G.fi)drawForm(g,l.forms[i],t,G.done[i]||EMPTY,false);drawForm(g,cf(),t,con,true);}
@@ -1260,7 +1264,7 @@ function kalipArka(g,f){ // kalıbın içi (kontrplak + donatı) bir kez çizili
   g.drawImage(e[s],f.x,-(f.base+f.h),f.w,f.h);
 }
 
-function drawForm(g,f,t,con,active){
+function drawForm(g,f,t,con,active){if(gorDisi(f.x-130,-1e4,f.x+f.w+130,1e4))return;
   const x=f.x,w=f.w,l=f,top=-(f.base+f.h),bot=-f.base,H_=f.h;
   const yOf=v=>bot-4-(H_-4)*v;
   if(FX.lv)kalipArka(g,f);else{
@@ -1583,7 +1587,7 @@ function drawPanel(g,l,t){ // dikey ekranda kumanda paneli + uç kamerası
   g.save();rr(g,LP.x,LP.y,LP.w,LP.h,8);g.clip();
   LP.s=s;const ox=LP.x+LP.w/2-mx*s,oyy=LP.y+LP.h/2-my*s+oy;
   const dx=Math.round(dpr*ox),dy=Math.round(dpr*oyy);kameraZemin(g,l,s,dx,dy,oy);g.setTransform(dpr*s,0,0,dpr*s,dx,dy);
-  drawWorld(g,l,s,t);
+  {const m=dpr*s;GOR={x0:(LP.x*dpr-dx)/m-4,x1:((LP.x+LP.w)*dpr-dx)/m+4,y0:((LP.y+oy)*dpr-dy)/m-4,y1:((LP.y+LP.h+oy)*dpr-dy)/m+4};}drawWorld(g,l,s,t);GOR=null;
   g.setTransform(dpr,0,0,dpr,0,dpr*oy);g.restore();
   g.strokeStyle='#4a5058';g.lineWidth=2;rr(g,LP.x,LP.y,LP.w,LP.h,8);g.stroke();
   g.fillStyle='rgba(23,25,28,.86)';const dar=LP.w<240;rr(g,LP.x+8,LP.y+8,dar?84:112,22,4);g.fill();g.fillStyle=Math.sin(t*5)>0?'#e5322d':'#5a2020';g.beginPath();g.arc(LP.x+20,LP.y+19,4,0,TAU);g.fill();g.fillStyle='#fff';g.font='700 12px '+FONT;g.textAlign='left';g.textBaseline='middle';g.fillText(dar?'KAMERA':'UÇ KAMERASI',LP.x+30,LP.y+19.5);
@@ -1828,6 +1832,7 @@ function rozetIs(){ // iş bitince
 }
 // Yeni sürüm çıkarken en üste bir satır ekle: [numara, tarih, değişenler]. Menüdeki numara ilk satırdan gelir.
 const SURUM=[
+  ['6.0','28 Aralık 2026',['Kamyonun egzozundan duman çıkıyor, beton basarken artıyor. Bom açılırken ayakların dibinden, mikser yanaşırken tekerleklerinden toz kalkıyor.','Engeller malzemesine göre görünüyor: gözenekli beton, tuğla duvar, oluklu konteyner, kaynaklı çelik kule.','Kalıpta ahşap damarı, çivi ve paslı donatı var.','Kabin camı gökyüzünü yansıtıyor. Bomun parlaması, kol döndükçe kayıyor.','Bom durunca ucu hafifçe esniyor, beton basarken hortum nabız gibi atıyor. Yalnızca görüntü, çarpışma hesabı aynı. Ayarlar > Sarsıntı kapalıysa çalışmıyor.']],
   ['5.9','28 Aralık 2026',['Kamyon, bom, engeller ve asılı yükler artık yere gölge düşürüyor. Bomun gölgesi bomla birlikte hareket ediyor.','Beton ıslak ve çakıllı görünüyor, döküldüğü yerde dalgalanıyor. Normal, akışkan ve koyu betonun görünüşü ayrı.','Her işin kendi saati var: ev temeli sabah, AVM öğle, stadyum gün batımı.','Zorlanan telefonda görsel efektler kendiliğinden azalıyor.']],
   ['5.8.1','28 Aralık 2026',['Dizel motor sesi kaldırıldı.']],
   ['5.8','28 Aralık 2026',['Kamyonun dizel motoru artık arkada kısık sesle çalışıyor. Bomu sürerken ve beton basarken devri artıyor. Ayarlar’dan ayrıca kapatılabilir.','Servo sesi iyice kısıldı.']],
