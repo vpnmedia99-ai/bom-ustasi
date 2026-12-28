@@ -404,7 +404,7 @@ const hose=[];for(let i=0;i<HOSE_N;i++)hose.push({x:0,y:0,px:0,py:0});
 const goal={x:0,y:0},ctrl={x:0,y:0,vx:0,vy:0};
 const AYAR=Object.assign({joy:matchMedia('(pointer:coarse)').matches?1:0},DB.get('ayar',{})); // joy: 0 kapalı, 1 solda, 2 sağda; telefonda baştan solda
 let drag=null,keys={};
-const joy={id:null,x:0,y:0,u:0,w:0,ku:0,kw:0,kilit:false,git:false}, // ekran joysticki: x,y hız (-1..1), u,w kolun yeri. kilit: çarpınca basılı kalan kol, yeniden oynatılana dek bomu sürmez
+const joy={id:null,x:0,y:0,u:0,w:0,ku:0,kw:0,hx:0,hy:0,kilit:false,git:false}, // ekran joysticki: x,y hız (-1..1), u,w kolun yeri. kilit: çarpınca basılı kalan kol, yeniden oynatılana dek bomu sürmez
   KOLY=()=>AYAR.joy===2?'Sağdaki':'Soldaki',joyOn=()=>joy.id!==null&&!joy.kilit&&(joy.x!==0||joy.y!==0);
 
 const lv=()=>G.L,cf=()=>G.L.forms[G.fi],isRace=()=>G.play==='yaris'||G.play==='fuar'||G.play==='antrenman';
@@ -450,7 +450,7 @@ function fabrik(tx,ty,iters,lift){
     if(Math.hypot(Q[N].x-tx,Q[N].y-ty)<.15)break;
   }
 }
-const VMAX=330;
+const VMAX=330,KOLHIZ=.4; // KOLHIZ: joystick sonuna kadar itilince bomun en yüksek hızının ne kadarı
 // Uç konumuna göre doğal duruş. Yakında Z katlanma, uzaklaştıkça kemer.
 function pose(x,y){
   const b=boom.m,n=b.n,dx=x-BASE.x,dy=y-BASE.y,c=Math.min(.995,Math.hypot(dx,dy)/(b.no*UNIT)),w=ease(clamp((c-.3)/.35,0,1)),A=[],out=[];
@@ -471,7 +471,10 @@ function pose(x,y){
 }
 function moveBoom(dt){
   if(keys.x||keys.y){goal.x+=(keys.x||0)*210*dt;goal.y+=(keys.y||0)*210*dt;clampGoal();}
-  if(joyOn()){const V=VMAX*boom.m.v;joy.git=true;goal.x=ctrl.x+joy.x*V/8;goal.y=ctrl.y+joy.y*V/8;clampGoal();} // kol doğrudan hız verir
+  if(joyOn()){const V=VMAX*KOLHIZ*boom.m.v;
+    if(!joy.git){joy.git=true;joy.hx=joy.hy=0;} // ağır makine: yavaş hızlanır, çabuk durur
+    const tx=joy.x*V,ty=joy.y*V,a=Math.min(1,dt/(tx*joy.hx+ty*joy.hy<joy.hx*joy.hx+joy.hy*joy.hy||G.mode==='pour'?.12:.35/boom.m.v));joy.hx+=(tx-joy.hx)*a;joy.hy+=(ty-joy.hy)*a;
+    goal.x=ctrl.x+joy.hx/8;goal.y=ctrl.y+joy.hy/8;clampGoal();} // kol doğrudan hız verir
   else if(joy.git){joy.git=false;goal.x=ctrl.x+ctrl.vx*.07;goal.y=ctrl.y+ctrl.vy*.07;clampGoal();} // bırakınca kaymadan dur
   let dx=goal.x-ctrl.x,dy=goal.y-ctrl.y,d=Math.hypot(dx,dy);
   const sp=Math.min(VMAX*boom.m.v,d*8),k=Math.min(1,dt*16),ux=d>.01?dx/d:0,uy=d>.01?dy/d:0;
