@@ -35,6 +35,7 @@ npx playwright install chromium
 | `node oyun/olay-gelis.js k "[2,7]" 6` | 3. ve 8. işi olaylarla altışar kez benzetir (`k` kariyer, `l` lig; işler 0'dan sayılır) |
 | `node oyun/dokum-hatalari.js` | Patlama, yığılma, eksik ve fazla döküm, klavye |
 | `node oyun/ekranlar.js p` | Ekranlarda taşma (`p`, `s`, `l`, `d`) |
+| `node oyun/paylasim.js` | Bölüm sonu istatistikleri ve paylaşım ekranı. Hiçbir yere mesaj göndermez |
 | `node oyun/yenilikler.js` | Sürüm yazısı ve Yenilikler ekranı |
 | `node oyun/fps.js` | En ağır sahnelerin hızı |
 

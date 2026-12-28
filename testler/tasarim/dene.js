@@ -1,0 +1,4 @@
+// node dene.js <şablonlar> <makineler> <tohumlar> <zorluk>
+const S=require('path').join(__dirname,'../')+'/',C=require(S+'oyun/cozucu'),fs=require('fs');(async()=>{const {b,p,errs}=await C();await p.evaluate(require('./sablon.js'));const [,,ts,ms,ss,z]=process.argv,BIT=Date.now()+50e3;
+for(const t of ts.split(','))for(const m of ms.split(','))for(const s of ss.split(',')){if(Date.now()>BIT){console.log('süre bitti',t,m,s);break;}const r=await p.evaluate(([t,s,m,z])=>{const l=AKRO(t,s,m,z);let e='';for(const mg of [20,12,6]){const q=SOLVE(l,m,{ms:1600,margin:mg,seed:2});if(q.ok){const o=OZEN(l,q,24,26);return {mg,...o,path:q.path};}e+=` ${mg}:${q.why}/${q.near??''}`;}return {e};},[t,+s,m,+z]);console.log(t,m,s,'z'+z,r.e?'✗'+r.e:`pay ${r.mg}, özensiz %${r.ok}, ${r.sn} sn, ${JSON.stringify(r.why)}`);}
+console.log(errs.join()||'');await b.close();})().catch(e=>{console.log(String(e).slice(0,500));process.exit(1);});

@@ -1,0 +1,2 @@
+// bugünkü lig sahaları, aynı özensiz oyuncuyla: node bugun.js 0,3,6
+const S=require('path').join(__dirname,'../')+'/',C=require(S+'oyun/cozucu');(async()=>{const {b,p}=await C();await p.evaluate(require('./sablon.js'));for(const k of process.argv[2].split(',').map(Number)){const r=await p.evaluate(k=>{const l=T.ligL(k);for(const mg of [20,12,6]){const q=SOLVE(l,l.boom,{ms:1800,margin:mg,seed:2});if(q.ok)return {mg,sure:l.sure,...OZEN(l,q,24,26)};}return 0;},k);console.log('bugün saha '+(k+1),JSON.stringify(r));}await b.close();})();
