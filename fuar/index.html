@@ -634,14 +634,13 @@ const Snd={ac:null,muted:false,
   hiss(t0,len,type,f,q,v,f2){const c=this.ac;if(!c||G.play==='demo')return;const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+t0;s.buffer=this.noise;b.type=type;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+len);b.Q.value=q;
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(b);b.connect(g);g.connect(this.out);s.start(t,Math.random());s.stop(t+len+.03);},
   frame(){if(!this.ac)return;const v=clamp(boom.spin/1.1,0,1),mv=G.play!=='demo'&&(G.mode==='play'||G.mode==='pour'||G.mode==='intro'||G.mode==='unlock');
-    const a=mv&&G.mode==='intro'&&!G.pz?this.adim():null,f=a?a.f:240+v*400;if(!a&&this.ad>=0){this.ad=-1;if(mv&&G.mode==='play')this.kilit(1);}
-    this.set(this.hyd.gain,a?a.g*.075:mv&&!G.pz?v*.055:0,a?.012:.06);this.set(this.h1.frequency,f,.02);this.set(this.h2.frequency,f*2.01,.02);this.set(this.h3.frequency,34+f*.045,.02);
+    const a=mv&&G.mode==='intro'&&!G.pz?this.adim():null,f=a?a.f:400+v*140;if(!a&&this.ad>=0){this.ad=-1;if(mv&&G.mode==='play')this.kilit();}
+    this.set(this.hyd.gain,a?a.g*.026:mv&&!G.pz?v*.012:0,a?.02:.06);this.set(this.h1.frequency,f,.02);this.set(this.h2.frequency,f*2.01,.02);this.set(this.h3.frequency,34+f*.045,.02);
     this.set(this.pour.g.gain,con.flow>.02&&G.play!=='demo'?.34*Math.min(1.4,con.flow):0,.04);
     this.set(this.wind.g.gain,G.play!=='demo'&&lv().wind&&G.mode!=='menu'&&G.mode!=='final'?.1+Math.abs(G.windNow)/9000:0,.3);this.set(this.wind.f.frequency,340+Math.abs(G.windNow)*.5,.3);},
-  // bom açılırken eklemler sırayla çalışır: her adımda motor hızlanır, durur, kilit tıklar
-  ad:-1,adim(){const n=clamp(Math.round(G.dur/.3),2,boom.n),k=clamp(G.mt/G.dur,0,.999)*n,i=k|0,u=k-i;if(i!==this.ad){if(i>0)this.kilit();this.ad=i;}
-    return {f:[430,560,480,640,530,700,590][i%7]*(.7+.3*Math.min(1,u*5)-(u>.8?(u-.8)*.9:0)),g:Math.min(1,u*12,(1-u)*8)};},
-  kilit(son){if(son){this.tone(300,0,.07,'triangle',.1,150);this.hiss(.02,.24,'highpass',2600,.7,.06);}else{this.tone(1500,0,.03,'square',.03,900);this.hiss(0,.04,'highpass',3000,.8,.05);}},
+  // bom açılırken tek servo sesi: yumuşak başlar, aynı perdede sürer, sonunda hafifçe kilitlenir
+  ad:-1,adim(){const k=clamp(G.mt/G.dur,0,1);this.ad=0;return {f:470+50*Math.min(1,k*8),g:Math.min(1,k*8,(1-k)*7)};},
+  kilit(){this.tone(300,0,.06,'triangle',.03,170);this.hiss(.01,.14,'highpass',2600,.7,.016);},
   beep(p){this.tone(lerp(760,1240,p),0,.07,'square',.05+.05*p);},
   zap(){for(let i=0;i<6;i++)this.hiss(i*.07+rnd(0,.02),.07,'bandpass',rnd(1800,5200),2,.55);this.tone(100,0,.5,'sawtooth',.22,52);this.tone(50,0,.6,'square',.12);},
   crash(){this.tone(130,0,.35,'sine',.6,38);this.hiss(0,.3,'lowpass',1800,.7,.6,200);[523,787,1130].forEach((f,i)=>this.tone(f,.01*i,.3,'triangle',.09,f*.94));},
