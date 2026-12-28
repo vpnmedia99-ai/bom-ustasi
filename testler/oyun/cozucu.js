@@ -22,5 +22,6 @@ const fn=()=>{window.LOADS=s=>{const {boom,hose,G}=T;for(let i=0;i<s.r.length;i+
   const w=[];let q=sol.nd;while(q){w.push([q[1].c[0]|0,-q[1].c[1]|0]);q=q[2];}path.push(w.reverse());cur=sol.s;}
  return {ok:true,exp,ms:performance.now()-t0|0,path};};};
 module.exports=async()=>{const o=await L();await o.p.evaluate(()=>{window.requestAnimationFrame=()=>0;});await o.p.waitForTimeout(50);await o.p.evaluate(fn);await o.p.evaluate(()=>{window.gen0=T.gen;});return o;};
+module.exports.fn=fn;
 if(require.main===module)(async()=>{const {b,p,errs}=await module.exports();const [,,from,to,step,mg]=process.argv;
  for(let i=+from;i<+to;i+=+step){const r=await p.evaluate(([i,mg])=>{const l=T.LEVELS[i];const r=SOLVE(l,l.boom,{margin:mg});delete r.path;return l.name+' '+l.boom+' '+JSON.stringify(r);},[i,+mg]);console.log(i+1,r);}console.log(errs.join());await b.close();})();

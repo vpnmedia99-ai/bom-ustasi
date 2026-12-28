@@ -18,8 +18,9 @@ npx playwright install chromium
 | Komut | Ne yapar |
 |---|---|
 | `node oyun/kariyer.js d 1 2` | 1. ve 2. işi gerçek fareyle baştan sona oynar. `d` masaüstü, `l` yatay telefon, `p` dikey telefon |
-| `node oyun/joystick.js 1` | Ekran joysticki: iki parmak, hız, çarpma kilidi, ayar anahtarı, telefonu çevirme. `2` sekiz ekran boyutuna bakar |
-| `JOY=1 node oyun/kariyer.js p 1 2` | İşleri joystickle oynar (`lig.js` için de geçerli). `KOLSUZ=1` joysticki kapatıp eski sürüklemeyi dener. Windows PowerShell: önce `$env:JOY=1` |
+| `node oyun/joystick.js 1` | Ekran joysticki: iki parmak, hız, çarpma kilidi, ayar anahtarı, telefonu çevirme. `2` sekiz ekran boyutuna, `3` sağdaki kolun kalıbı örtüp örtmediğine bakar. Sona `fuar` yazarsan Fuar Modu'nu dener |
+| `node oyun/fuar-joystick.js p 2 1,2,3` | Fuar Modu bölümlerini joystickle oynar. `p` dikey, `l` yatay; `1` kol solda, `2` sağda; sonda bölüm numaraları |
+| `JOY=1 node oyun/kariyer.js p 1 2` | İşleri joystickle oynar (`lig.js` için de geçerli). `JOY=2` kolu sağa alır, `KOLSUZ=1` joysticki kapatıp eski sürüklemeyi dener. Windows PowerShell: önce `$env:JOY=1` |
 | `node oyun/lig.js p 1 3` | Usta Ligi'nin 1–3. sahalarını oynar. `BAS=3` ile 4. sahadan başlar |
 | `node oyun/lig-yol.js 0 3` | Bu haftanın lig sahalarını çözer. Haftada bir `0 3`, `1 3` ve `2 3` ile üç kez çalıştırılır |
 | `node oyun/ust-engel.js` | Hangi makine üst engele değmeden açılıyor, hangisi çarpıyor |
