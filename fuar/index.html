@@ -402,7 +402,7 @@ boom.m=BOOMS['37'];for(let i=0;i<8;i++)boom.P.push({x:0,y:0});
 function setBoom(no){const b=boom.m=BOOMS[no];G.boomKey=no;boom.n=b.n;boom.L=b.L.slice();boom.rel=b.fold.slice();}
 const hose=[];for(let i=0;i<HOSE_N;i++)hose.push({x:0,y:0,px:0,py:0});
 const goal={x:0,y:0},ctrl={x:0,y:0,vx:0,vy:0};
-const AYAR=Object.assign({joy:matchMedia('(pointer:coarse)').matches?1:0},DB.get('ayar',{})); // joy: 0 kapalı, 1 solda, 2 sağda; telefonda baştan solda
+const AYAR=Object.assign({motor:1,joy:matchMedia('(pointer:coarse)').matches?1:0},DB.get('ayar',{})); // joy: 0 kapalı, 1 solda, 2 sağda; telefonda baştan solda
 let drag=null,keys={};
 const joy={id:null,x:0,y:0,u:0,w:0,ku:0,kw:0,hx:0,hy:0,kilit:false,git:false}, // ekran joysticki: x,y hız (-1..1), u,w kolun yeri. kilit: çarpınca basılı kalan kol, yeniden oynatılana dek bomu sürmez
   KOLY=()=>AYAR.joy===2?'Sağdaki':'Soldaki',joyOn=()=>joy.id!==null&&!joy.kilit&&(joy.x!==0||joy.y!==0);
@@ -623,6 +623,10 @@ const Snd={ac:null,muted:false,
       const hg=this.hyd=c.createGain();hg.gain.value=0;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=.6;
       this.h1=c.createOscillator();this.h1.type='square';this.h1.frequency.value=300;this.h2=c.createOscillator();this.h2.type='triangle';this.h2.frequency.value=604;this.h3=c.createOscillator();this.h3.type='triangle';this.h3.frequency.value=44;
       const g1=c.createGain(),am=c.createGain(),dg=c.createGain();g1.gain.value=.45;am.gain.value=.65;dg.gain.value=.35;this.h1.connect(g1);g1.connect(bp);this.h2.connect(bp);bp.connect(am);this.h3.connect(dg);dg.connect(am.gain);am.connect(hg);hg.connect(this.out);for(const o of [this.h1,this.h2,this.h3])o.start();
+      // dizel motor: her silindir vuruşu ayrı bir "tok"; üç hazır vuruş sırayla çalınır
+      this.tok=[0,1,2].map(q=>{const b=c.createBuffer(1,c.sampleRate*.09|0,c.sampleRate),d=b.getChannelData(0),R=c.sampleRate;let lo=0,hi=0;for(let i=0;i<d.length;i++){const t=i/R,w=Math.random()*2-1;lo+=(w-lo)*.16;hi+=(lo-hi)*.05;
+        d[i]=Math.min(1,t*900)*(.4*Math.sin(6.283*(112+6*q)*t)*Math.exp(-t*50)+.5*Math.sin(6.283*(318-14*q)*t)*Math.exp(-t*72)+2.4*(lo-hi)*Math.exp(-t*85)+.2*w*Math.exp(-t*260));}return b;});
+      this.mot=c.createGain();this.mot.gain.value=0;const ml=c.createBiquadFilter();ml.type='lowpass';ml.frequency.value=3200;this.mot.connect(ml);ml.connect(this.out);
       // beton akışı
       this.pour=this.loop('lowpass',620,.9);const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=9;lg.gain.value=230;lfo.connect(lg);lg.connect(this.pour.f.frequency);lfo.start();
       this.wind=this.loop('bandpass',420,1.6);
@@ -633,11 +637,15 @@ const Snd={ac:null,muted:false,
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(g);g.connect(this.out);o.start(t);o.stop(t+len+.03);},
   hiss(t0,len,type,f,q,v,f2){const c=this.ac;if(!c||G.play==='demo')return;const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+t0;s.buffer=this.noise;b.type=type;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+len);b.Q.value=q;
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(b);b.connect(g);g.connect(this.out);s.start(t,Math.random());s.stop(t+len+.03);},
-  frame(){if(!this.ac)return;const v=clamp(boom.spin/1.1,0,1),mv=G.play!=='demo'&&(G.mode==='play'||G.mode==='pour'||G.mode==='intro'||G.mode==='unlock');
+  frame(){if(!this.ac)return;this.motor();const v=clamp(boom.spin/1.1,0,1),mv=G.play!=='demo'&&(G.mode==='play'||G.mode==='pour'||G.mode==='intro'||G.mode==='unlock');
     const a=mv&&G.mode==='intro'&&!G.pz?this.adim():null,f=a?a.f:400+v*140;if(!a&&this.ad>=0){this.ad=-1;if(mv&&G.mode==='play')this.kilit();}
-    this.set(this.hyd.gain,a?a.g*.026:mv&&!G.pz?v*.012:0,a?.02:.06);this.set(this.h1.frequency,f,.02);this.set(this.h2.frequency,f*2.01,.02);this.set(this.h3.frequency,34+f*.045,.02);
+    this.set(this.hyd.gain,a?a.g*.012:mv&&!G.pz?v*.005:0,a?.02:.06);this.set(this.h1.frequency,f,.02);this.set(this.h2.frequency,f*2.01,.02);this.set(this.h3.frequency,34+f*.045,.02);
     this.set(this.pour.g.gain,con.flow>.02&&G.play!=='demo'?.34*Math.min(1.4,con.flow):0,.04);
     this.set(this.wind.g.gain,G.play!=='demo'&&lv().wind&&G.mode!=='menu'&&G.mode!=='final'?.1+Math.abs(G.windNow)/9000:0,.3);this.set(this.wind.f.frequency,340+Math.abs(G.windNow)*.5,.3);},
+  // Motor sahada hep çalışır. Yük (bom hareketi, pompa) vuruşları sıklaştırır, sesin perdesi değişmez.
+  yuk:0,mt:0,mi:0,motor(){const c=this.ac,t=c.currentTime,ac=AYAR.motor&&!G.pz&&!['menu','card','final'].includes(G.mode)&&G.play!=='demo';
+    const y=con.flow>.02&&G.mode==='pour'?1:G.mode==='intro'?.6:Math.min(.65,clamp(boom.spin/1.1,0,1)*2.2);this.yuk+=((ac?y:0)-this.yuk)*.05;this.set(this.mot.gain,ac?.042+.024*this.yuk:0,ac?.25:.12);
+    if(!ac){this.mt=0;return;}if(this.mt<t)this.mt=t+.02;while(this.mt<t+.16){const s=c.createBufferSource(),g=c.createGain(),i=this.mi++%6;s.buffer=this.tok[i%3];g.gain.value=[1,.7,.86,.64,.94,.74][i]*rnd(.92,1.06);s.connect(g);g.connect(this.mot);s.start(this.mt);this.mt+=rnd(.97,1.03)/(12.5+6.5*this.yuk);}},
   // bom açılırken tek servo sesi: yumuşak başlar, aynı perdede sürer, sonunda hafifçe kilitlenir
   ad:-1,adim(){const k=clamp(G.mt/G.dur,0,1);this.ad=0;return {f:470+50*Math.min(1,k*8),g:Math.min(1,k*8,(1-k)*7)};},
   kilit(){this.tone(300,0,.06,'triangle',.03,170);this.hiss(.01,.14,'highpass',2600,.7,.016);},
@@ -1006,7 +1014,7 @@ function on(id,fn){const e=$(id);if(e)e.addEventListener('click',()=>{Snd.init()
 /* ---------- Ayarlar ---------- */
 const SEG=()=>`<div class="sw seg" id="sJoy" role="radiogroup" aria-label="Joystick"><span><b>Joystick</b>Bomu ekrandaki kolla sür. Hangi elin rahatsa o yana al</span><div>${[[1,'Solda'],[2,'Sağda'],[0,'Kapalı']].map(([v,a])=>`<button data-j="${v}" role="radio" aria-checked="${AYAR.joy===v}">${a}</button>`).join('')}</div></div>`;
 function segBagla(){for(const b of document.querySelectorAll('#sJoy button'))b.addEventListener('click',()=>{Snd.init();Snd.click();AYAR.joy=+b.dataset.j;DB.set('ayar',AYAR);for(const q of document.querySelectorAll('#sJoy button'))q.setAttribute('aria-checked',q===b);joyBirak();layout();hud();});}
-function ayarAc(){const e=$('ayarp');G.pz=true;drag=null;joyBirak();e.innerHTML=`<div class="panel"><h2>Ayarlar</h2>${SEG()}<button class="btn" id="aok">${G.mode==='menu'||G.mode==='final'?'Tamam':'Oyuna Dön'}</button></div>`;e.hidden=false;segBagla();on('aok',ayarKapa);$('aok').focus({preventScroll:true});}
+function ayarAc(){const e=$('ayarp');G.pz=true;drag=null;joyBirak();e.innerHTML=`<div class="panel"><h2>Ayarlar</h2>${SEG()}<button class="sw" id="sMot" role="switch" aria-checked="${!!AYAR.motor}"><span><b>Motor sesi</b>Kamyonun dizel motoru arkada kısık sesle çalışır</span><i></i></button><button class="btn" id="aok">${G.mode==='menu'||G.mode==='final'?'Tamam':'Oyuna Dön'}</button></div>`;e.hidden=false;segBagla();on('sMot',()=>{AYAR.motor=AYAR.motor?0:1;DB.set('ayar',AYAR);$('sMot').setAttribute('aria-checked',!!AYAR.motor);});on('aok',ayarKapa);$('aok').focus({preventScroll:true});}
 function ayarKapa(){$('ayarp').hidden=true;$('ayarp').innerHTML='';G.pz=false;}
 
 /* ---------- Oyun akışı ---------- */
