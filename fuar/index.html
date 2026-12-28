@@ -619,10 +619,10 @@ const Snd={ac:null,muted:false,
     try{const c=this.ac=new AC();this.out=c.createGain();this.out.gain.value=this.muted?0:.9;
       const cmp=c.createDynamicsCompressor();this.out.connect(cmp);cmp.connect(c.destination);
       const n=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=n;
-      // hidrolik vızıltı
-      const hg=this.hyd=c.createGain();hg.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;
-      this.h1=c.createOscillator();this.h1.type='sawtooth';this.h1.frequency.value=72;this.h2=c.createOscillator();this.h2.type='triangle';this.h2.frequency.value=216;
-      const g2=c.createGain();g2.gain.value=.5;this.h1.connect(lp);this.h2.connect(g2);g2.connect(lp);lp.connect(hg);hg.connect(this.out);this.h1.start();this.h2.start();
+      // servo motor: ince motor sesi, dişli tırtırı üstüne biner
+      const hg=this.hyd=c.createGain();hg.gain.value=0;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=.6;
+      this.h1=c.createOscillator();this.h1.type='square';this.h1.frequency.value=300;this.h2=c.createOscillator();this.h2.type='triangle';this.h2.frequency.value=604;this.h3=c.createOscillator();this.h3.type='triangle';this.h3.frequency.value=44;
+      const g1=c.createGain(),am=c.createGain(),dg=c.createGain();g1.gain.value=.45;am.gain.value=.65;dg.gain.value=.35;this.h1.connect(g1);g1.connect(bp);this.h2.connect(bp);bp.connect(am);this.h3.connect(dg);dg.connect(am.gain);am.connect(hg);hg.connect(this.out);for(const o of [this.h1,this.h2,this.h3])o.start();
       // beton akışı
       this.pour=this.loop('lowpass',620,.9);const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=9;lg.gain.value=230;lfo.connect(lg);lg.connect(this.pour.f.frequency);lfo.start();
       this.wind=this.loop('bandpass',420,1.6);
@@ -634,9 +634,14 @@ const Snd={ac:null,muted:false,
   hiss(t0,len,type,f,q,v,f2){const c=this.ac;if(!c||G.play==='demo')return;const s=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime+t0;s.buffer=this.noise;b.type=type;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+len);b.Q.value=q;
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(b);b.connect(g);g.connect(this.out);s.start(t,Math.random());s.stop(t+len+.03);},
   frame(){if(!this.ac)return;const v=clamp(boom.spin/1.1,0,1),mv=G.play!=='demo'&&(G.mode==='play'||G.mode==='pour'||G.mode==='intro'||G.mode==='unlock');
-    this.set(this.hyd.gain,mv?v*.085:0);this.set(this.h1.frequency,66+v*30);this.set(this.h2.frequency,198+v*92);
+    const a=mv&&G.mode==='intro'&&!G.pz?this.adim():null,f=a?a.f:240+v*400;if(!a&&this.ad>=0){this.ad=-1;if(mv&&G.mode==='play')this.kilit(1);}
+    this.set(this.hyd.gain,a?a.g*.075:mv&&!G.pz?v*.055:0,a?.012:.06);this.set(this.h1.frequency,f,.02);this.set(this.h2.frequency,f*2.01,.02);this.set(this.h3.frequency,34+f*.045,.02);
     this.set(this.pour.g.gain,con.flow>.02&&G.play!=='demo'?.34*Math.min(1.4,con.flow):0,.04);
     this.set(this.wind.g.gain,G.play!=='demo'&&lv().wind&&G.mode!=='menu'&&G.mode!=='final'?.1+Math.abs(G.windNow)/9000:0,.3);this.set(this.wind.f.frequency,340+Math.abs(G.windNow)*.5,.3);},
+  // bom açılırken eklemler sırayla çalışır: her adımda motor hızlanır, durur, kilit tıklar
+  ad:-1,adim(){const n=clamp(Math.round(G.dur/.3),2,boom.n),k=clamp(G.mt/G.dur,0,.999)*n,i=k|0,u=k-i;if(i!==this.ad){if(i>0)this.kilit();this.ad=i;}
+    return {f:[430,560,480,640,530,700,590][i%7]*(.7+.3*Math.min(1,u*5)-(u>.8?(u-.8)*.9:0)),g:Math.min(1,u*12,(1-u)*8)};},
+  kilit(son){if(son){this.tone(300,0,.07,'triangle',.1,150);this.hiss(.02,.24,'highpass',2600,.7,.06);}else{this.tone(1500,0,.03,'square',.03,900);this.hiss(0,.04,'highpass',3000,.8,.05);}},
   beep(p){this.tone(lerp(760,1240,p),0,.07,'square',.05+.05*p);},
   zap(){for(let i=0;i<6;i++)this.hiss(i*.07+rnd(0,.02),.07,'bandpass',rnd(1800,5200),2,.55);this.tone(100,0,.5,'sawtooth',.22,52);this.tone(50,0,.6,'square',.12);},
   crash(){this.tone(130,0,.35,'sine',.6,38);this.hiss(0,.3,'lowpass',1800,.7,.6,200);[523,787,1130].forEach((f,i)=>this.tone(f,.01*i,.3,'triangle',.09,f*.94));},
