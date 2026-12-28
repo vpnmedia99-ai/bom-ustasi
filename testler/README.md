@@ -36,6 +36,7 @@ npx playwright install chromium
 | `node oyun/dokum-hatalari.js` | Patlama, yığılma, eksik ve fazla döküm, klavye |
 | `node oyun/ekranlar.js p` | Ekranlarda taşma (`p`, `s`, `l`, `d`) |
 | `node oyun/paylasim.js` | Bölüm sonu istatistikleri ve paylaşım ekranı. Hiçbir yere mesaj göndermez |
+| `node oyun/puan-dokumu.js p` | Sonuç ekranlarında puan dökümü ve açıklama balonları (`s`, `p`, `l`, `d`) |
 | `node oyun/yenilikler.js` | Sürüm yazısı ve Yenilikler ekranı |
 | `node oyun/fps.js` | En ağır sahnelerin hızı |
 
@@ -64,12 +65,23 @@ npx firebase emulators:start --project demo-bom
 
 Sunucu açıkken ikinci bir pencerede, `testler` klasöründe **sırayla** çalıştır (aynı veritabanını paylaşırlar):
 
-- Kurallar: `kural-lig.js`, `kural-gunluk.js`, `kural-kariyer.js`
+- Kurallar: `kural-usta.js`, `kural-lig.js`, `kural-gunluk.js`, `kural-kariyer.js`
 - Tüm zamanlar listesi: `node siralama/tum.js`, sahte sunucuyla çalışır, canlı veriye dokunmaz
-- Ekranlar: `lig-1.js`, `lig-2.js`, `gunluk.js`, `gunluk-ekran.js`, `kariyer.js`
+- Ekranlar: `lig-1.js`, `lig-2.js`, `lig-son-ekran.js`, `gunluk.js`, `gunluk-ekran.js`, `kariyer.js`
 
 `gunluk.js` ve `kariyer.js` sonunda görünen 403 beklenir: 10 saniye dolmadan ikinci kayıt reddedilir.
 
 `node siralama/canli-kontrol.js` yayındaki üç listenin okunabildiğine bakar, üçü de 200 vermeli.
 
 `rekabetci/index.html` ya da `firebase/firestore.rules` değişince `hazirla.js` yeniden çalıştırılır.
+
+`hazirla.js` oyunu bu dalın kendi kopyasından alır. Oyunun başka bir klasördeki halini denemek için `KOK` ver: `KOK=/yol/bom-ustasi node siralama/hazirla.js`. Sıralama testlerinde `SRC` verilmez.
+
+## Usta Ligi saha havuzu (`havuz/`)
+
+`ligGen` değişince sahalar yeniden seçilir. `havuz` klasöründe:
+
+1. `node havuz.js 3 1 2` 4. saha için tek sayılı tohumları çözer ve özensiz oyuncunun başarısını ölçer (saha sırası 0'dan sayılır)
+2. `node havuzhava.js 0 4` bulunan sahaları joystick hızıyla her havada sürer (dört parça: `0 4`, `1 4`, `2 4`, `3 4`)
+3. `node son.js` uygun sahaları sayar
+4. `node gom.js` seçilen tohumları ve süreleri oyundaki `LIGP` listesine yazar

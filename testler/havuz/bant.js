@@ -1,0 +1,4 @@
+const fs=require('fs');const B=exports.B=[[70,100],[42,92],[33,88],[33,84],[25,84],[25,88],[17,80],[15,80],[15,80],[13,78]];
+exports.hepsi=k=>{const D={};for(const f of fs.readdirSync(__dirname))if(new RegExp(`^havuz_${k}_\\d\\.json$`).test(f))Object.assign(D,JSON.parse(fs.readFileSync(__dirname+'/'+f)));return Object.entries(D);};
+exports.aday=()=>{const o=[];for(let k=0;k<10;k++)for(const [sd,q] of exports.hepsi(k))if(q.mg&&(q.uy===q.m||k===0&&q.uy.split(',').includes(q.m))&&q.ok>=B[k][0]&&q.ok<=B[k][1])o.push({k,sd:+sd,...q});return o;};
+if(require.main===module)for(let k=0;k<10;k++){const h=exports.hepsi(k),a=exports.aday().filter(q=>q.k===k),m={};for(const q of a)m[q.tip]=(m[q.tip]||0)+1;console.log(`k${k} ${h.length} saha, uygun ${a.length}`,JSON.stringify(m),'ort',Math.round(a.reduce((x,q)=>x+q.ok,0)/a.length));}

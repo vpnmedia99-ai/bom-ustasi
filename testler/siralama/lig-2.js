@@ -1,6 +1,6 @@
 const {ac,bosalt,ekle,H}=require('./ist');const y=(a,b)=>console.log(a.padEnd(36),typeof b==='string'?b:JSON.stringify(b).replace(/\\n/g,' '));
 (async()=>{await bosalt();for(let i=0;i<60;i++)await ekle('bot'+i,'BOT'+'ABCDEFGHIJ'[i%10],i%9+1,(i%9+1)*1500+i*10);
-const x=await ac(),{p,bas}=x;const kayit=()=>p.evaluate(()=>['ligbek','ligcan'].map(k=>k+'='+localStorage.getItem('bomustasi.'+k)).join(' '));
+const x=await ac(),{p,bas}=x;const kayit=()=>p.evaluate(()=>['ustabek','ustacan'].map(k=>k+'='+localStorage.getItem('bomustasi.'+k)).join(' '));
 x.net.kop=true;await bas('#bLig');await p.waitForTimeout(500);y('bağlantı yok, giriş',await x.lis());await p.screenshot({path:'g_ag.png'});
 await x.tur(5,9500);await x.yaz('ALİ');await bas('#nok');await p.waitForTimeout(700);y('bağlantı yok, kayıt',await x.lis());y('  cihazdaki',await kayit());
 x.net.kop=false;await p.reload();await p.waitForTimeout(500);await bas('#bLig');await p.waitForTimeout(900);y('bağlantı geldi, sonraki açılış',await x.lis());y('  cihazdaki',await kayit());await p.screenshot({path:'g_orta.png'});
