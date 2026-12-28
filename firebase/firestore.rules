@@ -1,7 +1,8 @@
 rules_version = '2';
 
 // BOM USTASI canlı sıralamaları
-// Usta Ligi:     lig/{hafta}/skor/{oyuncu}
+// Usta Ligi:     usta/{hafta}/skor/{oyuncu}
+// Eski lig:      lig/{hafta}/skor/{oyuncu}      sürüm 5.5 ve öncesi, eski sahalar
 // Günlük Görev:  gun/{gun}/skor/{oyuncu}
 // Kariyer:       kariyer/1/skor/{oyuncu}     oyuncu = Firebase'in verdiği anonim kimlik
 service cloud.firestore {
@@ -36,6 +37,17 @@ service cloud.firestore {
         && d.puan <= 2300 * d.saha + 75 * d.saha * (d.saha - 1)
         && d.sira == d.saha * 100000 + d.puan;
     }
+    // Kalan her salise 1 puan, saha başına en çok 5000
+    function ustaGecerli(d) {
+      return d.keys().hasOnly(['ad', 'puan', 'saha', 'sira', 't'])
+        && d.keys().hasAll(['ad', 'puan', 'saha', 'sira', 't'])
+        && ortak(d)
+        && d.saha is int && d.saha >= 1 && d.saha <= 10
+        && d.puan is int
+        && d.puan >= 300 * d.saha
+        && d.puan <= 6800 * d.saha + 75 * d.saha * (d.saha - 1)
+        && d.sira == d.saha * 100000 + d.puan;
+    }
     // sure: salise (saniyenin yüzde biri)
     function gunGecerli(d) {
       return d.keys().hasOnly(['ad', 'sure', 't'])
@@ -50,7 +62,7 @@ service cloud.firestore {
         && d.keys().hasAll(['ad', 'puan', 'biten', 't'])
         && ortak(d)
         && d.biten is int && d.biten >= 1 && d.biten <= 10
-        && d.puan is int && d.puan % 10 == 0
+        && d.puan is int
         && d.puan >= 400 * d.biten
         && d.puan <= 2200 * d.biten + 200;
     }
@@ -65,6 +77,14 @@ service cloud.firestore {
 
     // Listeleri herkes görür, ama en çok 50 kişi. Herkes yalnızca kendi satırını,
     // yalnızca içinde bulunulan hafta ya da gün için ve daha iyi sonuçla yazar, isterse siler.
+    match /usta/{hafta}/skor/{oyuncu} {
+      allow get: if true;
+      allow list: if request.query.limit != null && request.query.limit <= 50;
+      allow create: if kendisi(oyuncu) && buHafta(hafta) && ustaGecerli(request.resource.data);
+      allow update: if kendisi(oyuncu) && buHafta(hafta) && ustaGecerli(request.resource.data)
+        && request.resource.data.sira > resource.data.sira && beklemis();
+      allow delete: if kendisi(oyuncu);
+    }
     match /lig/{hafta}/skor/{oyuncu} {
       allow get: if true;
       allow list: if request.query.limit != null && request.query.limit <= 50;
