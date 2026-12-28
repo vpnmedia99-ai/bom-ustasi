@@ -64,7 +64,7 @@ service cloud.firestore {
         && d.biten is int && d.biten >= 1 && d.biten <= 10
         && d.puan is int
         && d.puan >= 400 * d.biten
-        && d.puan <= 2200 * d.biten + 200;
+        && d.puan <= 2400 * d.biten + 200;
     }
 
     function kendisi(oyuncu) {
