@@ -771,7 +771,7 @@ const CONF=['#f5b400','#1fbf5c','#ffffff','#17191c','#9fa2a7','#e5322d'];
 function confetti(p=1){const f=cf(),n=REDUCED?24:Math.round(60+90*clamp(p,0,1));for(let i=0;i<n;i++){const a=rnd(-PI*.9,-PI*.1),v=rnd(180,560);
   addP({k:'conf',x:f.x+f.w/2+rnd(-f.w/2,f.w/2),y:formTop()-10,vx:Math.cos(a)*v*.8,vy:Math.sin(a)*v,r:rnd(4,8),a:rnd(0,TAU),va:rnd(-9,9),t:0,m:rnd(1.6,3),c:CONF[i%6]});}}
 function stepParts(dt){
-  dalgaAdim(dt);
+  dalgaAdim(dt);havaAdim(dt);
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.m){parts.splice(i,1);continue;}
     if(p.k==='conf'){p.vx*=1-1.6*dt;p.vy+=(330-p.vy*1.7)*dt;p.a+=p.va*dt;}
     else if(p.k==='dust'){p.r+=26*dt;p.vx*=1-2*dt;}
@@ -1043,6 +1043,8 @@ function drawTruck(g,no,model){
   // kule ve dişli
   g.fillStyle=CD;poly(g,[694,456,676,475,662,484,790,484,786,456]);g.fill();g.fillStyle=C;poly(g,[706,456,700,484,772,484,768,456]);g.fill();g.fillStyle='#4a4e53';g.beginPath();g.arc(736,468,7,0,TAU);g.fill();
   g.fillStyle='#26282a';g.fillRect(677,437,116,16);g.fillStyle='#3b3e41';for(let x=680;x<790;x+=6)g.fillRect(x,453,3,3);
+  // egzoz borusu
+  gr=g.createLinearGradient(620,0,634,0);gr.addColorStop(0,'#6b7076');gr.addColorStop(.35,'#eef1f3');gr.addColorStop(1,'#565b60');g.fillStyle=gr;poly(g,[620,462,634,454,634,484,620,484]);g.fill();g.strokeStyle='#1c1e20';g.lineWidth=1.6;g.stroke();
   // kabin
   g.fillStyle='#1e2022';poly(g,[780,420,820,416,820,560,800,592,790,592,784,540]);g.fill();
   g.fillStyle=C;poly(g,[817,430,915,430,931,496,946,510,947,548,817,542]);g.fill();g.fillStyle='rgba(255,255,255,.16)';g.fillRect(817,432,92,5);g.strokeStyle='#6b6f74';g.lineWidth=1.6;g.beginPath();g.moveTo(849,434);g.lineTo(850,541);g.stroke();
@@ -1141,6 +1143,23 @@ function damla(p){
   if(!p.z){p.z=1;if(p.y<yz-5&&p.y>formTop()+3&&con.iz.length<48&&Math.random()<.3){con.iz.push({x:p.x,y:p.y,r:p.r*rnd(.55,.95)});return true;}}
   return p.y>yz-1;
 }
+
+/* ---------- Egzoz dumanı ve toz: yalnız görüntü, bomun ve hareketli engellerin arkasına çizilir ---------- */
+const hava=[],EGZ={x:TX+627*TS,y:(456-TG)*TS};let egT=0,tzT=0;
+const puflar={};
+function puf(c){let k=puflar[c];if(k)return k;k=puflar[c]=document.createElement('canvas');k.width=k.height=64;const q=k.getContext('2d'),r=q.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,hexA(c,1));r.addColorStop(.45,hexA(c,.62));r.addColorStop(1,hexA(c,0));q.fillStyle=r;q.fillRect(0,0,64,64);return k;}
+function toz(x,n,yay){const c=hexC(isik(lv()).g1,'#d8cbb4',.45);for(let i=0;i<n;i++){const s=Math.random()<.5?-1:1;hava.push({c,x:x+s*Math.random()*yay,y:-2,vx:s*(14+Math.random()*34),vy:-6-Math.random()*16,r:4+Math.random()*4,b:15,t:0,m:.9+Math.random()*.8,a:.6});}}
+function havaAdim(dt){
+  const l=lv(),m=G.mode,w=G.windNow||0,islak=l.wind||G.sag>.05;
+  for(let i=hava.length-1;i>=0;i--){const p=hava[i];p.t+=dt;if(p.t>p.m){hava.splice(i,1);continue;}p.vx+=(w*.16-p.vx*1.1)*dt;p.vy*=1-.5*dt;p.r+=p.b*dt;p.x+=p.vx*dt;p.y=Math.min(-1,p.y+p.vy*dt);}
+  if(FX.lv<1||hava.length>70)return;
+  const yuk=m==='pour'||m==='over'?1:drag||m==='intro'?.45:.12;
+  if(m!=='final'&&(egT-=dt)<=0){egT=(FX.lv>1?1:2)*lerp(.3,.075,yuk);hava.push({c:l.theme==='night'||l.theme==='storm'?'#aab3ba':'#5b6066',x:EGZ.x,y:EGZ.y,vx:-9+Math.random()*7,vy:-lerp(20,46,yuk)-Math.random()*8,r:3,b:lerp(6,11,yuk),t:0,m:1.4+Math.random()*.7,a:lerp(.3,.6,yuk)});}
+  if(islak||FX.lv<2||(tzT-=dt)>0)return;tzT=.05;
+  if(m==='intro'&&G.mt<.8)for(const x of [184,768])toz(TX+x*TS,1,13);
+  const e=G.ev;if(e&&e.k==='mikser'&&e.v>.03){const cx=44+(e.p-.94)*260;for(const x of [-186,-154,-74,-44])if(Math.random()<.2+e.v*1.6)toz(cx+x,1,8);}
+}
+function drawHava(g){if(!hava.length)return;const k=1-(G.dark||0)*.7;for(const p of hava){const u=p.t/p.m;g.globalAlpha=p.a*k*Math.min(1,u*7)*(1-u);g.drawImage(puf(p.c),p.x-p.r,p.y-p.r,p.r*2,p.r*2);}g.globalAlpha=1;}
 
 /* ---------- Kalıp ---------- */
 function drawForms(g,l,t){for(let i=0;i<l.forms.length;i++)if(i!==G.fi)drawForm(g,l.forms[i],t,G.done[i]||EMPTY,false);drawForm(g,cf(),t,con,true);}
@@ -1386,7 +1405,7 @@ function blitStatic(l){
   return true;
 }
 function drawWorld(g,l,s,t){ // dinamik katman
-  const inLevel=G.mode!=='menu';drawGolge(g,l);drawDuvarGolge(g,l);
+  const inLevel=G.mode!=='menu';drawGolge(g,l);drawDuvarGolge(g,l);drawHava(g);
   if(inLevel){for(const o of l.obs)if(o.sway||o.mv)drawObstacle(g,o);drawWires(g,l,t);drawForms(g,l,t);if(G.dark>.01)drawNight(g);if(G.sisK>.01)drawNight(g,true);}
   drawStream(g);drawWarn(g,t);drawBoom(g);if(G.uy&&G.uyS)drawUy(g,l,s);if(G.ev){drawTikac(g);drawMikser(g);}
   if(inLevel)drawFog(g,l);
@@ -1522,7 +1541,7 @@ function loadLevel(i,m){closeSheet();closeCard();$('menu').hidden=true;G.play='k
 function useLevel(l,model,how,uy){ // how: menu (kamera uzaklaşır), wipe (bölüm geçişi), hizli (yarış)
   G.L=prep(l);solids=l.obs.slice();{const u=ustEngel(l);if(u)solids.push(u);}if(l.wires)for(const w of l.wires)solids.push(...w.rects);
   formRects=l.forms.map(f=>({x:f.x-9,y:-(f.base+f.h),w:f.w+18,h:f.h,kind:'form',type:'form'}));
-  G.fi=0;G.ipF=-1;G.done=[];G.prec=[];G.time=0;G.tries=0;G.aligned=false;G.zoneT=0;G.zoom=0;G.near=null;G.fog=l.fog?.9:0;G.dark=0;parts.length=0;formReset();G.spillAll=0;G.oiyi=0;G.carp=0;G.yr=[];G.goz=!AYAR.kesik&&!AYAR.sari;G.kor=up('koruma');G.korz=0;G.sade=!Object.keys(ATOLYE).some(takili);G.iz=[];G.izT=0;G.reh={kesik:!AYAR.kesik,sari:!AYAR.sari};drag=null;cacheKey='';olayKur();env();
+  G.fi=0;G.ipF=-1;G.done=[];G.prec=[];G.time=0;G.tries=0;G.aligned=false;G.zoneT=0;G.zoom=0;G.near=null;G.fog=l.fog?.9:0;G.dark=0;parts.length=hava.length=0;formReset();G.spillAll=0;G.oiyi=0;G.carp=0;G.yr=[];G.goz=!AYAR.kesik&&!AYAR.sari;G.kor=up('koruma');G.korz=0;G.sade=!Object.keys(ATOLYE).some(takili);G.iz=[];G.izT=0;G.reh={kesik:!AYAR.kesik,sari:!AYAR.sari};drag=null;cacheKey='';olayKur();env();
   if(how==='hizli'){G.camK=1;resetPose(.55);return;}
   G.uy=uy||null;G.kalan=limit();
   if(uy){setBoom(model);fk(boom.rel);hoseReset(true);G.camK=how==='menu'?0:1;if(how!=='menu')G.panelK=1;G.from=boom.rel.slice();G.to=uyPoz(l,uy);fk(boom.rel);hoseReset(true);setMode('uymadi');G.uyS=0;toast('H'+model+' sahaya kuruluyor…','info',2);return;}
