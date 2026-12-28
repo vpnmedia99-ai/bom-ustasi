@@ -893,9 +893,9 @@ function isik(l){ // saati verilmemiş sahada saat, sahanın numarasından gelir
   r.th=l.theme;ISIKLAR.set(l,r);return r;
 }
 const GX=165; // güneş sol arkada: gölgeler sağa ve öne düşer
-function drawGok(g,l,T,sade){
+function drawGok(g,T){
   let gr=g.createLinearGradient(0,-760,0,0);gr.addColorStop(0,T.a);gr.addColorStop(.56,T.m);gr.addColorStop(1,T.b);g.fillStyle=gr;g.fillRect(-4000,-5000,9000,5001);
-  if(T.gn&&FX.lv&&!sade){const y=-T.gy,R=lerp(420,620,clamp(1-T.gy/730,0,1));gr=g.createRadialGradient(GX,y,10,GX,y,R);gr.addColorStop(0,hexA(T.hl,.85));gr.addColorStop(.16,hexA(T.hl,.5));gr.addColorStop(.5,hexA(T.hl,.16));gr.addColorStop(1,hexA(T.hl,0));g.fillStyle=gr;g.fillRect(GX-R,y-R,R*2,R*2);
+  if(T.gn&&FX.lv){const y=-T.gy,R=lerp(420,620,clamp(1-T.gy/730,0,1));gr=g.createRadialGradient(GX,y,10,GX,y,R);gr.addColorStop(0,hexA(T.hl,.85));gr.addColorStop(.16,hexA(T.hl,.5));gr.addColorStop(.5,hexA(T.hl,.16));gr.addColorStop(1,hexA(T.hl,0));g.fillStyle=gr;g.fillRect(GX-R,y-R,R*2,R*2);
     g.fillStyle=T.gn;g.beginPath();g.arc(GX,y,25,0,TAU);g.fill();}
 }
 function drawBulut(g,T,i,x,y,w,h){ // düz tabanlı küme: ışık alan üst kenar, gövde, gölgeli karın
@@ -904,10 +904,10 @@ function drawBulut(g,T,i,x,y,w,h){ // düz tabanlı küme: ışık alan üst ken
 }
 function drawPus(g,T){const gr=g.createLinearGradient(0,-215,0,0);gr.addColorStop(0,hexA(T.b,0));gr.addColorStop(1,hexA(T.b,T.h?.72:.4));g.fillStyle=gr;g.fillRect(-4000,-215,9000,216);}
 
-function drawBackdrop(g,l,sade){
-  const T=isik(l);let gr;drawGok(g,l,T,sade);
+function drawBackdrop(g,l){
+  const T=isik(l);let gr;drawGok(g,T);
   seed=l.seed;
-  for(let i=0;i<9;i++){const x=-300+i*230+sr()*120,y=-430-sr()*330,w=90+sr()*150,h=13+sr()*10;if(!sade)drawBulut(g,T,i,x,y,w*.72,h);}
+  for(let i=0;i<9;i++){const x=-300+i*230+sr()*120,y=-430-sr()*330,w=90+sr()*150,h=13+sr()*10;drawBulut(g,T,i,x,y,w*.72,h);}
   // uzak bloklar
   g.fillStyle=T.s1;for(let x=-900;x<2600;){const w=50+sr()*90,h=60+sr()*170;g.fillRect(x,-h,w+1,h);x+=w+sr()*24;}
   drawPus(g,T);
@@ -1382,7 +1382,7 @@ let cache=document.createElement('canvas'),cacheKey='';
 function blitStatic(l){
   const steady=(G.camK>=1||G.mode==='menu')&&(G.zoom<.001||G.arka>=1)&&(G.arka<.001||G.arka>=1),key=[l.id,W,H,dpr,cam.s.toFixed(4),cam.ox.toFixed(1),cam.oy.toFixed(1),G.boomKey,G.mode==='menu'].join('|');
   if(!steady)return false;
-  if(key!==cacheKey){cache.width=cv.width;cache.height=cv.height;const g=cache.getContext('2d',{alpha:false});g.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*cam.ox,dpr*cam.oy);drawStatic(g,l);cacheKey=key;}
+  if(key!==cacheKey){kzKey='';cache.width=cv.width;cache.height=cv.height;const g=cache.getContext('2d',{alpha:false});g.setTransform(dpr*cam.s,0,0,dpr*cam.s,dpr*cam.ox,dpr*cam.oy);drawStatic(g,l);cacheKey=key;}
   return true;
 }
 function drawWorld(g,l,s,t){ // dinamik katman
@@ -1423,6 +1423,17 @@ function render(){
   if(G.isr)drawIsaret(g);
 }
 function drawRain(g,t){const lean=.12+G.windNow/2600;g.strokeStyle='rgba(225,236,244,.38)';g.lineWidth=1.3;g.beginPath();const hh=H-PANEL_H;for(const r of rain){const y=((r.y+t*r.v*1.3)%1)*hh,x=(((r.x+t*lean*r.v*.6)%1)+1)%1*W;g.moveTo(x,y);g.lineTo(x-lean*26,y-20);}g.stroke();}
+// Uç kamerasının durağan zemini: kameradan geniş bir parça bir kez çizilir, kamera dışına çıkınca yenilenir
+const kz=document.createElement('canvas');let kzKey='',kzx=0,kzy=0;
+function kameraZemin(g,l,s,dx,dy,oy){
+  const m=dpr*s,w=Math.ceil(LP.w*dpr)+2,h=Math.ceil(LP.h*dpr)+2,sx=Math.floor(LP.x*dpr),sy=Math.floor((LP.y+oy)*dpr),px=Math.round(w*.3),py=Math.round(h*.25),key=[l.id,l.seed,m.toFixed(4),w,h,G.boomKey,FX.lv,G.camK>=1].join();let tx=sx-dx+kzx,ty=sy-dy+kzy;
+  if(key!==kzKey||tx<0||ty<0||tx+w>kz.width||ty+h>kz.height){
+    if(kz.width!==w+2*px||kz.height!==h+2*py){kz.width=w+2*px;kz.height=h+2*py;}kzKey=key;kzx=dx-sx+px;kzy=dy-sy+py;tx=px;ty=py;const q=kz.getContext('2d',{alpha:false}),x0=-kzx/m,x1=(kz.width-kzx)/m;q.setTransform(m,0,0,m,kzx,kzy);
+    drawBackdrop(q,l);drawGarage(q,l);drawPoles(q,l);for(const o of l.obs)if(!o.sway&&!o.mv&&o.x-72<x1&&o.x+o.w+72>x0)drawObstacle(q,o);
+    if(x0<390){const b=BOOMS[G.boomKey],u=ustEngel(l);if(u)drawUst(q,u,l.tavan);drawTruck(q,b.no,b.model);}
+  }
+  g.setTransform(1,0,0,1,0,0);g.drawImage(kz,tx,ty,w,h,sx,sy,w,h);
+}
 function drawPanel(g,l,t){ // dikey ekranda kumanda paneli + uç kamerası
   const k=ease(G.panelK),oy=(1-k)*PANEL_H,y=H-PANEL_H+oy;g.save();g.translate(0,oy);
   g.fillStyle='#17191c';g.fillRect(0,H-PANEL_H,W,PANEL_H+oy);g.save();g.beginPath();g.rect(0,H-PANEL_H,W,5);g.clip();g.strokeStyle='#fff';g.lineWidth=5;for(let i=-10;i<W+20;i+=13){g.beginPath();g.moveTo(i,H-PANEL_H+8);g.lineTo(i+12,H-PANEL_H-4);g.stroke();}g.restore();
@@ -1430,9 +1441,7 @@ function drawPanel(g,l,t){ // dikey ekranda kumanda paneli + uç kamerası
   let mx=lerp(tip.x,f.x+f.w/2,z),my=lerp(tip.y+24,-(f.base+f.h*.5)-28,z);if(G.ev&&G.ev.k==='tikanma')my-=26;if(isaret())mx-=62/s;if(G.mode==='uymadi'&&G.uy.k==='acilma'){mx=G.uyC2.x+30;my=G.uyC2.y;}if(G.kz>0&&G.kaza){const q=ease(G.kz);mx=lerp(mx,G.kaza.x,q);my=lerp(my,G.kaza.y,q);}my=Math.min(my,-LP.h/s/2+26);
   g.save();rr(g,LP.x,LP.y,LP.w,LP.h,8);g.clip();
   LP.s=s;const ox=LP.x+LP.w/2-mx*s,oyy=LP.y+LP.h/2-my*s+oy;
-  g.setTransform(dpr*s,0,0,dpr*s,dpr*ox,dpr*oyy);
-  drawBackdrop(g,l,true);drawGarage(g,l);drawPoles(g,l);const vx0=mx-LP.w/s/2,vx1=mx+LP.w/s/2;for(const o of l.obs)if(!o.sway&&!o.mv&&o.x<vx1&&o.x+o.w>vx0)drawObstacle(g,o);
-  if(vx0<390){const b=BOOMS[G.boomKey],u=ustEngel(l);if(u)drawUst(g,u,l.tavan);drawTruck(g,b.no,b.model);}
+  const dx=Math.round(dpr*ox),dy=Math.round(dpr*oyy);kameraZemin(g,l,s,dx,dy,oy);g.setTransform(dpr*s,0,0,dpr*s,dx,dy);
   drawWorld(g,l,s,t);
   g.setTransform(dpr,0,0,dpr,0,dpr*oy);g.restore();
   g.strokeStyle='#4a5058';g.lineWidth=2;rr(g,LP.x,LP.y,LP.w,LP.h,8);g.stroke();
@@ -1678,6 +1687,7 @@ function rozetIs(){ // iş bitince
 }
 // Yeni sürüm çıkarken en üste bir satır ekle: [numara, tarih, değişenler]. Menüdeki numara ilk satırdan gelir.
 const SURUM=[
+  ['5.9','28 Aralık 2026',['Kamyon, bom, engeller ve asılı yükler artık yere gölge düşürüyor. Bomun gölgesi bomla birlikte hareket ediyor.','Beton ıslak ve çakıllı görünüyor, döküldüğü yerde dalgalanıyor. Normal, akışkan ve koyu betonun görünüşü ayrı.','Her işin kendi saati var: ev temeli sabah, AVM öğle, stadyum gün batımı.','Zorlanan telefonda görsel efektler kendiliğinden azalıyor.']],
   ['5.8.1','28 Aralık 2026',['Dizel motor sesi kaldırıldı.']],
   ['5.8','28 Aralık 2026',['Kamyonun dizel motoru artık arkada kısık sesle çalışıyor. Bomu sürerken ve beton basarken devri artıyor. Ayarlar’dan ayrıca kapatılabilir.','Servo sesi iyice kısıldı.']],
   ['5.7.1','28 Aralık 2026',['Bom açılırken tek bir servo sesi çıkıyor. Açılış ve sürüş sesi çok daha kısık.']],
