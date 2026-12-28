@@ -29,6 +29,7 @@ npx playwright install chromium
 | `node oyun/ust-carpma.js` | Oyun sırasında üst engele çarpma, diğer modlarda engelin olmaması |
 | `node oyun/yanlis-makine.js p` | Yanlış makine seçimi, sonuç kartı, yeniden seçim |
 | `node oyun/kayit.js` | Kayıt, ödeme, mağaza, sıfırlama |
+| `node oyun/magaza-tek-kademe.js p` | Tek kademeli mağaza: eski kayıt iadesi, takıp çıkarma, geliştirmesiz puan, sonuç kartının sığması |
 | `node oyun/magaza.js` ve `gelistirmeler.js` | Mağaza geliştirmeleri, rehbersiz ek puan |
 | `node oyun/olaylar.js` | Sürpriz olayların iyi ve kötü sonuçları, prim satırları |
 | `node oyun/olay-cekilis.js` | Olayların rastgele dağılımı |
