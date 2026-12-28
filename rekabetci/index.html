@@ -217,6 +217,14 @@ body.portrait #final .sezon{gap:10px;padding:16px} body.portrait .sezon .big{fon
 @media (max-height:700px){body.portrait .sezon .sig{display:none} body.portrait .sezon .rows div{padding:1px 0} body.portrait .sezon .sub{font-size:14px;line-height:1.3} body.portrait .sezon .acts .btn{min-height:44px;font-size:16px}}
 body.portrait .ist:has(>:nth-child(4)){grid-template-columns:1fr 1fr} body.portrait .ist:has(>:nth-child(4)) div{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:5px 8px} body.portrait .ist:has(>:nth-child(4)) b{order:2;font-size:15px} body.portrait :is(.sonuc,.one) .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px} body.portrait :is(.sonuc,.one) .acts .btn{padding:0 10px;min-height:50px} body.portrait :is(.sonuc,.one) .acts .btn:first-child:nth-last-child(3){grid-column:1/-1}
 @media (max-width:430px){#time{font-size:15px;padding:0 7px;min-width:0} body.portrait #final .sonuc{padding:18px 16px}}
+[data-ack]{cursor:help;touch-action:manipulation} [data-ack] .nb{white-space:nowrap} [data-ack] .nb::after,.rows [data-ack]>span:first-child::after{content:"?";content:"?"/"";display:inline-block;width:14px;height:14px;margin-left:5px;border-radius:50%;background:#4a5058;color:#fff;font-size:10px;font-weight:700;line-height:14px;text-align:center;vertical-align:1px} [data-ack]:focus-visible{outline:2px solid var(--amber);outline-offset:1px} @media (hover:hover){[data-ack]:hover .nb::after,.rows [data-ack]:hover>span:first-child::after{background:var(--amber);color:#1b1400}}
+#ack{position:fixed;z-index:12;width:max-content;max-width:min(290px,calc(100vw - 20px));background:#fff;color:#17191c;border-radius:6px;padding:9px 12px;font-size:14px;line-height:1.35;box-shadow:0 6px 22px rgba(0,0,0,.45);pointer-events:none}
+.ist [data-ack]{position:relative} .ist [data-ack] .nb::after{position:absolute;top:5px;right:5px;margin:0} body.portrait .ist:has(>:nth-child(4)) [data-ack] .nb::after{position:static;margin-left:4px}
+#final .rows.puan{margin:0} #final .rows.puan div>span:first-child{color:#c3c8ce}
+body.portrait #final .sonuc .acts{position:sticky;bottom:-1px;background:var(--ink);padding:6px 0 2px;margin-bottom:-2px;box-shadow:0 26px 0 var(--ink)}
+body:not(.portrait) #card .acts:has(.btn:nth-child(3)){flex-wrap:nowrap} body:not(.portrait) #card .acts:has(.btn:nth-child(3)) .btn{flex:1 1 0;padding:0 6px;font-size:15px;white-space:nowrap}
+@media (max-height:480px){body:not(.portrait) #final .sonuc:has(.puanb)>.full:first-child{grid-row:1/3} body:not(.portrait) #final .rows.puan{font-size:13px} body:not(.portrait) #final .rows.puan div{padding:1px 0} body:not(.portrait) .sonuc:has(.puanb) .lic{max-height:calc(100vh - 285px)}}
+@media (max-height:700px){body.portrait #final .rows.puan{font-size:13px} body.portrait #final .rows.puan div{padding:2px 0}}
 #card .ist{margin:0 0 10px} #card .arti{font-size:40px;line-height:1;font-weight:700;margin:6px 0 12px;font-variant-numeric:tabular-nums;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.arti small{font-size:15px;font-weight:600;color:#c3c8ce;letter-spacing:0;white-space:nowrap}
 #pay .panel:focus{outline:0} #pay{align-items:center;justify-content:center;padding:calc(12px + var(--st)) calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl));background:rgba(12,14,16,.86);pointer-events:auto;z-index:9}
 #pay .panel{width:min(430px,100%);display:flex;flex-direction:column;gap:12px;padding:16px 18px} #pay img{display:block;min-height:0;max-width:100%;max-height:min(56vh,560px);margin:0 auto;border-radius:8px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default} #pay .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px} #pay .btn{padding:6px 8px;font-size:17px;min-height:50px;text-align:center;text-decoration:none;display:grid;place-items:center} #pay .btn:first-child{grid-column:1/-1} #pay .wa{background:#1b8f4b;color:#fff;box-shadow:0 4px 0 #10602f}
@@ -256,6 +264,7 @@ body.portrait .rz{grid-template-columns:repeat(2,minmax(0,1fr))} @media (max-wid
 .sek{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px} .sek.uc{grid-template-columns:1.55fr 1fr 1fr;gap:6px} .sek.uc button{font-size:15px;padding:0 2px;white-space:nowrap} .lic .top em{white-space:nowrap} .sek button{background:var(--ink2);border:2px solid var(--line);border-radius:6px;min-height:44px;font-size:16px}
 .sek [aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#1b1400;font-weight:700}
 .cnl{overflow:hidden!important} body.portrait #final:has(.cnl){padding-top:calc(62px + var(--st))} #final .panel.cnl{display:flex;flex-direction:column;gap:12px} .cnl>*{flex:none} .cnl #lis{flex:0 1 auto;min-height:0;display:flex;flex-direction:column} .cnl #lis>*{flex:none}
+body.portrait #final .cnl.sonuc:has(.puanb){overflow-y:auto!important} body.portrait .cnl.sonuc:has(.puanb) #lis{flex:none} body.portrait .cnl.sonuc:has(.puanb) .lic{max-height:206px;flex:none}
 #final .cnl .big{display:inline-block;font-size:36px;margin:6px 14px 0 0!important} #final .cnl .tot{display:inline-block;font-size:17px;margin:0} #final .cnl .acts{margin-top:0}
 body.portrait .cnl .acts{display:grid;grid-template-columns:1fr 1fr} body.portrait .cnl .acts .btn{padding:0 10px;font-size:17px;min-height:50px} body.portrait .cnl .acts .btn:first-child:nth-last-child(3){grid-column:1/-1}
 .cnl #lis>.lic{flex:0 1 auto} .lic{max-height:430px;min-height:88px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain} .lic .top{margin:0} .lic .sub{padding:8px 2px} .lic .btn{margin-top:10px}
@@ -304,6 +313,7 @@ body.portrait .cnl .acts{display:grid;grid-template-columns:1fr 1fr} body.portra
 </div>
 <div id="pay" class="screen" role="dialog" aria-label="Skorunu paylaş" hidden></div>
 <div id="ayarp" class="screen" role="dialog" aria-label="Ayarlar" hidden></div>
+<div id="ack" role="tooltip" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="wipe" aria-hidden="true"><div class="in"><div class="tx"><small></small><b></b><p></p></div></div></div>
 
@@ -1277,7 +1287,40 @@ let toastT=0;
 function toast(msg,kind='info',sec=3){const e=$('toast');e.textContent=msg;e.className='on '+kind;toastT=sec;}
 const fmt=n=>Math.round(n).toLocaleString('tr-TR'),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),salise=c=>mmss(c/100)+','+String(c%100).padStart(2,'0'),gunCs=()=>Math.floor(G.time*100+1e-6), // salise: saniyenin yüzde biri
   yuz=p=>'%'+Math.round(p*100),yakinY=v=>v>=YAK?YAK/UNIT+' m+':(v/UNIT).toFixed(2).replace('.',',')+' m',ortP=()=>G.prec.length?G.prec.reduce((a,b)=>a+b,0)/G.prec.length:0,
-  ist=a=>`<div class="ist">${a.map(([k,v])=>`<div><b>${v}</b><small>${k}</small></div>`).join('')}</div>`;
+  ist=a=>`<div class="ist">${a.map(([k,v,c])=>`<div${ackA(c)}><b>${v}</b><small>${c?k.replace(/\S+$/,'<span class="nb">$&</span>'):k}</small></div>`).join('')}</div>`;
+/* Puan satırları ve açıklama balonları: bilgisayarda üstüne gelince, telefonda dokununca açılır */
+const ackA=c=>c?` data-ack="${c}" tabindex="0"`:'',sat=(k,v,c)=>`<div${ackA(c)}><span>${k}</span><span>${v}</span></div>`,arti=n=>'+'+fmt(n),eksi=n=>'−'+fmt(n);
+const puanSat=c=>[sat(c.n>1?`Geçilen saha (${c.n})`:'Saha',arti(c.saha),'saha'),sat(`Kalan ${fmt(c.sure)} salise`,arti(c.sure),'kalan'),sat(`Hassasiyet (${yuz(c.p)})`,arti(c.has),'has'),c.olay?sat('Hava ve olay',arti(c.olay),'olay'):'',c.israf?sat('İsraf',eksi(c.israf),'israf'):''].join('');
+const ACK={
+  sure:()=>G.play==='lig'?'Sahada harcadığın süre. Ne kadar kısaysa o kadar çok salise kalır, kalan her salise 1 puan.':G.play==='gunluk'?'Bomu açmaya başlamandan dökümün bitmesine kadar geçen süre.':ACK.hiz(),
+  hiz:()=>`Bu işin hedef süresi ${salise((lv().par||8)*100)}. Altında bitirirsen 500 puan, hedefi geçen her 100 salise 9 puan düşürür.`,
+  has:()=>(lv().forms&&lv().forms.some(f=>f.tur==='doseme')&&G.play!=='yaris'?'Betonu yeşil bandın ortasına ne kadar yakın bıraktığın, döşemede ne kadar eşit serdiğin.':'Betonu yeşil bandın ortasına ne kadar yakın bıraktığın: tam orta %100, kenar %0.')+(G.play==='gunluk'?' Günlük sırayı etkilemez, orada yalnızca süreye bakılır.':G.play==='yaris'?' Her %1 5 puan, üstüne seri çarpanı gelir.':' Her %1 5 puan, bir işte en çok 500.'.replace('işte',G.play==='lig'?'sahada':'işte')),
+  yakin:()=>`Bomun ya da hortumun bir engele en çok yaklaştığı mesafe. Puanı etkilemez, ne kadar riskli sürdüğünü gösterir. ${YAK/UNIT} metreden uzağı ölçülmez.`,
+  deneme:()=>G.play==='gunluk'?'Kaçıncı denemede temiz tur attığın. Sırayı etkilemez.':'Kaçıncı denemede bitirdiğin. Her hatalı deneme 100 puan düşürür.',
+  saha:()=>'Sahayı geçmenin puanı: ilk saha 1.000, sonraki her saha 150 daha fazla.',
+  kalan:()=>'Süre dolmadan bitirince kalan zaman. 1 saniye 100 salise, her salise 1 puan.',
+  olay:()=>'Zor havada bitirmek 100, atlattığın her sürpriz olay 100 puan. Bir sahada en çok 300.',
+  israf:()=>'Kalıbın dışına dökülen beton puan düşürür.',
+  dokum:()=>'Dökümü tamamlamanın sabit puanı.',
+  reh:()=>`Kesik çizgiler kapalı bitirirsen ${REH.kesik}, akışkan betonda sarı çizgi de kapalıysa ${REH.sari} puan daha. Ayarlar’dan kapatılır.`,
+  hata:()=>'Her hatalı deneme 100 puan düşürür, kalıbın dışına dökülen beton da eksiltir. En çok 600.',
+  ydok:()=>'Her kusursuz döküm 500 puan.',
+  seri:()=>'Üst üste hatasız dökümde puan büyür: ikinci x1,25, beşinci ve sonrası x2. Hata seriyi sıfırlar.',
+  yhata:()=>'Çarpma ya da bozuk döküm. Puan düşürmez ama 3 saniye götürür ve seriyi sıfırlar.',
+  hizli:()=>'Bir dökümü en kısa bitirdiğin süre. Puanı doğrudan etkilemez, hızlı olursan daha çok döküm sığar.',
+  tsure:()=>'Geçtiğin sahalarda harcadığın sürelerin toplamı. Puana kalan saliseler yazılır.'
+};
+let ackE=null;
+const ackKapat=()=>{if(ackE)ackE.removeAttribute('aria-describedby');ackE=null;$('ack').hidden=true;};
+function ackAc(e){
+  const f=ACK[e.dataset.ack],b=$('ack');if(!f||e===ackE)return;ackKapat();ackE=e;b.textContent=f();b.hidden=false;e.setAttribute('aria-describedby','ack');
+  const r=e.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight;b.style.left=clamp(r.left+r.width/2-w/2,10,Math.max(10,innerWidth-w-10))+'px';b.style.top=(r.top-h-8>=8?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8))+'px';
+}
+{const bul=e=>e.target.closest&&e.target.closest('[data-ack]');
+ document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=bul(e);t?ackAc(t):ackE&&ackKapat();});
+ document.addEventListener('click',e=>{const t=bul(e);if(!t)return ackKapat();if(t===ackE&&e.pointerType!=='mouse')ackKapat();else ackAc(t);});
+ document.addEventListener('focusin',e=>{const t=bul(e);if(t&&t.matches(':focus-visible'))ackAc(t);else if(!t)ackKapat();});
+ document.addEventListener('scroll',ackKapat,true);addEventListener('resize',ackKapat);addEventListener('keydown',e=>{if(e.key==='Escape')ackKapat();});}
 const STAR='<path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.100L12 17.900l-6.400 3.500L7 14.300l-5.300-5 7.200-.900z"/>';
 const stars=n=>'<div class="stars" role="img" aria-label="'+n+' yıldız">'+[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<n?'on':''}">${STAR}</svg>`).join('')+'</div>';
 const LABEL={kariyer:()=>`İş ${G.lvl+1}/${LEVELS.length}, ${BOOMS[G.boomKey].model}`,serbest:()=>'Serbest, '+BOOMS[G.boomKey].model,gunluk:()=>dayText()+', '+BOOMS[G.boomKey].model,yaris:()=>`${G.pours} döküm, x${(1+Math.min(G.combo,4)*.25).toLocaleString('tr-TR')}`};LABEL.lig=()=>`Usta Ligi, saha ${G.lk+1}/10, H${G.boomKey}`;
@@ -1300,8 +1343,8 @@ function olcer(){ // döküm düğmesindeki gösterge: perde duvarda basınç, d
   else if(t==='doseme'&&(con.level>.002||G.mode==='pour')){const a=[];for(let i=0;i<COLS;i++){const v=con.h[i]/f.h,c=v<f.band[0]?'#5b626b':v<=f.band[1]?'#1fbf5c':'#e5322d';a.push(`${c} ${(i/COLS*100).toFixed(1)}% ${((i+1)/COLS*100).toFixed(1)}%`);}b=`linear-gradient(90deg,${a.join()})`;}
   $('pour').classList.toggle('olc',!!b);if(q.dataset.b!==b){q.dataset.b=b;q.hidden=!b;q.style.background=b;}
 }
-function card(html){const c=$('card');c.innerHTML='<div class="panel'+(html.includes('class="cift"')?' gen':'')+'">'+html+'</div>';c.hidden=false;}
-const closeCard=()=>{$('card').hidden=true;$('card').innerHTML='';};
+function card(html){ackKapat();const c=$('card');c.innerHTML='<div class="panel'+(html.includes('class="cift"')?' gen':'')+'">'+html+'</div>';c.hidden=false;}
+const closeCard=()=>{ackKapat();$('card').hidden=true;$('card').innerHTML='';};
 function on(id,fn){const e=$(id);if(e)e.addEventListener('click',()=>{Snd.init();Snd.click();fn();});}
 
 /* ---------- Oyun akışı ---------- */
@@ -1475,7 +1518,7 @@ function rozetIs(){ // iş bitince
 }
 // Yeni sürüm çıkarken en üste bir satır ekle: [numara, tarih, değişenler]. Menüdeki numara ilk satırdan gelir.
 const SURUM=[
-  ['5.6','28 Aralık 2026',['Usta Ligi’nin sahaları baştan tasarlandı: iki kulenin arasına in, binanın altından geç, iki elektrik hattının arasından süzül, yükün altından çatıya uzan. İleri sahalarda iki hareket arka arkaya geliyor.','Usta Ligi’nde kalan her salise 1 puan. Saha sonunda puanın nereden geldiği satır satır yazıyor.','Kariyer, Serbest Oyun ve Zamana Karşı puanları 10’ar 10’ar değil, tek tek sayılıyor.','Sahalar yenilendiği için Usta Ligi sıralaması sıfırdan başladı.']],
+  ['5.6','28 Aralık 2026',['Usta Ligi’nin sahaları baştan tasarlandı: iki kulenin arasına in, binanın altından geç, iki elektrik hattının arasından süzül, yükün altından çatıya uzan. İleri sahalarda iki hareket arka arkaya geliyor.','Usta Ligi’nde kalan her salise 1 puan.','Sonuç ekranlarında puanın nereden geldiği satır satır yazıyor. Yanında ? olan satırın üstüne gelince ya da dokununca ne anlama geldiği açılıyor.','Kariyer, Serbest Oyun ve Zamana Karşı puanları 10’ar 10’ar değil, tek tek sayılıyor.','Sahalar yenilendiği için Usta Ligi sıralaması sıfırdan başladı.']],
   ['5.5','28 Aralık 2026',['Bölüm sonunda skorunu resim olarak paylaşabilirsin. Telefonda WhatsApp’ı seçersin, bilgisayarda resmi kopyalayıp yapıştırırsın.','Süreler bütün modlarda salise ile yazılıyor.','Bölüm sonuna istatistikler geldi: süre, hassasiyet, en yakın geçiş, en iyi süren. Usta Ligi’nde her sahanın süresi ayrı görünür.']],
   ['5.4','28 Aralık 2026',['Joystick ağır makineye göre yavaşlatıldı: bom yavaş kalkar, kolu bırakınca çabuk durur. Büyük makineler daha da ağırdır.','Usta Ligi sıralamasına “Tüm zamanlar” eklendi, eski haftaların skorları da sayılır. Yanında “Bu hafta” ve “Bu cihaz” duruyor.','Usta Ligi’nde hava artık saha boyunca sürüyor: rüzgâr, sağanak, sis ya da fırtına. Her turda yeniden çekilir, keşifte yazar.','Ligde kasırga çıkabilir: bomu o sahanın başına savurur, süre yeniden başlar.']],
   ['5.3','28 Aralık 2026',['Telefonda bomu artık ekrandaki joystickle sürüyorsun, parmağın bomu kapatmıyor. Dik ve yan tutuşta çalışıyor.','Kolu az itersen bom yavaş, sonuna kadar itersen tam hızda gider.','Ayarlar bölümünden joysticki sağa alabilir ya da kapatabilirsin. Kapatınca ucundan sürükleme ve büyük uç kamerası geri gelir.','Joystick Fuar Modu oyununda da var.']],
@@ -1523,13 +1566,13 @@ function success(){
   if(G.yag&&G.yag.ok){G.yag=null;olayPuan();}
   if(G.play==='lig')return ligOk();if(G.play==='gunluk')return gunBitti();
   const l=lv(),base=1000,spd=Math.round(clamp(500-Math.max(0,G.time-(l.par||8))*9,0,500)),prec=Math.round(G.prec.reduce((x,y)=>x+y,0)/G.prec.length*500),pen=Math.min(600,G.tries*100+Math.round((G.spillAll+G.spill)*200)),sr=G.play==='kariyer'&&l.kivam==='akiskan',reh=G.play==='kariyer'?(G.reh.kesik?REH.kesik:0)+(sr&&G.reh.sari?REH.sari:0):0,tot=base+spd+prec+reh-pen;
-  setMode('card');confetti();Snd.win();$('toast').className='';const eS=G.play==='kariyer'&&K.r[G.lvl]&&K.r[G.lvl].stars?K.r[G.lvl].time:0;let foot=`<div class="badge">${l.badge}</div>`,acts='',kasa='',karS='';
+  const gec=Math.max(0,gunCs()-(l.par||8)*100);setMode('card');confetti();Snd.win();$('toast').className='';const eS=G.play==='kariyer'&&K.r[G.lvl]&&K.r[G.lvl].stars?K.r[G.lvl].time:0;let foot=`<div class="badge">${l.badge}</div>`,acts='',kasa='',karS='';
   if(G.play==='kariyer'){const h=hesap(l,G.boomKey,spd,prec,G.tries,G.spillAll+G.spill,Math.min(G.oiyi,OLAY_N[G.lvl]),K.r[G.lvl]&&K.r[G.lvl].stars?0:G.dogru),e=K.r[G.lvl],y=isBitti({stars:3,points:tot,time:G.time,tries:G.tries,kar:h.kar,itibar:h.itibar,makine:G.boomKey});rozetIs();karOto();
     kasa=`<div class="rows"><div><span>İş bedeli ve prim</span><span>${tl(h.bedel+h.prim)}</span></div>${h.olay?`<div><span>${G.dogru&&!(e&&e.stars)?(G.oiyi?'Keşif ve olay primi':'Doğru makine primi'):'Sürpriz olay primi'}</span><span>${tl(h.olay)}</span></div>`:''}<div><span>${BOOMS[G.boomKey].model} gideri, ${l.gun} gün</span><span>−${tl(h.gider)}</span></div>${h.hasar?`<div><span>Hasar ve israf</span><span>−${tl(h.hasar)}</span></div>`:''}<div class="sum"><span>Kâr</span><span>${tl(h.kar)}</span></div><div><span>İtibar</span><span>+${y.itibar}</span></div></div>`;
     foot=`<div class="badge">${y.yeni.length?`Yeni makine filonda: ${y.yeni.map(m=>'H'+m).join(', ')}`:e&&e.stars?(y.para?`Kasaya ${tl(y.para)} eklendi${y.iyi?', en iyi kârın yenilendi':''}`:'En iyi kârın: '+tl(e.kar)):l.badge}</div>${G.yr.length?`<div class="badge">Yeni rozet: ${G.yr.map(k=>ROZET[k][0]).join(', ')}</div>`:''}`;karS=tl(h.kar);acts=`<button class="btn" id="next">${firstJob()<0?(K.bitti?'İş Panosu':'Sonuçları Gör'):'Sonraki İş'}</button>`;}
   else acts='<button class="btn" id="redo">Tekrar</button><button class="btn alt" id="pickb">Bölüm Seç</button>';
   acts+='<button class="btn alt" id="payb">Paylaş</button>';foto();
-  card(`<h2>Mükemmel Döküm!</h2>${stars(3)}${ist([['Süre',salise(gunCs())],['En yakın geçiş',yakinY(G.yakin)],eS?['En iyi süren',salise(Math.floor(Math.min(eS,G.time)*100+1e-6))]:['Deneme',G.tries+1+'.']])}<div class="${kasa?'cift':''}"><div class="rows"><div><span>Döküm</span><span>${fmt(base)}</span></div><div><span>Hız (${salise(gunCs())})</span><span>+${fmt(spd)}</span></div><div><span>Hassasiyet (${yuz(ortP())})</span><span>+${fmt(prec)}</span></div>${G.play==='kariyer'?`<div><span>${reh?'Rehbersiz döküm':'Rehber çizgi açık'}</span><span>+${fmt(reh)}</span></div>`:''}${pen?`<div><span>Hata ve israf</span><span>−${fmt(pen)}</span></div>`:''}<div class="sum"><span>Puan</span><span>${fmt(tot)}</span></div></div>${kasa}</div>${foot}<div class="acts">${acts}</div>`);
+  card(`<h2>Mükemmel Döküm!</h2>${stars(3)}${ist([['Süre',salise(gunCs()),'hiz'],['En yakın geçiş',yakinY(G.yakin),'yakin'],eS?['En iyi süren',salise(Math.floor(Math.min(eS,G.time)*100+1e-6))]:['Deneme',G.tries+1+'.','deneme']])}<div class="${kasa?'cift':''}"><div class="rows">${sat('Döküm',arti(base),'dokum')}${sat(gec>0?`Süre (hedefi ${fmt(gec)} salise geçti)`:'Süre (hedefin altında)',arti(spd),'hiz')}${sat(`Hassasiyet (${yuz(ortP())})`,arti(prec),'has')}${G.play==='kariyer'?sat(reh?'Rehbersiz döküm':'Rehber çizgi açık',arti(reh),'reh'):''}${pen?sat('Hata ve israf',eksi(pen),'hata'):''}<div class="sum"><span>Puan</span><span>${fmt(tot)}</span></div></div>${kasa}</div>${foot}<div class="acts">${acts}</div>`);
   on('payb',()=>paylas({mod:G.play==='kariyer'?`Kariyer, ${G.lvl+1}. iş`:'Serbest Oyun',bas:l.name,buyuk:fmt(tot),alt:'puan',ist:[['Süre',salise(gunCs())],['Hassasiyet',yuz(ortP())],['En yakın geçiş',yakinY(G.yakin)],['Makine',BOOMS[G.boomKey].model],...(karS?[['Kâr',karS]]:[]),['Deneme',G.tries+1+'.']],metin:`${l.name}: ${fmt(tot)} puan, ${salise(gunCs())}`}));
   on('next',next);on('redo',()=>{closeCard();useLevel(lv(),G.boomKey,'wipe');});on('pickb',()=>{goMenu();freeScreen();});
   const f=$('card').querySelector('.btn'),q=$('card').firstElementChild;if(REDUCED)return f.focus({preventScroll:true});
@@ -1542,8 +1585,8 @@ function next(){
   $('toast').className='';setMode('wipe');G.nextL=n;w.classList.remove('go');void w.offsetWidth;w.classList.add('go');Snd.hiss(0,.5,'bandpass',500,.8,.16,1800);
 }
 const SIG=()=>`<div class="sig"><i class="stripe"></i>${svgWord('BETONSTAR','#fff')}</div>`;
-function sheet(html,cls='',side=false){const f=$('final');G.side=side;f.className='screen'+(side?' side':cls.startsWith('pano')?' pn':'');f.innerHTML=`<div class="panel ${cls}">${html}</div>`;f.hidden=false;}
-const closeSheet=()=>{G.side=false;$('final').hidden=true;$('final').innerHTML='';};
+function sheet(html,cls='',side=false){ackKapat();const f=$('final');G.side=side;f.className='screen'+(side?' side':cls.startsWith('pano')?' pn':'');f.innerHTML=`<div class="panel ${cls}">${html}</div>`;f.hidden=false;}
+const closeSheet=()=>{ackKapat();G.side=false;$('final').hidden=true;$('final').innerHTML='';};
 function final(){
   setMode('final');const R=LEVELS.map((_,i)=>K.r[i]||{stars:0,points:0,time:0}),pts=R.reduce((s,r)=>s+r.points,0),st=R.reduce((s,r)=>s+r.stars,0),tm=R.reduce((s,r)=>s+r.time,0),mx=LEVELS.length*3;
   const rank=unvan(),kar=K.r.reduce((q,x)=>q+(x?x.kar:0),0);
@@ -1691,7 +1734,7 @@ function gunEkle(ad){const e={ad:ad||'MİSAFİR',s:G.gs},L=gunList();L.push(e);L
 const gunTablo=(hi=-1)=>{const L=gunList();return L.length?`<ol class="top">${L.map((r,i)=>`<li class="${i===hi?'me':''}"><i>${i+1}</i><span>${r.ad}</span><b>${salise(r.s)}</b></li>`).join('')}</ol>`:'<p class="sub">Bugün bu cihazda henüz tur yok.</p>';};
 const farkSn=c=>(c/100).toFixed(2).replace('.',',')+' sn';
 function gunSonuc(i){
-  const a=G.gOnce,s=G.gs,l=lv();sheet(`<div class="full"><h2>Günlük Görev</h2><p class="sub">${dayText()}, ${l.tag.toLocaleLowerCase('tr')}. ${G.gn===1?'İlk denemede':G.gn+'. denemede'} temiz tur.</p><div class="big" style="margin-top:12px">${salise(s)}</div><p class="tot">${!a?'Bugünkü ilk süren':s<a?`Yeni rekorun, ${farkSn(a-s)} daha hızlı`:s===a?'Rekorunla aynı':`En iyin ${salise(a)}, ${farkSn(s-a)} geride`}</p>${ist([['Hassasiyet',yuz(ortP())],['En yakın geçiş',yakinY(G.yakin)],['Deneme',G.gn+'.']])}</div><div class="full" id="lis">${canliVar()?'':gunTablo(i)}</div><div class="acts"><button class="btn" id="lgo">Tekrar Dene</button><button class="btn alt" id="payb">Paylaş</button><button class="btn alt" id="tomenu">Menü</button></div>`,(canliVar()?'one cnl':'one')+' sonuc');
+  const a=G.gOnce,s=G.gs,l=lv();sheet(`<div class="full"><h2>Günlük Görev</h2><p class="sub">${dayText()}, ${l.tag.toLocaleLowerCase('tr')}. ${G.gn===1?'İlk denemede':G.gn+'. denemede'} temiz tur.</p><div class="big" style="margin-top:12px">${salise(s)}</div><p class="tot">${!a?'Bugünkü ilk süren':s<a?`Yeni rekorun, ${farkSn(a-s)} daha hızlı`:s===a?'Rekorunla aynı':`En iyin ${salise(a)}, ${farkSn(s-a)} geride`}</p>${ist([['Hassasiyet',yuz(ortP()),'has'],['En yakın geçiş',yakinY(G.yakin),'yakin'],['Deneme',G.gn+'.','deneme']])}</div><div class="full" id="lis">${canliVar()?'':gunTablo(i)}</div><div class="acts"><button class="btn" id="lgo">Tekrar Dene</button><button class="btn alt" id="payb">Paylaş</button><button class="btn alt" id="tomenu">Menü</button></div>`,(canliVar()?'one cnl':'one')+' sonuc');
   on('lgo',()=>daily('wipe'));on('tomenu',goMenu);on('payb',()=>paylas({mod:'Günlük Görev, '+dayText(),bas:l.tag,buyuk:salise(s),alt:G.gn===1?'ilk denemede temiz tur':G.gn+'. denemede temiz tur',ist:[['Hassasiyet',yuz(ortP())],['En yakın geçiş',yakinY(G.yakin)],['Makine',BOOMS[G.boomKey].model]],metin:`Günlük Görev, ${dayText()}: ${salise(s)}`}));$('lgo').focus({preventScroll:true});if(canliVar())canliListe('gunluk','canli',i);
 }
 function gunGiris(){ // günlük görevden önce: saha, kural ve sıralama
@@ -1708,21 +1751,21 @@ function freeScreen(again){
 
 /* ---------- Zamana karşı ---------- */
 function startRace(kind){
-  closeSheet();$('menu').hidden=true;$('toast').className='';G.play=kind;G.clock=60;G.clockOn=false;G.score=G.combo=G.pours=G.yh=0;G.yz=[];G.yp=[];G.lastSec=99;
+  closeSheet();$('menu').hidden=true;$('toast').className='';G.play=kind;G.clock=60;G.clockOn=false;G.score=G.combo=G.pours=G.yh=G.yhas=0;G.yz=[];G.yp=[];G.lastSec=99;
   G.pool=RACE.slice();for(let i=G.pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[G.pool[i],G.pool[j]]=[G.pool[j],G.pool[i]];}
   for(let k=0;k<2;k++){const j=G.pool.findIndex((x,i)=>i>=k&&!gen(x,false).wires);[G.pool[k],G.pool[j]]=[G.pool[j],G.pool[k]];} // ilk iki sahne telsiz: ısınma
   G.pi=0;const l=gen(G.pool[0],false);useLevel(l,l.boom,G.panelK>0?'wipe':'menu');
 }
 function raceNext(){if(G.clock<=0)return endRace();G.pi++;const l=gen(G.pool[G.pi%G.pool.length],false);useLevel(l,l.boom,'hizli');}
 function raceHit(p){
-  const mul=1+Math.min(G.combo,4)*.25,pts=Math.round((500+500*p)*mul);const add=Math.max(1,5-(G.pours>>1));G.combo++;G.pours++;G.yz.push(gunCs());G.yp.push(p);G.score+=pts;G.clock+=add; // ek süre giderek azalır
+  const mul=1+Math.min(G.combo,4)*.25,pts=Math.round((500+500*p)*mul);const add=Math.max(1,5-(G.pours>>1));G.combo++;G.pours++;G.yz.push(gunCs());G.yp.push(p);G.yhas+=Math.round(500*p);G.score+=pts;G.clock+=add; // ek süre giderek azalır
   confetti(p);G.pours%5?Snd.ok(lerp(.94,1.19,p)):Snd.win();toast(`+${fmt(pts)} puan, +${add} saniye`,'good',1.3);setMode('tamam');
 }
 function endRace(){
-  foto();const Y=G.yz.length?[['En hızlı döküm',salise(Math.min(...G.yz))],['Ortalama',salise(Math.round(G.yz.reduce((a,b)=>a+b,0)/G.yz.length))],['Hassasiyet',yuz(G.yp.reduce((a,b)=>a+b,0)/G.yp.length)],['Hata',G.yh]]:[['Hata',G.yh]];
+  foto();const Y=G.yz.length?[['En hızlı döküm',salise(Math.min(...G.yz)),'hizli'],['Ortalama',salise(Math.round(G.yz.reduce((a,b)=>a+b,0)/G.yz.length))],['Hassasiyet',yuz(G.yp.reduce((a,b)=>a+b,0)/G.yp.length),'has'],['Hata',G.yh,'yhata']]:[['Hata',G.yh,'yhata']];
   drag=null;con.flow=0;G.clock=0;$('toast').className='';setMode('final');Snd.tone(660,0,.5,'square',.1);const s=G.score;
   const old=DB.get('yaris',0),rec=s>old;if(rec)DB.set('yaris',s);if(rec&&s)Snd.win();
-  sheet(`<div class="full"><h2>Süre doldu!</h2><p class="sub">${G.pours} kusursuz döküm</p><div class="big" style="margin-top:14px">${fmt(s)}</div><p class="tot">${rec&&s?'Yeni rekor!':'Rekorun: '+fmt(old)}</p></div><div class="full">${ist(Y)}${SIG()}</div><div class="acts"><button class="btn" id="rgo">Tekrar Oyna</button><button class="btn alt" id="payb">Paylaş</button><button class="btn alt" id="tomenu">Menü</button></div>`,'one');
+  sheet(`<div class="full"><h2>Süre doldu!</h2><p class="sub">${G.pours} kusursuz döküm</p><div class="big" style="margin-top:14px">${fmt(s)}</div><p class="tot">${rec&&s?'Yeni rekor!':'Rekorun: '+fmt(old)}</p></div><div class="full">${ist(Y)}${G.pours?`<div class="rows puan">${sat(`Döküm (${G.pours})`,arti(500*G.pours),'ydok')}${sat('Hassasiyet',arti(G.yhas),'has')}${sat('Seri çarpanı',arti(s-500*G.pours-G.yhas),'seri')}</div>`:''}${SIG()}</div><div class="acts"><button class="btn" id="rgo">Tekrar Oyna</button><button class="btn alt" id="payb">Paylaş</button><button class="btn alt" id="tomenu">Menü</button></div>`,'one');
   on('rgo',()=>startRace('yaris'));on('tomenu',goMenu);on('payb',()=>paylas({mod:'Zamana Karşı',bas:G.pours+' kusursuz döküm',buyuk:fmt(s),alt:'puan',ist:Y,metin:`Zamana Karşı: ${fmt(s)} puan, ${G.pours} döküm`}));$('rgo').focus({preventScroll:true});
 }
 
@@ -1750,7 +1793,7 @@ function ligOk(){ // saha tamam
 }
 const ligKay=ok=>({ok,ad:lv().name,m:G.boomKey,hv:G.hava?HAVA[G.hava.k](G.hava)[0]:'',cs:Math.round((lv().sure-G.kalan)*100),p:ortP(),yk:G.yakin}); // bir sahanın karnesi
 function ligKart(){ // saha sonu: istatistik ve puan, düğmeye basınca sıradaki keşif başlar
-  const q=G.tur[G.tur.length-1];card(`<h2>Saha ${G.saha} tamam</h2><div class="arti">+${fmt(q.pts)}<small>Toplam ${fmt(G.score)}</small></div>${ist([['Süre',salise(q.cs)],['Hassasiyet',yuz(q.p)],['En yakın geçiş',yakinY(q.yk)]])}<div class="rows"><div><span>Saha</span><span>${fmt(q.c.saha)}</span></div><div><span>Kalan süre (${salise(q.c.sure)})</span><span>+${fmt(q.c.sure)}</span></div><div><span>Hassasiyet</span><span>+${fmt(q.c.has)}</span></div>${q.c.olay?`<div><span>Hava ve olay</span><span>+${fmt(q.c.olay)}</span></div>`:''}${q.c.israf?`<div><span>İsraf</span><span>−${fmt(q.c.israf)}</span></div>`:''}</div><div class="acts"><button class="btn" id="lsn">${G.lk<9?'Sıradaki Saha':'Sonuçları Gör'}</button></div>`);
+  const q=G.tur[G.tur.length-1];card(`<h2>Saha ${G.saha} tamam</h2><div class="arti">+${fmt(q.pts)}<small>Toplam ${fmt(G.score)}</small></div>${ist([['Süre',salise(q.cs),'sure'],['Hassasiyet',yuz(q.p),'has'],['En yakın geçiş',yakinY(q.yk),'yakin']])}<div class="rows">${puanSat({...q.c,p:q.p})}</div><div class="acts"><button class="btn" id="lsn">${G.lk<9?'Sıradaki Saha':'Sonuçları Gör'}</button></div>`);
   on('lsn',()=>{closeCard();ligSonraki();});$('lsn').focus({preventScroll:true});
 }
 function ligSonraki(){G.lk++;if(G.lk>=10)return ligBitti('On saha tamam!','Bu haftanın bütün sahalarını tek hakla bitirdin.');ligKesif();}
@@ -1760,8 +1803,9 @@ function ligBitti(h,s){
 }
 const KARS=t=>`<ol class="kars" aria-label="Saha süreleri">${Array.from({length:10},(_,i)=>{const q=t[i];return `<li class="${q?q.ok?'ok':'no':''}"><small>${i+1}</small>${q?q.ok?salise(q.cs).replace(/^0:/,''):'✕':'–'}</li>`;}).join('')}</ol>`;
 function ligSonuc(i){
-  const [h,s]=G.ligS,B=G.tur.filter(q=>q.ok),I=B.length?[['Toplam süre',salise(B.reduce((a,q)=>a+q.cs,0))],['En hızlı saha',salise(Math.min(...B.map(q=>q.cs)))],['Hassasiyet',yuz(B.reduce((a,q)=>a+q.p,0)/B.length)],['En yakın geçiş',yakinY(Math.min(...B.map(q=>q.yk)))]]:[];
-  sheet(`<div class="full"><h2>${h}</h2><p class="sub">${s}</p><div class="big" style="margin-top:12px">${G.saha} saha</div><p class="tot">${fmt(G.score)} puan${i>=0?`, bu cihazda ${i+1}. sırada`:''}</p>${I.length?ist(I)+KARS(G.tur):''}</div><div class="full" id="lis">${canliVar()?'':table(i)}</div><div class="acts"><button class="btn" id="lgo">Tekrar Dene</button><button class="btn alt" id="payb">Paylaş</button><button class="btn alt" id="tomenu">Menü</button></div>`,(canliVar()?'one cnl':'one')+' sonuc');
+  const [h,s]=G.ligS,B=G.tur.filter(q=>q.ok),top=k=>B.reduce((a,q)=>a+q.c[k],0),P=B.length?{n:B.length,p:B.reduce((a,q)=>a+q.p,0)/B.length,saha:top('saha'),sure:top('sure'),has:top('has'),olay:top('olay'),israf:top('israf')}:null,
+    I=P?[['Toplam süre',salise(B.reduce((a,q)=>a+q.cs,0)),'tsure'],['En hızlı saha',salise(Math.min(...B.map(q=>q.cs)))],['Hassasiyet',yuz(P.p),'has'],['En yakın geçiş',yakinY(Math.min(...B.map(q=>q.yk))),'yakin']]:[];
+  sheet(`<div class="full"><h2>${h}</h2><p class="sub">${s}</p><div class="big" style="margin-top:12px">${G.saha} saha</div><p class="tot">${fmt(G.score)} puan${i>=0?`, bu cihazda ${i+1}. sırada`:''}</p>${I.length?ist(I)+KARS(G.tur)+'</div><div class="full puanb"><div class="rows puan">'+puanSat(P)+'</div>':''}</div><div class="full" id="lis">${canliVar()?'':table(i)}</div><div class="acts"><button class="btn" id="lgo">Tekrar Dene</button><button class="btn alt" id="payb">Paylaş</button><button class="btn alt" id="tomenu">Menü</button></div>`,(canliVar()?'one cnl':'one')+' sonuc');
   on('lgo',startLig);on('tomenu',goMenu);on('payb',()=>paylas({mod:'Usta Ligi, '+haftaAd(),bas:h,buyuk:G.saha+' saha',alt:fmt(G.score)+' puan',ist:I,kars:G.tur,metin:`Usta Ligi, ${haftaAd()}: ${G.saha} saha, ${fmt(G.score)} puan${I.length?', '+I[0][1]:''}`}));$('lgo').focus({preventScroll:true});if(canliVar())canliListe('lig','tum',i);
 }
 
