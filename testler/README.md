@@ -22,6 +22,8 @@ npx playwright install chromium
 | `node oyun/fuar-joystick.js p 2 1,2,3` | Fuar Modu bölümlerini joystickle oynar. `p` dikey, `l` yatay; `1` kol solda, `2` sağda; sonda bölüm numaraları |
 | `JOY=1 node oyun/kariyer.js p 1 2` | İşleri joystickle oynar (`lig.js` için de geçerli). `JOY=2` kolu sağa alır, `KOLSUZ=1` joysticki kapatıp eski sürüklemeyi dener. Windows PowerShell: önce `$env:JOY=1` |
 | `node oyun/lig.js p 1 3` | Usta Ligi'nin 1–3. sahalarını oynar. `BAS=3` ile 4. sahadan başlar |
+| `HAVA=ruzgar:1 KASIRGA=1 node oyun/lig.js p 1 2` | Lig sahalarını seçilen havada oynar (`ruzgar:1`, `ruzgar:-1`, `saganak`, `sis`, `acik`). `KASIRGA=1` her sahaya kasırga koyar |
+| `node oyun/hava.js` | Usta Ligi'nde hava ve kasırga kuralları |
 | `node oyun/lig-yol.js 0 3` | Bu haftanın lig sahalarını çözer. Haftada bir `0 3`, `1 3` ve `2 3` ile üç kez çalıştırılır |
 | `node oyun/ust-engel.js` | Hangi makine üst engele değmeden açılıyor, hangisi çarpıyor |
 | `node oyun/ust-carpma.js` | Oyun sırasında üst engele çarpma, diğer modlarda engelin olmaması |
@@ -62,6 +64,7 @@ npx firebase emulators:start --project demo-bom
 Sunucu açıkken ikinci bir pencerede, `testler` klasöründe **sırayla** çalıştır (aynı veritabanını paylaşırlar):
 
 - Kurallar: `kural-lig.js`, `kural-gunluk.js`, `kural-kariyer.js`
+- Tüm zamanlar listesi: `node siralama/tum.js`, sahte sunucuyla çalışır, canlı veriye dokunmaz
 - Ekranlar: `lig-1.js`, `lig-2.js`, `gunluk.js`, `gunluk-ekran.js`, `kariyer.js`
 
 `gunluk.js` ve `kariyer.js` sonunda görünen 403 beklenir: 10 saniye dolmadan ikinci kayıt reddedilir.
