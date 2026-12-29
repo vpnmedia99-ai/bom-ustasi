@@ -1428,13 +1428,14 @@ function drawIsaret(g){ // işaretçi penceresi: kör dökümde oyuncunun gözü
 }
 
 /* ---------- Gece: uç projektörü, kalıp lambası, kamyon farı ---------- */
-const nc=document.createElement('canvas'),ng=nc.getContext('2d');
+// Sis ve karanlık katmanı küçük ölçüde ve işlemcide çizilir: her karede yenilenen büyük katman, bazı ekran kartlarında o karenin bomunu ve kalıbını da düşürüyordu
+const NK=4,nc=document.createElement('canvas'),ng=nc.getContext('2d',{willReadFrequently:true});let duzKat=false;
 function drawNight(g,sis){
-  const m=g.getTransform(),w=Math.ceil(cv.width/2),h=Math.ceil(cv.height/2);if(nc.width!==w||nc.height!==h){nc.width=w;nc.height=h;}
+  const m=g.getTransform(),w=Math.ceil(cv.width/NK),h=Math.ceil(cv.height/NK);if(duzKat){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=(sis?G.sisK:G.dark)*.6;g.fillStyle=sis?isik(lv()).sis:'rgb(7,11,17)';g.fillRect(0,0,cv.width,cv.height);g.restore();return;}if(nc.width!==w||nc.height!==h){nc.width=w;nc.height=h;}
   ng.setTransform(1,0,0,1,0,0);ng.globalCompositeOperation='source-over';ng.clearRect(0,0,w,h);ng.fillStyle=sis?isik(lv()).sis:'rgb(7,11,17)';ng.fillRect(0,0,w,h);ng.globalCompositeOperation='destination-out';
-  const e=hose[HOSE_N-1],p=boom.tip,f=cf(),hole=(x,y,r0,a)=>{const r=sis?r0*1.2:r0*(1+.7*up('isik')), X=(m.a*x+m.e)/2,Y=(m.d*y+m.f)/2,R=m.a*r/2,q=ng.createRadialGradient(X,Y,R*.35,X,Y,R);q.addColorStop(0,`rgba(0,0,0,${a})`);q.addColorStop(1,'rgba(0,0,0,0)');ng.fillStyle=q;ng.fillRect(X-R,Y-R,R*2,R*2);};
+  const e=hose[HOSE_N-1],p=boom.tip,f=cf(),hole=(x,y,r0,a)=>{const r=sis?r0*1.2:r0*(1+.7*up('isik')), X=(m.a*x+m.e)/NK,Y=(m.d*y+m.f)/NK,R=m.a*r/NK,q=ng.createRadialGradient(X,Y,R*.35,X,Y,R);q.addColorStop(0,`rgba(0,0,0,${a})`);q.addColorStop(1,'rgba(0,0,0,0)');ng.fillStyle=q;ng.fillRect(X-R,Y-R,R*2,R*2);};
   hole((p.x+e.x)/2,(p.y+e.y)/2,118,1);hole(f.x+f.w/2,formTop()-10,Math.max(f.tur==='perde'?132:96,f.w*.66),.92);hole(230,-60,230,.85);if(sis)for(let i=1;i<boom.n;i++)hole(boom.P[i].x,boom.P[i].y,120,.8);if(G.mode==='uymadi'&&G.uy.k==='acilma')hole(G.uyC2.x,G.uyC2.y,190,.95);
-  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=sis?G.sisK:G.dark;g.drawImage(nc,0,0,w*2,h*2);g.restore();
+  g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=sis?G.sisK:G.dark;g.drawImage(nc,0,0,w*NK,h*NK);g.restore();
 }
 
 /* ---------- Görsel efektler ----------
@@ -1837,6 +1838,7 @@ function rozetIs(){ // iş bitince
 }
 // Yeni sürüm çıkarken en üste bir satır ekle: [numara, tarih, değişenler]. Menüdeki numara ilk satırdan gelir.
 const SURUM=[
+  ['6.1.1','29 Aralık 2026',['Bazı bilgisayarlarda sisli sahada bomun ve kalıbın görünmemesine karşı sis ve gece çizimi yenilendi.']],
   ['6.1','29 Aralık 2026',['Süre artık hiçbir modda kendiliğinden başlamıyor. Bomun ucundaki sarı halkaya bastığın an gelir ve işlemeye başlar. Joystick ve ok tuşları da aynı sayılır.','Çarpınca ya da yeniden deneyince süre yine ilk tutuşunu bekler. Zamana Karşı’da yalnız ilk sahada bekler.','Sürpriz olaylar da sen bomu tutmadan başlamaz.']],
   ['6.0','28 Aralık 2026',['Kamyonun egzozundan duman çıkıyor, beton basarken artıyor. Bom açılırken ayakların dibinden, mikser yanaşırken tekerleklerinden toz kalkıyor.','Engeller malzemesine göre görünüyor: gözenekli beton, tuğla duvar, oluklu konteyner, kaynaklı çelik kule.','Kalıpta ahşap damarı, çivi ve paslı donatı var.','Kabin camı gökyüzünü yansıtıyor. Bomun parlaması, kol döndükçe kayıyor.','Bom durunca ucu hafifçe esniyor, beton basarken hortum nabız gibi atıyor. Yalnızca görüntü, çarpışma hesabı aynı. Ayarlar > Sarsıntı kapalıysa çalışmıyor.']],
   ['5.9','28 Aralık 2026',['Kamyon, bom, engeller ve asılı yükler artık yere gölge düşürüyor. Bomun gölgesi bomla birlikte hareket ediyor.','Beton ıslak ve çakıllı görünüyor, döküldüğü yerde dalgalanıyor. Normal, akışkan ve koyu betonun görünüşü ayrı.','Her işin kendi saati var: ev temeli sabah, AVM öğle, stadyum gün batımı.','Zorlanan telefonda görsel efektler kendiliğinden azalıyor.']],
@@ -2336,11 +2338,21 @@ function step(dt){
   if(G.mode!=='menu'&&G.panelK<1)G.panelK=Math.min(1,G.panelK+dt/.8);
   G.kz+=clamp((G.mode==='crash'?1:0)-G.kz,-dt*3,dt*4);
 }
+// Çizim denetimi: sis ya da karanlık varken bomun iki mafsalının yerinde yalnız zemin görünüyorsa kare yarım kalmıştır; o oturumda katman düz renge döner
+const DN=[.25,.5,3,6],dn=document.createElement('canvas');dn.width=4;dn.height=1;const dg=dn.getContext('2d',{willReadFrequently:true});let dnT=0,dnN=0;
+function cizimDenet(dt){
+  if(duzKat||dnN>=DN.length||!cacheKey||G.shake>0||G.camK<1||G.zoom>.001||G.arka>.001||(G.mode!=='play'&&G.mode!=='intro')||Math.max(G.dark,G.sisK||0)<.2||(dnT+=dt)<DN[dnN])return;dnT=0;
+  for(let i=0;i<2;i++){const P=boom.P[i+1],x=Math.round(dpr*(cam.ox+P.x*cam.s)),y=Math.round(dpr*(cam.oy+P.y*cam.s));if(x<0||y<0||x>=cv.width||y>=(H-PANEL_H)*dpr)return;dg.drawImage(cv,x,y,1,1,i,0,1,1);dg.drawImage(cache,x,y,1,1,i+2,0,1,1);}
+  const d=dg.getImageData(0,0,4,1).data;let ayni=true;for(let k=0;k<8;k++)if(Math.abs(d[k]-d[k+8])>7)ayni=false;if(ayni)duzKat=true;else dnN++;
+}
+// Çizim hatası oyunu yarım göstermesin: tuval sıfırlanır, efektler kapanır, bom sade çizimle görünür
+let cizimKotu=false;
+function cizimHata(e){for(let i=0;i<40;i++)cx.restore();cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.setLineDash([]);hava.length=0;if(cizimKotu)return;cizimKotu=true;FX.lv=0;FX.kilit=true;cacheKey='';setTimeout(()=>{throw e;});}
 let last=0,hudT=0,lastSec=-1;
 function frame(now){
   requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(!(dt>0))return;const gd=dt;fxOlc(dt*1000);dt=Math.min(dt,.05);
   sarT+=dt;G.shake=Math.max(0,G.shake-gd*1.8);const dur=G.don>0;if(dur)G.don-=gd;const n=G.pz||dur?0:Math.max(1,Math.ceil(dt*120-.01));for(let i=0;i<n;i++)step(dt/n);
-  if(!G.pz)ligSay(dt);render();Snd.frame();pourBtn();olcer();
+  if(!G.pz)ligSay(dt);try{render();cizimDenet(dt);}catch(e){cizimHata(e);}Snd.frame();pourBtn();olcer();
   if(toastT>0&&!G.pz&&(toastT-=dt)<=0)$('toast').className='';
   const rc=isRace(),lm=!rc&&limit(),cs=rc?Math.ceil(Math.max(0,G.clock)*100):lm?Math.ceil(Math.max(0,G.kalan)*100):gunCs();if(cs!==lastSec){lastSec=cs;$('time').textContent=salise(cs);$('time').classList.toggle('low',(rc||!!lm)&&cs<=1000);}
   $('time').classList.toggle('bekle',!G.sur);$('danger').style.opacity=(G.warn*.8).toFixed(2);const f=$('flash');if(f.style.opacity>0)f.style.opacity=Math.max(0,f.style.opacity-dt*3.2);
